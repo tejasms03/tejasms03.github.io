@@ -31,14 +31,18 @@ the single easiest way to "fix" something and ship nothing.
 Run from the repo root after `npm run build`:
 
 ```bash
-rm -rf _astro
+rm -rf _astro about contact proyectos icons svg
 cp -R dist/_astro dist/about dist/contact dist/proyectos dist/icons dist/svg .
-cp dist/index.html dist/404.html dist/favicon.svg dist/github.png .
+cp dist/index.html dist/404.html dist/favicon.svg dist/github.png dist/cv.pdf .
 rm -rf dist
 ```
 
-`rm -rf _astro` first is deliberate: Astro hashes asset filenames, so without it
-the root accumulates orphaned `_astro/*` files from every previous build.
+**Remove every target directory first, not just `_astro`.** `cp -R dist/proyectos .`
+when `./proyectos` already exists copies it *inside*, giving you
+`proyectos/proyectos/`, and the live page silently keeps serving the old build.
+
+Clearing `_astro` also matters on its own: Astro hashes asset filenames, so
+without it the root accumulates orphaned `_astro/*` files from every build.
 
 ---
 
