@@ -4,10 +4,10 @@ const { acento = "#97c459" } = Astro.props;
 
 <aside
   id="shootout"
-  class="pointer-events-none fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 opacity-0 transition-opacity duration-500 xl:block"
+  class="pointer-events-none fixed top-1/2 left-3 z-30 xl:left-6 hidden -translate-y-1/2 opacity-0 transition-opacity duration-500 min-[1150px]:block"
   aria-hidden="true"
 >
-  <div class="pointer-events-auto w-[210px] select-none">
+  <div class="pointer-events-auto w-[180px] select-none xl:w-[210px]">
     <p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-[#6a6a74] uppercase">
       Take a penalty
     </p>
@@ -129,7 +129,7 @@ const { acento = "#97c459" } = Astro.props;
           root.style.opacity = e.isIntersecting ? "1" : "0";
           root.style.pointerEvents = e.isIntersecting ? "auto" : "none";
         },
-        { rootMargin: "-20% 0px -20% 0px" },
+        { rootMargin: "-90px 0px -15% 0px" },
       );
       io.observe(story);
     }
