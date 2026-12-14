@@ -1,86 +1,83 @@
 ---
-import { HiArrowRight } from "react-icons/hi";
-
 export interface Props {
+  slug: string;
   titulo: string;
-  descripcion: string;
+  subtitulo?: string;
+  resumen: string;
   imagen: string;
+  acento: string;
   tecnologias: string[];
-  demo: string;
-  codigo: string;
   categoria?: string;
-  index: number; 
+  index: number;
 }
 
-const { titulo, descripcion, imagen, tecnologias, demo, codigo, categoria, index } =
-  Astro.props;
+const {
+  slug,
+  titulo,
+  subtitulo,
+  resumen,
+  imagen,
+  acento,
+  tecnologias,
+  categoria,
+  index,
+} = Astro.props;
 
-// A card may have no demo or no public repo yet; render nothing rather than a
-// link to "#".
-const isLink = (href?: string) => Boolean(href) && href !== "#";
-const hasDemo = isLink(demo);
-const hasCodigo = isLink(codigo);
+// Only the first few chips fit on a card without the tags crowding out the
+// title; the rest live on the project's own page.
+const chips = tecnologias.slice(0, 3);
+const extra = tecnologias.length - chips.length;
 ---
 
-<div
+<a
+  href={`/proyectos/${slug}/`}
   data-index={index}
   data-categoria={categoria ?? ""}
-  class="project-card z-10 flex w-[400px] flex-col overflow-hidden rounded-lg bg-gray-900 shadow-lg transition-transform hover:scale-[1.01] lg:w-[320px] drop-shadow-[4px_4px_0_#7836cf]"
+  class="project-card group z-10 flex w-[400px] flex-col overflow-hidden rounded-xl bg-[#141417] ring-1 ring-white/5 transition-all duration-200 hover:ring-white/15 lg:w-[320px]"
 >
-  <img
-    src={imagen}
-    alt={`Imagen del proyecto ${titulo}`}
-    class="h-50 w-full rounded-2xl object-cover p-3"
-  />
-  <div class="flex grow flex-col px-3 pb-3">
-    <h3 class="text-xl font-semibold text-white drop-shadow-[1px_1px_0_#7836cf]">{titulo}</h3>
+  <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#1c1c22]">
+    <img
+      src={imagen}
+      alt={titulo}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+    />
+  </div>
 
-    <div class="my-1.5 flex flex-wrap gap-2">
+  <div class="h-[3px] w-full" style={`background:${acento}`}></div>
+
+  <div class="flex grow flex-col px-4 pt-3 pb-4">
+    <h3 class="text-[17px] leading-snug font-semibold text-[#f0f0f4]">
+      {titulo}
+    </h3>
+
+    {
+      subtitulo && (
+        <p class="mt-0.5 text-[12.5px] leading-snug" style={`color:${acento}`}>
+          {subtitulo}
+        </p>
+      )
+    }
+
+    <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#9a9aa4]">{resumen}</p>
+
+    <div class="mt-3 flex flex-wrap items-center gap-1.5">
       {
-        tecnologias.map((tech) => (
-          <span class="rounded-md bg-[#7836cf]/20 text-[#a27ed1] px-2 py-0.5 text-xs font-semibold">
+        chips.map((tech) => (
+          <span class="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#b6b6c0]">
             {tech}
           </span>
         ))
       }
+      {extra > 0 && <span class="text-[11px] text-[#6a6a74]">+{extra}</span>}
     </div>
 
-    <p class="flex grow text-gray-400">{descripcion}</p>
-
-    <div class="mt-auto flex justify-between">
-      {
-        hasDemo && (
-          <a
-            class="group text-primary mt-6 flex items-center justify-start p-0 font-bold text-lg"
-            target="_blank"
-            rel="noopener noreferrer"
-            href={demo}
-          >
-            Demo
-            <HiArrowRight
-              className="ml-1 transition-transform duration-200 group-hover:translate-x-1"
-              size={18}
-            />
-          </a>
-        )
-      }
-
-      {
-        hasCodigo && (
-          <a
-            class="group text-primary mt-6 ml-auto flex items-center justify-start p-0 font-bold text-lg"
-            href={codigo}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Code
-            <HiArrowRight
-              className="ml-1 transition-transform duration-200 group-hover:translate-x-1"
-              size={18}
-            />
-          </a>
-        )
-      }
-    </div>
+    <span
+      class="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold transition-transform duration-200 group-hover:translate-x-0.5"
+      style={`color:${acento}`}
+    >
+      Read the story
+      <span aria-hidden="true">&rarr;</span>
+    </span>
   </div>
-</div>
+</a>

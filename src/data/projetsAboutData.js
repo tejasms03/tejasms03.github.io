@@ -10,7 +10,7 @@ export const proyectos = [
     tecnologias: [
       "Python",
       "Reinforcement Learning",
-      "ROS2",
+      "SAC",
       "PyBullet",
       "Robotics"
     ],

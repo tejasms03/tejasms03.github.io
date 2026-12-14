@@ -1,7 +1,7 @@
 export const jobs = [
   {
     title: "Robotics Engineering Intern - TUM (Münich)",
-    time: ["07/2024 - 12/2025"],
+    time: ["07/2024 - 12/2024"],
     description:
       "Reinforcement Learning | 3D cadding | Electrical architechture design | Mobile Robotics",
     list: [

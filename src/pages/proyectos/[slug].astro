@@ -1,0 +1,166 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Banner from "../../components/commons/banners/banner.astro";
+import { proyectos } from "../../data/projectData.js";
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+const {
+  titulo,
+  subtitulo,
+  acento,
+  imagen,
+  resumen,
+  tecnologias,
+  demo,
+  codigo,
+  historia = [],
+  galeria = [],
+  enlaces = [],
+} = proyecto;
+
+// A project may have no public repo or no demo yet; render nothing rather
+// than a link to "#".
+const isLink = (href) => Boolean(href) && href !== "#";
+
+const acciones = [
+  isLink(demo) ? { label: "Watch the demo", href: demo } : null,
+  isLink(codigo) ? { label: "Code on GitHub", href: codigo } : null,
+  ...enlaces,
+].filter(Boolean);
+---
+
+<Layout title={titulo} description={resumen}>
+  <article class="mt-[72px]">
+    <header class="relative overflow-hidden border-b border-white/5 bg-[#101013]">
+      <div
+        class="absolute inset-x-0 top-0 h-[3px]"
+        style={`background:${acento}`}
+      >
+      </div>
+
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+        <div>
+          <a
+            href="/proyectos/"
+            class="inline-flex items-center gap-1.5 text-[13px] text-[#8a8a94] transition-colors hover:text-white"
+          >
+            <span aria-hidden="true">&larr;</span> All projects
+          </a>
+
+          <h1 class="mt-4 text-3xl leading-tight font-bold text-white md:text-5xl">
+            {titulo}
+          </h1>
+
+          {
+            subtitulo && (
+              <p
+                class="mt-2 text-lg leading-snug md:text-xl"
+                style={`color:${acento}`}
+              >
+                {subtitulo}
+              </p>
+            )
+          }
+
+          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-[#a6a6b0]">
+            {resumen}
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-1.5">
+            {
+              tecnologias.map((tech) => (
+                <span class="rounded-md bg-white/[0.06] px-2.5 py-1 text-[12px] font-medium text-[#b6b6c0]">
+                  {tech}
+                </span>
+              ))
+            }
+          </div>
+
+          {
+            acciones.length > 0 && (
+              <div class="mt-7 flex flex-wrap gap-3">
+                {acciones.map((accion) => (
+                  <a
+                    href={accion.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-full px-5 py-2 text-[13px] font-semibold text-[#0c0c0e] transition-opacity hover:opacity-85"
+                    style={`background:${acento}`}
+                  >
+                    {accion.label}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <div class="overflow-hidden rounded-xl ring-1 ring-white/10">
+          <img src={imagen} alt={titulo} class="w-full object-cover" />
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-6 py-14">
+      {
+        historia.map((seccion) => (
+          <section class="mb-11">
+            <h2 class="mb-3 flex items-center gap-3 text-xl font-semibold text-white">
+              <span
+                class="inline-block h-4 w-[3px] shrink-0 rounded-full"
+                style={`background:${acento}`}
+              />
+              {seccion.h}
+            </h2>
+            {seccion.p.map((parrafo) => (
+              <p class="mb-4 text-[15.5px] leading-[1.75] text-[#b0b0ba]">
+                {parrafo}
+              </p>
+            ))}
+          </section>
+        ))
+      }
+
+      {
+        galeria.length > 0 && (
+          <section class="mt-14 grid gap-6 sm:grid-cols-2">
+            {galeria.map((shot) => (
+              <figure>
+                <div class="overflow-hidden rounded-lg ring-1 ring-white/10">
+                  <img
+                    src={shot.src}
+                    alt={shot.cap}
+                    loading="lazy"
+                    class="w-full object-cover"
+                  />
+                </div>
+                <figcaption class="mt-2 text-[12.5px] text-[#7e7e88]">
+                  {shot.cap}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        )
+      }
+
+      <div class="mt-14 border-t border-white/5 pt-8">
+        <a
+          href="/proyectos/"
+          class="inline-flex items-center gap-1.5 text-[14px] font-semibold transition-transform hover:-translate-x-0.5"
+          style={`color:${acento}`}
+        >
+          <span aria-hidden="true">&larr;</span> Back to all projects
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <Banner />
+</Layout>

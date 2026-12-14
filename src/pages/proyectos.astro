@@ -5,48 +5,50 @@ import Hero from "../components/commons/hero/hero.astro";
 import ProjectCard from "../components/project/proyectCard.astro";
 import Banner from "../components/commons/banners/banner.astro";
 import { proyectos } from "../data/projectData.js";
+
+const filtros = [
+  { id: "all", label: "All" },
+  { id: "software", label: "Software" },
+  { id: "mechanical", label: "Mechanical Design" },
+  { id: "reinforcement", label: "Reinforcement Learning" },
+  { id: "embedded", label: "Embedded" },
+  { id: "multiagent", label: "Multi-Agent" },
+];
 ---
 
 <Layout title="Projects" description="Projects">
   <Hero titulo="Projects" />
 
   <!-- Botones -->
-  <div class="mt-6 mb-6 flex flex-wrap justify-center gap-3 px-2">
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="all">
-      All
-    </button>
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="software">
-      Software
-    </button>
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="mechanical">
-      Mechanical Design
-    </button>
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="reinforcement">
-      Reinforcement Learning
-    </button>
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="embedded">
-      Embedded
-    </button>
-    <button class="filter-btn cursor-pointer rounded-full bg-[#69c7c7] px-5 py-1.5 text-sm font-bold text-[#1d1250] drop-shadow-[2px_2px_0_#7836cf] transition-all duration-150 active:translate-y-0.5 active:drop-shadow-none" data-filter="multiagent">
-      Multi-Agent
-    </button>
+  <div class="mt-6 mb-8 flex flex-wrap justify-center gap-2 px-2">
+    {
+      filtros.map((f) => (
+        <button
+          class="filter-btn cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] font-medium text-[#c8c8d2] transition-all duration-150 hover:border-white/20 hover:text-white"
+          data-filter={f.id}
+        >
+          {f.label}
+        </button>
+      ))
+    }
   </div>
 
   <!-- Cards -->
   <div
     id="projects-container"
-    class="4xl:px-96 flex flex-wrap justify-center gap-5 px-3 pt-5 xl:px-32 2xl:px-60"
+    class="4xl:px-96 flex flex-wrap justify-center gap-5 px-3 pt-2 xl:px-32 2xl:px-60"
   >
     {
       proyectos.map((proyecto, index) => (
         <ProjectCard
           index={index}
+          slug={proyecto.slug}
           titulo={proyecto.titulo}
-          descripcion={proyecto.descripcion}
+          subtitulo={proyecto.subtitulo}
+          resumen={proyecto.resumen}
           imagen={proyecto.imagen}
+          acento={proyecto.acento}
           tecnologias={proyecto.tecnologias}
-          demo={proyecto.demo}
-          codigo={proyecto.codigo}
           categoria={proyecto.categoria}
         />
       ))
@@ -57,7 +59,7 @@ import { proyectos } from "../data/projectData.js";
   <div class="flex justify-center mt-8">
     <button
       id="load-more"
-      class="px-6 py-2 cursor-pointer bg-[#69c7c7] text-[#1d1250] font-bold rounded-full hover:bg-[#46caca] drop-shadow-[2px_2px_0_#7836cf] active:translate-y-0.5 active:drop-shadow-none transition-all"
+      class="cursor-pointer rounded-full border border-white/15 bg-white/[0.04] px-6 py-2 text-[13px] font-semibold text-[#c8c8d2] transition-all hover:border-white/30 hover:text-white"
     >
       view more
     </button>
