@@ -1,0 +1,33 @@
+---
+const { game, acento = "#9aa0ff", fixed = true } = Astro.props;
+const shell = fixed
+  ? "pointer-events-none fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 opacity-0 transition-opacity duration-500 xl:left-6 min-[1150px]:block"
+  : "mx-auto mt-10 w-full max-w-[260px]";
+---
+
+<aside id="mg" data-game={game} data-accent={acento} data-fixed={fixed ? "1" : "0"} class={shell}>
+  <div class="pointer-events-auto w-[180px] select-none xl:w-[210px]">
+    <p
+      data-label
+      class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-[#6a6a74] uppercase"
+    >
+    </p>
+    <canvas
+      width="360"
+      height="360"
+      class="w-full cursor-crosshair rounded-md ring-1 ring-white/10 touch-none"
+      style="background:#0f0f12"></canvas>
+    <div data-buttons class="mt-2 hidden gap-1.5 flex"></div>
+    <p data-msg class="mt-2 h-4 text-[12px] font-medium" style={`color:${acento}`}></p>
+    <p data-status class="mt-0.5 text-[11px] text-[#6a6a74]"></p>
+  </div>
+</aside>
+
+<script>
+  import { mount, revealBeside } from "../../scripts/arcade.js";
+  const host = document.getElementById("mg");
+  if (host) {
+    mount(host.dataset.game, host);
+    if (host.dataset.fixed === "1") revealBeside(host, "article .max-w-3xl");
+  }
+</script>
