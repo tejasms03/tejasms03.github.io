@@ -173,36 +173,60 @@ export const proyectos = [
   },
   {
     slug: "football-rl",
-    titulo: "Football RL",
-    subtitulo: "Patching a football engine until the agents could be coached",
+    titulo: "Football RL — the Manager",
+    subtitulo: "Can a coach who changes the plan mid-match beat the best fixed plan?",
     acento: "#97c459",
     imagen: rlFootball.src,
     resumen:
-      "I went into the Google Research Football engine and changed how the ball behaves, so that agents could take instructions a coach would recognise.",
-    tecnologias: ["Python", "C++", "Reinforcement Learning", "PPO", "Multi-Agent RL"],
+      "A coach AI that re-reads the match every ten seconds and re-instructs eleven players. So far it keeps deciding the best instruction is the one it started with.",
+    tecnologias: ["Python", "C++", "PPO", "Multi-Agent RL", "Google Research Football"],
     demo: "#",
     codigo: "https://github.com/tejasms03/rl_proj",
     categoria: ["reinforcement", "multiagent", "software"],
     historia: [
       {
-        h: "The problem with the engine",
+        h: "The question",
         p: [
-          "Google Research Football is a good environment and a slightly unrealistic game. Passes behave in ways a footballer would not recognise, and if the mechanics are wrong then whatever the agents learn is a fact about the game rather than about football.",
-          "So I went into the engine itself. My changes touch 15 of its C++ files, rebuilt from source — ball flight, first touch, pass types, what the pitch does when it is wet.",
+          "This is a team project at NYU and it has one headline question: does a manager that changes its instructions during a match beat the best single tactic played all the way through? I lead the manager group; a keeper, an outfield group and a scout are other people's work.",
+          "The manager is a coach. Every ten seconds or so, and at every restart, it reads the score, the clock, how the opponent is playing and whether our plan is working, and writes an instruction block: three duties for each of the eleven players, their targets, and six team dials. The players carry it out. It is trained with the players frozen, so what is being learned is the instructions, not the football.",
         ],
       },
       {
-        h: "Teaching duties, not actions",
+        h: "Fixing the engine first",
         p: [
-          "What I actually wanted was to give a player an instruction in football language — mark their striker, hold the line thirty metres from goal, press the carrier, stay back as rest defence — and have the policy carry it out.",
-          "So there is a duty lab. Each duty is a test: the same match replayed from the same seed, once with the game's own AI deciding and once with the instruction in force, and a measure of how much of the time the duty was actually being met.",
-          "Holding the line went from being met 36% of the time to 96%, and the back four from 7.2 m off the line to half a metre. Pressing the carrier won the ball back in a third of a second instead of eight tenths. Every test replays exactly from its seed, which matters more to me than any single number in that table.",
+          "Google Research Football is a good environment and a slightly unrealistic game. If the mechanics are wrong then whatever the agents learn is a fact about the game, not about football. My changes touch 15 of its C++ files, rebuilt from source: ball flight, first touch, pass types, what the pitch does when it is wet.",
+          "Reading the engine also settles arguments you would otherwise have in circles. Its pressing dial only changes how far the two nearest players chase, nothing else. Its keeper only comes out for one-on-ones — the code that would make it run to the ball is switched off. Two afternoons of reading source saved a lot of theorising about results that were really facts about the simulator.",
         ],
       },
       {
-        h: "State",
+        h: "Proving the players can even follow an order",
         p: [
-          "160 pytest tests in the main repository; a related marking repository has 178 test definitions. This is the project I am actively working on.",
+          "Before a manager can be judged, you have to know its instructions are executable. So there is a duty lab: the same match replayed from the same seed, once with the game's AI deciding and once with one instruction in force, measuring how often the duty was actually being met.",
+          "18 of 21 duties work when scripted. Holding a defensive line went from being met 36% of the time to 96%, and the back four from 7.2 m off the line to half a metre. The ones that fail are the timing-dependent ones — third-man runs, crosses — and pinning an opponent's full-back is obeyed but doesn't actually keep him deeper.",
+          "The most useful negative result: one player closing the ball down alone almost never reaches it. Winning the ball back is a team job, not an instruction you give to an individual. One duty was cut from the shortlist entirely for losing to the game's own AI.",
+        ],
+      },
+      {
+        h: "What actually happened",
+        p: [
+          "The manager collapses to compact. Trained with PPO, it learns to pick our compact shape and then stop changing anything — at entropy 0.05 as well, so it is not simply under-exploring.",
+          "The pre-registered gate test asked whether switching styles beats just playing compact. It failed. The strength-gap test, sweeping both teams from 0.65 to 1.0, failed at every gap: compact was best each time. A teammate's wider sweep from 0.5 to 0.95 failed too, though it did show deep block drawing level when we are the weaker side.",
+          "What compact does do is beat the game's hard AI: +0.81 ± 0.19 goal difference over 16 matches, and +0.32 ± 0.08 over 128 matches against mixed opponent styles. Both figures are means over matches, with the pass marks written down and dated before the runs started.",
+        ],
+      },
+      {
+        h: "What that changed",
+        p: [
+          "Switching the whole team's style is not worth training. That is now a decision rather than an open question, and it was bought with runs that failed.",
+          "So the manager's room to move is per-player levers instead — telling one player to do one different thing — which is where the work went next. A runner lever works; marking was tried and dropped.",
+          "The scout, which tries to read what style the opponent is playing, failed at 61% across seven classes. Collapsing three of those classes into a single label and reading continuously across the match instead of at one instant took it to 93% — 83% within the first thirty seconds, 95% by two and a half minutes.",
+        ],
+      },
+      {
+        h: "How it is kept honest",
+        p: [
+          "Pass marks are written down and dated before a run, and not changed afterwards. Results are reported as a mean plus or minus standard error over matches, with paired seeds. Every rung of the evaluation ladder that fails gets reported as failed.",
+          "160 pytest tests in the main repository; a related marking repository has 178 test definitions.",
         ],
       },
     ],
