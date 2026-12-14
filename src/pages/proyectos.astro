@@ -5,6 +5,8 @@ import Hero from "../components/commons/hero/hero.astro";
 import ProjectCard from "../components/project/proyectCard.astro";
 import Banner from "../components/commons/banners/banner.astro";
 import { proyectos } from "../data/projectData.js";
+import Spies from "../components/commons/spies/spies.astro";
+import { SPIES_ENABLED } from "../config/easterEggs.js";
 
 const filtros = [
   { id: "all", label: "All" },
@@ -64,6 +66,8 @@ const filtros = [
       view more
     </button>
   </div>
+
+  {SPIES_ENABLED && <Spies />}
 
   <Banner />
 </Layout>

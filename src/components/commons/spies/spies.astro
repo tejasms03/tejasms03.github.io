@@ -1,0 +1,97 @@
+---
+import { CV_PATH } from "../../../config/easterEggs.js";
+---
+
+<section class="mx-auto max-w-6xl px-6 pt-4 pb-16">
+  <div class="flex items-center justify-center">
+    <div class="relative inline-flex items-center">
+      <svg
+        class="pointer-events-none absolute top-1/2 right-full hidden h-28 w-56 -translate-y-[58%] translate-x-[10px] text-[#8a8a94] sm:block"
+        viewBox="0 0 224 112"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <marker
+            id="spies-arrowhead"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="4"
+            markerHeight="4"
+            orient="auto"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <path
+          d="M12 14 C 60 2, 138 14, 170 54"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          marker-end="url(#spies-arrowhead)"
+        ></path>
+      </svg>
+
+      <button
+        id="spies-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="spies-panel"
+        class="cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[12px] font-medium text-[#8a8a94] transition-all hover:border-white/25 hover:text-white"
+      >
+        for spies
+      </button>
+    </div>
+  </div>
+
+  <div id="spies-panel" hidden class="mx-auto mt-6 max-w-xl text-center">
+    <p class="text-[15px] leading-relaxed text-[#b0b0ba]">
+      Why'd you click that? Are you a spy?
+    </p>
+    <p class="mt-2 text-[15px] leading-relaxed text-[#b0b0ba]">
+      Well — now that you're here, here's my CV.
+    </p>
+
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <a
+        href={CV_PATH}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full bg-[#e8e8ef] px-5 py-2 text-[13px] font-semibold text-[#0c0c0e] transition-opacity hover:opacity-85"
+      >
+        Open the CV
+      </a>
+      <a
+        href={CV_PATH}
+        download
+        class="rounded-full border border-white/15 px-5 py-2 text-[13px] font-semibold text-[#c8c8d2] transition-colors hover:border-white/30 hover:text-white"
+      >
+        Download it
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function init() {
+      var btn = document.getElementById("spies-btn");
+      var panel = document.getElementById("spies-panel");
+      if (!btn || !panel || btn.dataset.wired === "1") return;
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", function () {
+        var open = panel.hasAttribute("hidden");
+        if (open) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "nothing to see here" : "for spies";
+      });
+    }
+    document.addEventListener("astro:page-load", init);
+    window.addEventListener("load", init);
+  })();
+</script>
