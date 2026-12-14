@@ -32,11 +32,26 @@ Run from the repo root after `npm run build`:
 
 ```bash
 npm run build && \
-  rm -rf _astro about contact proyectos icons svg && \
-  cp -R dist/_astro dist/about dist/contact dist/proyectos dist/icons dist/svg . && \
+  rm -rf about contact proyectos icons svg && \
+  cp -R dist/about dist/contact dist/proyectos dist/icons dist/svg . && \
+  mkdir -p _astro && cp -R dist/_astro/. _astro/ && \
   cp dist/index.html dist/404.html dist/favicon.svg dist/github.png dist/cv.pdf . && \
   rm -rf dist
 ```
+
+**Never `rm -rf _astro`.** Old hashed assets must stay. GitHub Pages serves
+HTML with `cache-control: max-age=600`, and the whole site shares one
+stylesheet whose hash changes on most builds. Delete the old file and, for up
+to ten minutes after a deploy, any browser holding cached HTML asks for a
+stylesheet that now 404s and renders the page as unstyled white HTML until the
+visitor refreshes. Copying the new `_astro` in on top leaves the old files in
+place, so stale HTML still resolves. It costs a few stale files; prune them by
+hand once a release has been out longer than the cache window.
+
+Because `_astro` now survives, it must be copied **into** rather than over:
+`cp -R dist/_astro .` with the directory already there nests it as
+`_astro/_astro`, the same trap the page directories have. `cp -R dist/_astro/.
+_astro/` copies the contents.
 
 **Keep `npm run build` chained to it with `&&`.** Run the `rm -rf` on its own
 and, if `dist/` is absent, it deletes the committed root output and copies
