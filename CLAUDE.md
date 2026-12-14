@@ -31,10 +31,21 @@ the single easiest way to "fix" something and ship nothing.
 Run from the repo root after `npm run build`:
 
 ```bash
-rm -rf _astro about contact proyectos icons svg
-cp -R dist/_astro dist/about dist/contact dist/proyectos dist/icons dist/svg .
-cp dist/index.html dist/404.html dist/favicon.svg dist/github.png dist/cv.pdf .
-rm -rf dist
+npm run build && \
+  rm -rf _astro about contact proyectos icons svg && \
+  cp -R dist/_astro dist/about dist/contact dist/proyectos dist/icons dist/svg . && \
+  cp dist/index.html dist/404.html dist/favicon.svg dist/github.png dist/cv.pdf . && \
+  rm -rf dist
+```
+
+**Keep `npm run build` chained to it with `&&`.** Run the `rm -rf` on its own
+and, if `dist/` is absent, it deletes the committed root output and copies
+nothing back — 89 files gone, with `cp` printing "No such file or directory"
+six times and the shell carrying on. Recover with:
+
+```bash
+git checkout -- _astro about contact proyectos icons svg \
+  index.html 404.html favicon.svg github.png cv.pdf
 ```
 
 **Remove every target directory first, not just `_astro`.** `cp -R dist/proyectos .`
@@ -43,6 +54,12 @@ when `./proyectos` already exists copies it *inside*, giving you
 
 Clearing `_astro` also matters on its own: Astro hashes asset filenames, so
 without it the root accumulates orphaned `_astro/*` files from every build.
+
+**Every rebuild churns one hash even with no source change.** Astro re-hashes
+`_astro/about.*.css` on each run, so a build with nothing edited still shows ~22
+changed files. That diff is noise: revert it with the `git checkout` above
+rather than committing it, and delete the new untracked `_astro/about.*.css`
+the build left behind.
 
 ---
 
