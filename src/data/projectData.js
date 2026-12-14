@@ -18,6 +18,10 @@ import multiRobot from "../assets/img-projects/multi-robot.jpeg";
 import iotLight from "../assets/img-projects/iot-light.gif";
 import droneSwarm from "../assets/img-projects/drone-swarm.gif";
 import robarmSim from "../assets/img-projects/robarm-sim.gif";
+import lapulga from "../assets/img-projects/lapulga.gif";
+import lapulgaHero from "../assets/img-projects/lapulga-hero.png";
+import lapulgaSigns from "../assets/img-projects/lapulga-signs.jpg";
+import lapulgaCaddy from "../assets/img-projects/lapulga-caddy.png";
 
 export const proyectos = [
   {
@@ -58,16 +62,20 @@ export const proyectos = [
       {
         h: "The bench, the taillight, and driving backwards",
         p: [
-          "Most of the real work happens on a bench app I can stand in front of with the robots on the floor. It drives one ball or the whole fleet, draws paths, and runs the measurement routines.",
-          "A sphero can be driven forwards and backwards on the same command, with a sign. When a ball has to go somewhere it is facing almost directly away from, the usual answer is to swing the whole drive assembly round, which costs over two seconds of travelling the wrong way. The other answer is to leave it pointing where it is and drive it in reverse — the ball is already near the heading it needs, so there is no swing to pay for.",
-          "Whether the firmware honours that, or quietly yaws anyway, is not something anyone can settle by reading code. So the bench has two modes and a button, and the experiment lives in a separate file that subclasses the original. The bench I have been running stays byte for byte the bench I was running. Delete the new file and the experiment vanishes without a trace.",
+          "Most of the real work happens on a bench app I can stand in front of with the robots on the floor. It drives one ball or the whole fleet, draws paths, runs the measurement routines, and shows every result as it comes.",
+          "A sphero can be driven forwards and backwards on the same command, with a sign. When a ball has to go somewhere it is facing almost directly away from, the usual answer is to swing the whole drive assembly round — at the measured corner rate that is over two seconds of travelling the wrong way, and it is what was ending the slalom runs. The other answer is to leave it pointing where it is and send the heading plus 180 with a negative speed. The ball is already near the bearing it needs, so there is no swing to pay for, and the negative speed carries it along.",
+          "Whether the firmware honours that or quietly yaws anyway is not something anyone can settle by reading code, so the bench has two modes and a button that draws a path needing the manoeuvre. One mode sends the negative speed untouched; the other converts it the way the library would, into an ordinary forward command. Same path, same follower, one difference — run both and time the direction change.",
+          "The experiment lives in a file that subclasses the app and swaps the one method every drive goes through. The bench I had been running stays byte for byte the bench I was running; delete the new file and the experiment is gone without a trace. There is a catch worth knowing: both status lights sit on the drive assembly, so a reversal that does yaw looks exactly like the spurious 180-degree flip the tracker throws away. The app is told the moment one is commanded and drops the flip check for a few frames, so the manoeuvre is not mistaken for the fault it resembles.",
+          "The followability battery is 28 trials over 4,853 cm, driven against a simulated ball first and then the real one.",
         ],
       },
       {
         h: "Formations, and roads instead of lines",
         p: [
-          "The fleet holds named formations and rotates them about their own centre, either through a given angle or continuously at a set rate. Task assignment is the Hungarian algorithm, so the ball nearest a slot is the one that goes to it.",
-          "Path following holds about 2.5 cm RMS error on the physical robots. The idea I keep coming back to is representing a trajectory as a road rather than a line — a band a little wider than the ball — so staying inside becomes a condition you can satisfy, instead of an error you are forever failing to drive to zero.",
+          "The fleet holds named formations and moves them as one shape: rotation about the formation's own centre through a given angle, continuous rotation at a set rate, and rotary translation — the whole structure turning while it travels. Which ball goes to which slot is settled by the Hungarian algorithm, so the assignment is the cheapest overall rather than the greedy one.",
+          "The geometry is what limits it. The bar formation has an outer radius of 12.60 cm and so tops out at 18.95 rpm; the play formation is wider at 14.55 cm and tops out at 16.41 rpm. Both limits come from the same 25 cm/s cap on curved speed — spin a shape faster and the outermost ball is simply being asked to go quicker than it can. The tightest pair I can call is 25.20 cm apart, against a 25.1 cm floor, so the formations that look tightest are the ones closest to being impossible.",
+          "Path following holds about 2.5 cm RMS error on the physical robots, 2.4 on a good run. The idea I keep coming back to is representing a trajectory as a road rather than a line — a band about 8.9 cm either side, a little wider than the ball — so staying inside becomes a condition you can satisfy instead of an error you are forever failing to drive to zero.",
+          "The geometry has 34 tests of its own, and 72 pass across the formation, rotation and command layers together. This was demonstrated in the Motion Lab on 11 December 2026.",
         ],
       },
       {
@@ -118,6 +126,78 @@ export const proyectos = [
         p: [
           "Once you know where the robot is, you can ask it to go somewhere. A grid is overlaid on the workspace through the camera homography, A* plans across the cells, and a rotate-then-translate controller executes the waypoints. The robot reaches its goals within about 11 cm.",
           "I also ran the obvious ablation — the same loop with colour only, no depth gating — to see how much of the behaviour really came from the depth prior. Those findings are qualitative; it is a comparison you watch rather than a number I would quote at you.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "la-pulga",
+    titulo: "La Pulga",
+    subtitulo: "A $350 submarine that takes orders in diver sign language",
+    acento: "#4cc9e8",
+    imagen: lapulga.src,
+    galeria: [
+      { src: lapulgaHero.src, cap: "PVC frame, 4-inch hull, four thrusters" },
+      { src: lapulgaSigns.src, cap: "The command vocabulary, in diver signs" },
+      { src: lapulgaCaddy.src, cap: "CADDY hand crops: what the classifier actually sees" },
+    ],
+    resumen:
+      "A free-swimming underwater robot built from hardware-store PVC, with no cable and no radio. The camera is the command channel, because divers already have a sign language.",
+    tecnologias: ["Python", "Computer Vision", "Raspberry Pi 5", "ONNX", "Visual Servoing", "PVC"],
+    demo: "#",
+    codigo: "#",
+    categoria: ["software", "embedded", "mechanical"],
+    historia: [
+      {
+        h: "The vehicle",
+        p: [
+          "A roughly $350 underwater robot made out of hardware-store PVC: a four-inch hull about 114 mm across and 305 mm long, a half-inch pipe frame, four thrusters. A Raspberry Pi 5 inside with a Pi Pico handling the motor timing, one forward camera behind a flat acrylic window, a depth sensor and an IMU.",
+          "She has three controlled axes — forward, turn and up-down. No sideways, no roll, no pitch. She is a differential-drive robot with a depth channel, and she self-rights because the ballast hangs below the hull, so she always floats level whatever you do to her.",
+          "She is free-swimming. No cable to the surface, which means no radio either, because radio does not travel through water.",
+        ],
+      },
+      {
+        h: "The camera is the command channel",
+        p: [
+          "That constraint is also the idea. Divers already have a standardised sign language, worked out long before robots, designed to be read by a human at a couple of metres in murk. So the robot watches the diver's hands. Zero bandwidth, no comms link, nothing to fail.",
+          "There is no absolute positioning of any kind — no GPS, no acoustics, nothing. Every behaviour has to come out of the camera, the depth sensor and the IMU. That rules out a whole category of answers before you start.",
+        ],
+      },
+      {
+        h: "Two rules I will not bend",
+        p: [
+          "Nothing executes unless the wake gesture was seen first, within about ten seconds. Two divers signalling each other throw gestures constantly, and the robot must not act on a conversation it is merely overhearing. It is the wake-word problem, underwater, with the safety consequences of a propeller.",
+          "And the robot's vocabulary is its own. Thumb-up means end the dive and ascend in real diving — it does not mean go up a bit. Overloading a safety signal to save inventing a gesture would be the kind of shortcut that gets somebody hurt.",
+          "There is also a hard minimum standoff the controller refuses to close, whatever a gesture said.",
+        ],
+      },
+      {
+        h: "Telling the diver you heard them",
+        p: [
+          "One RGB LED behind the bow window, three states: amber pulsing means listening, a green double flash means understood, red means say it again. No blink-counting — in murky water you cannot count flashes.",
+          "This is functional, not decoration. Without an acknowledgement the diver repeats the gesture and the robot executes it twice.",
+        ],
+      },
+      {
+        h: "Measuring instead of assuming",
+        p: [
+          "The gesture work is built on CADDY, a public dataset of real underwater diver signals: 9,239 stereo pairs across eight dive sites with different water and light. The rule I care most about is splitting by site, never at random — consecutive frames are near-duplicates, so a random split leaks and hands you 95% accuracy that means nothing. Leave one site out, and report the spread across folds, because a model that scores 90% on seven sites and 55% on the eighth is telling you something about new water.",
+          "I tested whether simple markers on the gloves would be a shortcut. Clean, they are detected 94 to 100% of the time. Sensor noise barely touches them, low contrast barely touches them, heavy JPEG barely touches them — but blur destroys them. At moderate blur a small marker drops to 4%. The lesson was that the enemy is motion and focus, not the water being dim.",
+          "The classifier also has to be able to say \"that was not a command\". A six-way softmax will confidently label a diver adjusting their mask.",
+        ],
+      },
+      {
+        h: "Following, so far in simulation",
+        p: [
+          "The following controller keeps the diver centred by turning and holds range by driving forward, since it cannot move sideways at all. Over a 90-second simulated run with the diver circling at 2.6 m, bobbing, and swimming at up to half a metre per second, vision at 5 Hz: the target stayed in view for 99.8% of 450 frames, was lost once, and the mean horizontal offset was 0.11 where 1.0 is the frame edge.",
+          "Range is estimated from apparent size, off by 0.08 m on average and 0.22 m at worst. It never came closer than the 1 m hard minimum, in 0% of frames.",
+          "Those are simulation numbers and I would not present them as anything else. The first pool test is still ahead, and it runs on a USB tether even though the vehicle does not need one, because the first time you find out what the water does to your assumptions you want to be able to pull her back.",
+        ],
+      },
+      {
+        h: "What it has to run on",
+        p: [
+          "Three to five frames a second, end to end, on a Pi 5 with no GPU anywhere in the pipeline, leaving headroom for the control loop. Gestures are held for a second or two, so that is enough — but it does mean every model gets judged on milliseconds per frame on the actual board, not on accuracy alone.",
         ],
       },
     ],
