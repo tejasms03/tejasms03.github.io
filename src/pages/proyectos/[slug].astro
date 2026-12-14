@@ -34,9 +34,14 @@ const acciones = [
   isLink(codigo) ? { label: "Code on GitHub", href: codigo } : null,
   ...enlaces,
 ].filter(Boolean);
+import Shootout from "../../components/project/shootout.astro";
+const SHOOTOUT = ["football-rl", "possession-labels"];
+
 ---
 
 <Layout title={titulo} description={resumen}>
+  {SHOOTOUT.includes(proyecto.slug) && <Shootout acento={proyecto.acento} />}
+
   <article class="mt-[72px]">
     <header class="relative overflow-hidden border-b border-white/5 bg-[#101013]">
       <div

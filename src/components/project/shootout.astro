@@ -1,0 +1,183 @@
+---
+const { acento = "#97c459" } = Astro.props;
+---
+
+<aside
+  id="shootout"
+  class="pointer-events-none fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 opacity-0 transition-opacity duration-500 xl:block"
+  aria-hidden="true"
+>
+  <div class="pointer-events-auto w-[210px] select-none">
+    <p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-[#6a6a74] uppercase">
+      Take a penalty
+    </p>
+
+    <svg viewBox="0 0 200 128" class="w-full cursor-crosshair overflow-visible">
+      <defs>
+        <pattern id="so-net" width="7" height="7" patternUnits="userSpaceOnUse">
+          <path d="M7 0H0v7" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.18" />
+        </pattern>
+      </defs>
+
+      <rect x="18" y="14" width="164" height="82" fill="url(#so-net)" />
+
+      <!-- keeper -->
+      <g id="so-keeper" style="transition: transform 340ms cubic-bezier(.2,.8,.3,1)">
+        <g transform="translate(100 62)">
+          <circle cx="0" cy="-15" r="6.4" fill="#e8e8ef" />
+          <path
+            d="M-5.6 -8 h11.2 a3 3 0 0 1 3 3 v15 a3 3 0 0 1 -3 3 h-11.2 a3 3 0 0 1 -3 -3 v-15 a3 3 0 0 1 3 -3 z"
+            fill="#e8e8ef"
+          />
+          <g id="so-arms" style="transition: transform 340ms cubic-bezier(.2,.8,.3,1)">
+            <rect x="-24" y="-7" width="16" height="4.6" rx="2.3" fill="#e8e8ef" />
+            <rect x="8" y="-7" width="16" height="4.6" rx="2.3" fill="#e8e8ef" />
+          </g>
+          <rect x="-5.4" y="12" width="4.4" height="14" rx="2.2" fill="#e8e8ef" />
+          <rect x="1" y="12" width="4.4" height="14" rx="2.2" fill="#e8e8ef" />
+        </g>
+      </g>
+
+      <!-- posts -->
+      <path
+        d="M18 96 V14 H182 V96"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="4"
+        stroke-linecap="square"
+      />
+      <line x1="4" y1="96" x2="196" y2="96" stroke="#ffffff" stroke-width="2" opacity="0.5" />
+
+      <!-- ball -->
+      <circle id="so-ball" cx="100" cy="116" r="4.6" fill="#ffffff" style="transition: none" />
+
+      <!-- click zones -->
+      <g id="so-zones" fill="transparent">
+        <rect data-z="0" x="18" y="14" width="55" height="41" />
+        <rect data-z="1" x="73" y="14" width="54" height="41" />
+        <rect data-z="2" x="127" y="14" width="55" height="41" />
+        <rect data-z="3" x="18" y="55" width="55" height="41" />
+        <rect data-z="4" x="73" y="55" width="54" height="41" />
+        <rect data-z="5" x="127" y="55" width="55" height="41" />
+      </g>
+    </svg>
+
+    <p id="so-msg" class="mt-2 h-4 text-[12px] font-medium" style={`color:${acento}`}></p>
+    <p class="mt-0.5 text-[11px] text-[#6a6a74]">
+      <span id="so-score">0 scored · 0 saved</span>
+    </p>
+  </div>
+</aside>
+
+<script>
+  const root = document.getElementById("shootout");
+  if (root) {
+    const ball = document.getElementById("so-ball");
+    const keeper = document.getElementById("so-keeper");
+    const arms = document.getElementById("so-arms");
+    const msg = document.getElementById("so-msg");
+    const scoreEl = document.getElementById("so-score");
+
+    // zone centres, matching the rects above
+    const SPOT = [
+      [45, 34],
+      [100, 34],
+      [155, 34],
+      [45, 76],
+      [100, 76],
+      [155, 76],
+    ];
+    const KEEP = [
+      [-46, -14],
+      [0, -16],
+      [46, -14],
+      [-44, 10],
+      [0, 0],
+      [44, 10],
+    ];
+
+    const KEY = "so-habits-v1";
+    let s = { counts: [0, 0, 0, 0, 0, 0], goals: 0, saves: 0 };
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (Array.isArray(p.counts) && p.counts.length === 6) s = p;
+      }
+    } catch (e) {}
+
+    const shots = () => s.goals + s.saves;
+    const draw = () => {
+      scoreEl.textContent = `${s.goals} scored · ${s.saves} saved`;
+    };
+    draw();
+
+    // He guesses at random early on, then leans harder on wherever you keep shooting.
+    const guess = () => {
+      const lean = Math.min(0.72, 0.18 + 0.045 * shots());
+      if (Math.random() > lean) return Math.floor(Math.random() * 6);
+      let best = 0;
+      for (let i = 1; i < 6; i++) if (s.counts[i] > s.counts[best]) best = i;
+      return s.counts[best] === 0 ? Math.floor(Math.random() * 6) : best;
+    };
+
+    // The header is a wide column; there is only room for this beside the story.
+    const story = document.querySelector("article .max-w-3xl");
+    if (story) {
+      const io = new IntersectionObserver(
+        ([e]) => {
+          root.style.opacity = e.isIntersecting ? "1" : "0";
+          root.style.pointerEvents = e.isIntersecting ? "auto" : "none";
+        },
+        { rootMargin: "-20% 0px -20% 0px" },
+      );
+      io.observe(story);
+    }
+
+    let busy = false;
+    const reset = () => {
+      ball.style.transition = "none";
+      ball.setAttribute("cx", "100");
+      ball.setAttribute("cy", "116");
+      ball.style.opacity = "1";
+      keeper.style.transform = "translate(0px,0px)";
+      arms.style.transform = "rotate(0deg)";
+      busy = false;
+    };
+
+    document.getElementById("so-zones").addEventListener("click", (ev) => {
+      const t = ev.target.closest("[data-z]");
+      if (!t || busy) return;
+      busy = true;
+
+      const z = Number(t.dataset.z);
+      const dive = guess();
+      const saved = dive === z;
+
+      s.counts[z]++;
+      if (saved) s.saves++;
+      else s.goals++;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(s));
+      } catch (e) {}
+
+      const [kx, ky] = KEEP[dive];
+      keeper.style.transform = `translate(${kx}px,${ky}px)`;
+      arms.style.transform = kx === 0 ? "rotate(0deg)" : `rotate(${kx < 0 ? -32 : 32}deg)`;
+
+      const [bx, by] = SPOT[z];
+      requestAnimationFrame(() => {
+        ball.style.transition = "cx 320ms cubic-bezier(.3,.6,.4,1), cy 320ms cubic-bezier(.3,.6,.4,1)";
+        ball.setAttribute("cx", String(bx));
+        ball.setAttribute("cy", String(by));
+      });
+
+      const top = s.counts.indexOf(Math.max(...s.counts));
+      const read = saved && shots() >= 6 && top === z && s.counts[z] >= 3;
+      msg.textContent = read ? "He knows where you go." : saved ? "Saved." : "Goal.";
+      draw();
+
+      setTimeout(reset, 900);
+    });
+  }
+</script>
