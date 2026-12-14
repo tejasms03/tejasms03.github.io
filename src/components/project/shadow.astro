@@ -1,0 +1,210 @@
+---
+const { acento = "#e0609a" } = Astro.props;
+---
+
+<aside
+  id="shadowgame"
+  data-accent={acento}
+  class="pointer-events-none fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 opacity-0 transition-opacity duration-500 xl:left-6 min-[1150px]:block"
+  aria-hidden="true"
+>
+  <div class="pointer-events-auto w-[180px] select-none xl:w-[210px]">
+    <p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-[#6a6a74] uppercase">
+      Stay out of the light
+    </p>
+
+    <canvas
+      id="sg-canvas"
+      width="360"
+      height="360"
+      class="w-full cursor-crosshair rounded-md ring-1 ring-white/10"
+      style="background:#0f0f12"></canvas>
+
+    <p id="sg-msg" class="mt-2 h-4 text-[12px] font-medium" style={`color:${acento}`}></p>
+    <p class="mt-0.5 text-[11px] text-[#6a6a74]">
+      <span id="sg-score">click to move · best 0.0s</span>
+    </p>
+  </div>
+</aside>
+
+<script>
+  const host = document.getElementById("shadowgame");
+  if (host) {
+    const ACCENT = host.dataset.accent || "#e0609a";
+    const cv = document.getElementById("sg-canvas");
+    const ctx = cv.getContext("2d");
+    const msg = document.getElementById("sg-msg");
+    const scoreEl = document.getElementById("sg-score");
+    const W = 360;
+    const SPOT_R = 56;
+
+    let pac, aim, spot, spotAim, ghost, seen, lastSeen, blind, alive, best, caught, caughtFor, mouth;
+    best = 0;
+
+    const clamp = (v, pad = 14) => Math.max(pad, Math.min(W - pad, v));
+    const rand = (pad = 40) => pad + Math.random() * (W - 2 * pad);
+
+    const reset = () => {
+      pac = { x: 180, y: 268 };
+      aim = { x: 180, y: 268 };
+      spot = { x: 180, y: 90 };
+      spotAim = { x: rand(), y: rand() };
+      ghost = { x: 180, y: 40 };
+      lastSeen = { x: 180, y: 268 };
+      seen = false;
+      blind = 0;
+      alive = 0;
+      caught = false;
+      caughtFor = 0;
+      mouth = 0;
+    };
+    reset();
+
+    cv.addEventListener("click", (e) => {
+      const r = cv.getBoundingClientRect();
+      aim.x = clamp(((e.clientX - r.left) / r.width) * W);
+      aim.y = clamp(((e.clientY - r.top) / r.height) * W);
+    });
+
+    let last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      // everything speeds up the longer you survive
+      const ramp = Math.min(1.9, 1 + alive * 0.035);
+      const PAC_V = 66 * ramp;
+      const SPOT_V = 40 * ramp;
+      const GHOST_V = 44 * ramp;
+
+      if (caught) {
+        caughtFor += dt;
+        if (caughtFor > 1.1) {
+          reset();
+          msg.textContent = "";
+        }
+      } else {
+        // you
+        let dx = aim.x - pac.x,
+          dy = aim.y - pac.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 1.5) {
+          pac.x += (dx / d) * PAC_V * dt;
+          pac.y += (dy / d) * PAC_V * dt;
+          mouth += dt * 10;
+        }
+
+        // the spotlight sweeps, and leans toward wherever you were last seen
+        let sx = spotAim.x - spot.x,
+          sy = spotAim.y - spot.y;
+        if (Math.hypot(sx, sy) < 10) {
+          const toward = Math.random() < 0.6;
+          spotAim = toward
+            ? { x: clamp(lastSeen.x + (Math.random() * 120 - 60)), y: clamp(lastSeen.y + (Math.random() * 120 - 60)) }
+            : { x: rand(), y: rand() };
+          sx = spotAim.x - spot.x;
+          sy = spotAim.y - spot.y;
+        }
+        const sd = Math.hypot(sx, sy) || 1;
+        spot.x += (sx / sd) * SPOT_V * dt;
+        spot.y += (sy / sd) * SPOT_V * dt;
+
+        // in the light, it knows exactly where you are; out of it, only where you were
+        seen = Math.hypot(spot.x - pac.x, spot.y - pac.y) < SPOT_R;
+        if (seen) {
+          lastSeen = { x: pac.x, y: pac.y };
+          blind = 0;
+        } else {
+          blind += dt;
+        }
+
+        // the ghost only ever goes to the last place you were seen
+        let gx = lastSeen.x - ghost.x,
+          gy = lastSeen.y - ghost.y;
+        const gd = Math.hypot(gx, gy);
+        if (gd > 1) {
+          ghost.x += (gx / gd) * GHOST_V * dt;
+          ghost.y += (gy / gd) * GHOST_V * dt;
+        }
+
+        alive += dt;
+        if (Math.hypot(ghost.x - pac.x, ghost.y - pac.y) < 15) {
+          caught = true;
+          msg.textContent = seen ? "Caught in the light." : "Caught.";
+          if (alive > best) best = alive;
+        }
+        scoreEl.textContent = `${alive.toFixed(1)}s · best ${best.toFixed(1)}s`;
+      }
+
+      // ---- draw ----
+      ctx.clearRect(0, 0, W, W);
+
+      // the spotlight
+      const lg = ctx.createRadialGradient(spot.x, spot.y, 2, spot.x, spot.y, SPOT_R);
+      lg.addColorStop(0, "rgba(255,246,214,0.19)");
+      lg.addColorStop(0.65, "rgba(255,246,214,0.09)");
+      lg.addColorStop(1, "rgba(255,246,214,0)");
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(spot.x, spot.y, SPOT_R, 0, 7);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,246,214,0.22)";
+      ctx.beginPath();
+      ctx.arc(spot.x, spot.y, SPOT_R, 0, 7);
+      ctx.stroke();
+
+      // where it still thinks you are, going stale
+      if (!seen && !caught) {
+        const fade = Math.max(0, 1 - blind / 3.4);
+        ctx.strokeStyle = `rgba(255,255,255,${0.12 + 0.3 * fade})`;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.arc(lastSeen.x, lastSeen.y, 9 + blind * 7, 0, 7);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // the ghost
+      const gg = ctx.createRadialGradient(ghost.x, ghost.y, 2, ghost.x, ghost.y, 15);
+      gg.addColorStop(0, "rgba(255,255,255,0.30)");
+      gg.addColorStop(1, "rgba(255,255,255,0.04)");
+      ctx.fillStyle = gg;
+      ctx.beginPath();
+      ctx.arc(ghost.x, ghost.y, 15, 0, 7);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.62)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(ghost.x, ghost.y, 13.5, 0, 7);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+
+      // you, dimmer when you are out of the light
+      ctx.globalAlpha = caught ? 1 : seen ? 1 : 0.72;
+      const open = caught ? 0.04 : 0.26 + Math.abs(Math.sin(mouth)) * 0.2;
+      const face = Math.atan2(aim.y - pac.y, aim.x - pac.x) || 0;
+      ctx.fillStyle = ACCENT;
+      ctx.beginPath();
+      ctx.moveTo(pac.x, pac.y);
+      ctx.arc(pac.x, pac.y, 11, face + open, face - open + 6.283);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+
+    const story = document.querySelector("article .max-w-3xl");
+    if (story) {
+      const io = new IntersectionObserver(
+        ([e]) => {
+          host.style.opacity = e.isIntersecting ? "1" : "0";
+          host.style.pointerEvents = e.isIntersecting ? "auto" : "none";
+        },
+        { rootMargin: "-90px 0px -15% 0px" },
+      );
+      io.observe(story);
+    }
+  }
+</script>
