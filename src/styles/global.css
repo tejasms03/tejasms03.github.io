@@ -1,41 +1,33 @@
 @import "tailwindcss";
 
 .primary {
-  color: #7836cf;
+  color: #e8e8ef;
 }
 .secondary {
-  color: #512092;
+  color: #a6a6b0;
 }
 .bg-primary {
-  background-color: #7836cf;
+  background-color: #e8e8ef;
 }
 .bg-secondary {
-  background-color: #512092;
+  background-color: #a6a6b0;
 }
 .text-primary {
-  color: #7836cf;
+  color: #e8e8ef;
 }
 
 /* reglas hover (usar estas clases directamente) */
 .hover-text-secondary:hover {
-  color: #7836cf;
+  color: #e8e8ef;
 }
 .hover-bg-secondary:hover {
-  background-color: #7836cf;
+  background-color: #e8e8ef;
 }
 .hover\:bg-secondary:hover {
-  background-color: #512092;
+  background-color: #a6a6b0;
 }
 .hover\:text-secondary:hover {
-  color: #512092;
-}
-
-.text-shadow {
-  text-shadow: 2px 2px 0 #620deb;
-}
-
-.text-shadow-cyan {
-  text-shadow: 2px 2px 0 #0debd8;
+  color: #a6a6b0;
 }
 
 /* estilos del home */
@@ -72,6 +64,3 @@
   animation: gradientMove2 8s ease-in-out infinite alternate;
 }
 
-.text-shadow {
-  text-shadow: 2px 2px 0 #6d0deb;
-}

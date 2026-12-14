@@ -23,7 +23,7 @@ const links = [
       <!-- Logo -->
       <a href="/" class="flex items-center">
         <h3
-          class="text-[#69c7c7] text-3xl font-bold drop-shadow-[1.5px_1.5px_0_#7836cf]"
+          class="text-[#e8e8ef] text-3xl font-bold"
         >
           
         </h3>
@@ -36,7 +36,7 @@ const links = [
             <li>
               <a
                 href={link.href}
-                class="nav-link font-bold transition-colors duration-300 text-white hover:text-[#7d2dac]"
+                class="nav-link text-[14px] font-medium text-[#9a9aa4] transition-colors duration-300 hover:text-white"
               >
                 {link.name}
               </a>
@@ -54,7 +54,7 @@ const links = [
             aria-label="LinkedIn"
           >
             <FaLinkedinIn
-              className="h-7 w-7 cursor-pointer hover:text-[#7836cf]"
+              className="h-7 w-7 cursor-pointer hover:text-white"
             />
           </a>
 
@@ -64,7 +64,7 @@ const links = [
             rel="noopener noreferrer"
             aria-label="GitHub"
           >
-            <FaGithub className="h-7 w-7 cursor-pointer hover:text-[#7836cf]" />
+            <FaGithub className="h-7 w-7 cursor-pointer hover:text-white" />
           </a>
         </li>
       </ul>
@@ -102,7 +102,7 @@ const links = [
           <li>
             <a
               href={link.href}
-              class="nav-link-mobile text-lg font-bold text-white hover:text-[#69c7c7] transition-colors duration-300"
+              class="nav-link-mobile text-lg font-bold text-white hover:text-[#e8e8ef] transition-colors duration-300"
             >
               {link.name}
             </a>
@@ -131,11 +131,11 @@ const links = [
         const href = hrefAttr?.replace(/\/$/, "") || "" || "/";
 
         if (href === currentPath) {
-          link.classList.add("text-[#7d2dac]", "font-extrabold");
+          link.classList.add("text-white", "font-extrabold");
           link.classList.remove("text-white");
         } else {
-          link.classList.remove("text-[#7d2dac]", "font-extrabold");
-          if (!link.classList.contains("hover:text-[#7d2dac]")) {
+          link.classList.remove("text-white", "font-extrabold");
+          if (!link.classList.contains("hover:text-white")) {
             link.classList.add("text-white");
           }
         }
