@@ -1,4 +1,8 @@
-import spheroSwarm from "../assets/img-projects/sphero-swarm.gif";
+import spheroShapeMorph from "../assets/img-projects/sphero-shape-morph.gif";
+import spheroCircle from "../assets/img-projects/sphero-circle.gif";
+import spheroFourOrbits from "../assets/img-projects/sphero-four-orbits.gif";
+import spheroShapeMorphPlot from "../assets/img-projects/sphero-shape-morph-plot.png";
+import spheroCirclePlot from "../assets/img-projects/sphero-circle-plot.png";
 import ukfMaze from "../assets/img-projects/ukf-maze.gif";
 import xwingTrench from "../assets/img-projects/xwing-trench.png";
 import xwingShip from "../assets/img-projects/xwing-ship.png";
@@ -29,7 +33,13 @@ export const proyectos = [
     titulo: "Sphero Swarm Lab",
     subtitulo: "A fleet of rolling robots that a language model can drive",
     acento: "#5dcaa5",
-    imagen: spheroSwarm.src,
+    imagen: spheroShapeMorph.src,
+    galeria: [
+      { src: spheroCircle.src, cap: "Three balls sharing one circle of radius 60 cm, at 6x speed" },
+      { src: spheroCirclePlot.src, cap: "The same run as the camera measured it: median positional error 1.7 cm" },
+      { src: spheroFourOrbits.src, cap: "Four balls, each on its own 30 cm orbit, at 4x speed" },
+      { src: spheroShapeMorphPlot.src, cap: "The shape morph, formation by formation: 22 moves, largest positional error 1.9 cm" },
+    ],
     resumen:
       "Five Spheros on a lab floor, simulated and real behind one interface, holding formation to 2.5 cm while a language model gives the orders.",
     tecnologias: ["Python", "Reinforcement Learning", "Swarm Robotics", "LLM Agents", "Computer Vision", "BLE"],
@@ -76,6 +86,14 @@ export const proyectos = [
           "The geometry is what limits it. The bar formation has an outer radius of 12.60 cm and so tops out at 18.95 rpm; the play formation is wider at 14.55 cm and tops out at 16.41 rpm. Both limits come from the same 25 cm/s cap on curved speed — spin a shape faster and the outermost ball is simply being asked to go quicker than it can. The tightest pair I can call is 25.20 cm apart, against a 25.1 cm floor, so the formations that look tightest are the ones closest to being impossible.",
           "Path following holds about 2.5 cm RMS error on the physical robots, 2.4 on a good run. The idea I keep coming back to is representing a trajectory as a road rather than a line — a band about 8.9 cm either side, a little wider than the ball — so staying inside becomes a condition you can satisfy instead of an error you are forever failing to drive to zero.",
           "The geometry has 34 tests of its own, and 72 pass across the formation, rotation and command layers together. This was demonstrated in the Motion Lab on 11 December 2026.",
+        ],
+      },
+      {
+        h: "One typed request, six robots",
+        p: [
+          "On 17 December 2026 the fleet ran a set of demos in which each one is a single typed request. The request gives the floor as 304.8 cm by 182.9 cm and every target as an x and y coordinate. The model turns that into tool calls and the balls move. The clip at the top of this page is one of them, at 24 times real speed.",
+          "That one is a shape morph. Six balls form an equilateral triangle, a square, a rectangle, a pentagon and a hexagon in turn, moving one at a time while the others hold still. Over the 22 moves the median positional error where a ball stopped was 1.1 cm and the largest was 1.9 cm, measured by the overhead camera.",
+          "Moving together is harder than stopping in place. Three balls sharing one circle of radius 60 cm held a median positional error of 1.7 cm, with a largest of 6.6 cm, and stayed within 0.01 of a lap of each other over 47 seconds. Four balls each circling its own 30 cm orbit held a median of 1.7 cm, with one excursion of 11.0 cm.",
         ],
       },
       {
