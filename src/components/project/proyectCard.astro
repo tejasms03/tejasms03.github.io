@@ -9,6 +9,8 @@ export interface Props {
   tecnologias: string[];
   categoria?: string;
   index: number;
+  /** Let the card fill its grid cell instead of sitting at a fixed width. */
+  fill?: boolean;
 }
 
 const {
@@ -21,19 +23,24 @@ const {
   tecnologias,
   categoria,
   index,
+  fill = false,
 } = Astro.props;
 
 // Only the first few chips fit on a card without the tags crowding out the
 // title; the rest live on the project's own page.
 const chips = tecnologias.slice(0, 3);
 const extra = tecnologias.length - chips.length;
+
+// /proyectos/ lays the cards out with flex-wrap, so they need a fixed width
+// there. In a grid a fixed width leaves dead space in every cell.
+const width = fill ? "w-full" : "w-[400px] lg:w-[320px]";
 ---
 
 <a
   href={`/proyectos/${slug}/`}
   data-index={index}
   data-categoria={categoria ?? ""}
-  class="project-card group z-10 flex w-[400px] flex-col overflow-hidden rounded-xl bg-[#141417] ring-1 ring-white/5 transition-all duration-200 hover:ring-white/15 lg:w-[320px]"
+  class={`project-card group z-10 flex flex-col overflow-hidden rounded-xl bg-[#141417] ring-1 ring-white/5 transition-all duration-200 hover:ring-white/15 ${width}`}
 >
   <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#1c1c22]">
     <img

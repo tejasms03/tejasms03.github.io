@@ -93,9 +93,9 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-96 max-w-md rounded-lg bg-gray-900 shadow-lg drop-shadow-[4px_4px_0_#7836cf]">
+        <div className="absolute right-0 z-50 mt-2 w-96 max-w-md rounded-lg bg-[#121215] ring-1 ring-white/10 shadow-lg">
           <div className="p-3">
-            <h4 className="mb-2 text-sm font-bold text-gray-200 drop-shadow-[1px_1px_0_#7836cf]">
+            <h4 className="mb-2 text-sm font-bold text-[#b6b6c0]">
               Notifications
             </h4>
 
