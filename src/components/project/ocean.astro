@@ -1,73 +1,40 @@
 ---
 // Depth background for La Pulga: a cresting wave at the surface, water that
 // darkens as you read down, and bubbles going up the whole way.
+// The wave is a 7-frame sprite sheet, its paper keyed out to transparency.
+import waveSheet from "../../assets/wave-sheet.png";
 ---
 
 <div id="oc" class="pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
 <canvas id="oc-bubbles" class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></canvas>
 
-<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" aria-hidden="true">
-  <svg
-    class="block w-full"
-    style="height:min(42vw,340px)"
-    viewBox="0 0 1440 340"
-    preserveAspectRatio="xMidYMax slice"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="oc-body" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#5cbfe4" stop-opacity="0.98"></stop>
-        <stop offset="0.55" stop-color="#2585b0" stop-opacity="0.92"></stop>
-        <stop offset="1" stop-color="#0a3148" stop-opacity="0"></stop>
-      </linearGradient>
-      <linearGradient id="oc-deep" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2d8fba" stop-opacity="0.85"></stop>
-        <stop offset="1" stop-color="#0a3148" stop-opacity="0"></stop>
-      </linearGradient>
-    </defs>
-
-    <path d="M0 150 C 200 132, 420 168, 700 158 C 980 148, 1200 176, 1440 160 L1440 340 L0 340 Z"
-      fill="url(#oc-deep)" opacity="0.65"></path>
-
-    <g transform="translate(-250 -16)">
-    <path
-      d="M0 150 C 150 128, 300 170, 450 158 C 620 144, 760 104, 920 116 C 1080 128, 1200 170, 1320 162 C 1380 158, 1420 150, 1440 144 L1440 340 L0 340 Z"
-      fill="url(#oc-deep)"></path>
-
-    <path
-      d="M0 196 C 120 180, 210 150, 330 140 C 430 132, 500 96, 560 62 C 616 30, 690 10, 772 18 C 884 29, 956 92, 980 160 C 956 120, 916 92, 866 88 C 922 110, 956 158, 952 212 C 936 166, 896 134, 846 136 C 902 160, 924 208, 908 252 C 904 206, 872 172, 826 170 C 762 167, 706 200, 664 232 C 596 246, 520 238, 452 228 C 360 214, 268 216, 180 232 C 110 244, 50 250, 0 248 Z"
-      fill="url(#oc-body)"></path>
-
-    <path
-      d="M0 196 C 120 180, 210 150, 330 140 C 430 132, 500 96, 560 62 C 616 30, 690 10, 772 18 C 884 29, 956 92, 980 160"
-      fill="none" stroke="#f4fcfe" stroke-width="4" stroke-linecap="round" opacity="0.92"></path>
-
-    <g fill="none" stroke="#e4f4fa" stroke-linecap="round">
-      <path d="M772 18 C 700 14, 636 38, 592 74" stroke-width="2.4" opacity="0.75"></path>
-      <path d="M866 88 C 822 70, 772 62, 726 72" stroke-width="2" opacity="0.6"></path>
-      <path d="M846 136 C 806 120, 764 116, 724 126" stroke-width="1.8" opacity="0.5"></path>
-      <path d="M826 170 C 790 158, 752 158, 718 170" stroke-width="1.6" opacity="0.42"></path>
-      <path d="M330 140 C 392 134, 446 116, 486 88" stroke-width="1.6" opacity="0.4"></path>
-    </g>
-
-    <g fill="none" stroke="#f2fbfd" stroke-width="2.6" stroke-linecap="round">
-      <path d="M884 34 a13 13 0 1 1 -13 -13" opacity="0.85"></path>
-      <path d="M948 112 a10 10 0 1 1 -10 -10" opacity="0.7"></path>
-      <path d="M948 196 a8 8 0 1 1 -8 -8" opacity="0.6"></path>
-      <path d="M600 60 a7 7 0 1 1 -7 -7" opacity="0.55"></path>
-    </g>
-
-    <g fill="#f2fbfd">
-      <circle cx="906" cy="26" r="3.4" opacity="0.8"></circle>
-      <circle cx="962" cy="140" r="2.6" opacity="0.65"></circle>
-      <circle cx="930" cy="230" r="2.2" opacity="0.5"></circle>
-      <circle cx="566" cy="46" r="2.4" opacity="0.55"></circle>
-    </g>
-    </g>
-  </svg>
+<div id="oc-band" class="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" aria-hidden="true">
+  <div id="oc-wave" style={`--sheet:url(${waveSheet.src})`}></div>
 </div>
 
 <style is:global>
+  #oc-wave {
+    height: min(30vw, 280px);
+    background-image: var(--sheet);
+    background-repeat: no-repeat;
+    background-size: 700% auto;
+    background-position: 0% 40%;
+    animation: oc-swell 1.05s steps(7) infinite;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
+    opacity: 0.9;
+  }
+  @keyframes oc-swell {
+    to {
+      background-position: 100% 40%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #oc-wave {
+      animation: none;
+    }
+  }
+
   /* the page's own panels have to get out of the way of the water */
   body:has(#oc) {
     background: transparent;
@@ -79,6 +46,19 @@
 </style>
 
 <script>
+  const band = document.getElementById("oc-band");
+  const header = document.querySelector("article > header");
+  if (band && header) {
+    const place = () => {
+      const story = document.querySelector("article .max-w-3xl");
+      band.style.top = header.offsetHeight + "px";
+      if (story) story.style.paddingTop = Math.round(band.offsetHeight * 0.86) + "px";
+    };
+    place();
+    addEventListener("resize", place);
+    addEventListener("load", place);
+  }
+
   const bg = document.getElementById("oc");
   const cv = document.getElementById("oc-bubbles");
   if (bg && cv) {
