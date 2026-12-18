@@ -37,6 +37,7 @@ const acciones = [
 import Shootout from "../../components/project/shootout.astro";
 import Shadow from "../../components/project/shadow.astro";
 import MarginGame from "../../components/project/margin-game.astro";
+import Ocean from "../../components/project/ocean.astro";
 const SHOOTOUT = ["football-rl"];
 const SHADOW = ["depth-gated-ukf"];
 const GAMES = {
@@ -54,7 +55,8 @@ const GAMES = {
   {SHADOW.includes(proyecto.slug) && <Shadow acento={proyecto.acento} />}
   {GAMES[proyecto.slug] && <MarginGame game={GAMES[proyecto.slug]} acento={proyecto.acento} />}
 
-  <article class="mt-[72px]">
+  <article class="relative mt-[72px]">
+    {proyecto.slug === "la-pulga" && <Ocean />}
     <header class="relative overflow-hidden border-b border-white/5 bg-[#101013]">
       <div
         class="absolute inset-x-0 top-0 h-[3px]"

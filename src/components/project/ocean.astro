@@ -1,0 +1,165 @@
+---
+// Depth background for La Pulga: a cresting wave at the surface, water that
+// darkens as you read down, and bubbles going up the whole way.
+---
+
+<div id="oc" class="pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
+<canvas id="oc-bubbles" class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></canvas>
+
+<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" aria-hidden="true">
+  <svg
+    class="block w-full"
+    style="height:min(42vw,340px)"
+    viewBox="0 0 1440 340"
+    preserveAspectRatio="xMidYMax slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="oc-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5cbfe4" stop-opacity="0.98"></stop>
+        <stop offset="0.55" stop-color="#2585b0" stop-opacity="0.92"></stop>
+        <stop offset="1" stop-color="#0a3148" stop-opacity="0"></stop>
+      </linearGradient>
+      <linearGradient id="oc-deep" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2d8fba" stop-opacity="0.85"></stop>
+        <stop offset="1" stop-color="#0a3148" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+
+    <path d="M0 150 C 200 132, 420 168, 700 158 C 980 148, 1200 176, 1440 160 L1440 340 L0 340 Z"
+      fill="url(#oc-deep)" opacity="0.65"></path>
+
+    <g transform="translate(-250 -16)">
+    <path
+      d="M0 150 C 150 128, 300 170, 450 158 C 620 144, 760 104, 920 116 C 1080 128, 1200 170, 1320 162 C 1380 158, 1420 150, 1440 144 L1440 340 L0 340 Z"
+      fill="url(#oc-deep)"></path>
+
+    <path
+      d="M0 196 C 120 180, 210 150, 330 140 C 430 132, 500 96, 560 62 C 616 30, 690 10, 772 18 C 884 29, 956 92, 980 160 C 956 120, 916 92, 866 88 C 922 110, 956 158, 952 212 C 936 166, 896 134, 846 136 C 902 160, 924 208, 908 252 C 904 206, 872 172, 826 170 C 762 167, 706 200, 664 232 C 596 246, 520 238, 452 228 C 360 214, 268 216, 180 232 C 110 244, 50 250, 0 248 Z"
+      fill="url(#oc-body)"></path>
+
+    <path
+      d="M0 196 C 120 180, 210 150, 330 140 C 430 132, 500 96, 560 62 C 616 30, 690 10, 772 18 C 884 29, 956 92, 980 160"
+      fill="none" stroke="#f4fcfe" stroke-width="4" stroke-linecap="round" opacity="0.92"></path>
+
+    <g fill="none" stroke="#e4f4fa" stroke-linecap="round">
+      <path d="M772 18 C 700 14, 636 38, 592 74" stroke-width="2.4" opacity="0.75"></path>
+      <path d="M866 88 C 822 70, 772 62, 726 72" stroke-width="2" opacity="0.6"></path>
+      <path d="M846 136 C 806 120, 764 116, 724 126" stroke-width="1.8" opacity="0.5"></path>
+      <path d="M826 170 C 790 158, 752 158, 718 170" stroke-width="1.6" opacity="0.42"></path>
+      <path d="M330 140 C 392 134, 446 116, 486 88" stroke-width="1.6" opacity="0.4"></path>
+    </g>
+
+    <g fill="none" stroke="#f2fbfd" stroke-width="2.6" stroke-linecap="round">
+      <path d="M884 34 a13 13 0 1 1 -13 -13" opacity="0.85"></path>
+      <path d="M948 112 a10 10 0 1 1 -10 -10" opacity="0.7"></path>
+      <path d="M948 196 a8 8 0 1 1 -8 -8" opacity="0.6"></path>
+      <path d="M600 60 a7 7 0 1 1 -7 -7" opacity="0.55"></path>
+    </g>
+
+    <g fill="#f2fbfd">
+      <circle cx="906" cy="26" r="3.4" opacity="0.8"></circle>
+      <circle cx="962" cy="140" r="2.6" opacity="0.65"></circle>
+      <circle cx="930" cy="230" r="2.2" opacity="0.5"></circle>
+      <circle cx="566" cy="46" r="2.4" opacity="0.55"></circle>
+    </g>
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  /* the page's own panels have to get out of the way of the water */
+  body:has(#oc) {
+    background: transparent;
+  }
+  body:has(#oc) article > header {
+    background: transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+</style>
+
+<script>
+  const bg = document.getElementById("oc");
+  const cv = document.getElementById("oc-bubbles");
+  if (bg && cv) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // shallow at the surface, almost the site's own black at the bottom
+    const SHALLOW = [
+      [13, 72, 100],
+      [7, 40, 60],
+    ];
+    const DEEP = [
+      [5, 22, 33],
+      [12, 12, 14],
+    ];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+    const paint = () => {
+      const span = Math.max(1, document.body.scrollHeight - innerHeight);
+      const t = Math.min(1, Math.max(0, scrollY / span));
+      const top = mix(SHALLOW[0], DEEP[0], t);
+      const bot = mix(SHALLOW[1], DEEP[1], t);
+      bg.style.background = `linear-gradient(180deg, ${rgb(top)}, ${rgb(bot)})`;
+      return t;
+    };
+    let depth = paint();
+    addEventListener("scroll", () => (depth = paint()), { passive: true });
+
+    const ctx = cv.getContext("2d");
+    let dpr = 1,
+      W = 0,
+      H = 0;
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = innerWidth;
+      H = innerHeight;
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    addEventListener("resize", size);
+
+    const N = 52;
+    const seed = () => ({
+      x: Math.random() * W,
+      y: H + Math.random() * H,
+      r: 1 + Math.random() * 3.2,
+      v: 14 + Math.random() * 34,
+      w: 0.4 + Math.random() * 1.1,
+      p: Math.random() * 6.28,
+    });
+    const bub = Array.from({ length: N }, seed);
+
+    let last = performance.now();
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      // deeper down there is less light and less air, so fewer and fainter
+      const show = Math.round(N * (1 - depth * 0.28));
+      for (let i = 0; i < bub.length; i++) {
+        const b = bub[i];
+        if (!still) {
+          b.y -= b.v * dt;
+          b.p += dt * b.w;
+        }
+        if (b.y < -10) Object.assign(b, seed(), { y: H + 10 });
+        if (i >= show) continue;
+        const x = b.x + Math.sin(b.p) * 9;
+        const a = (0.1 + 0.24 * (1 - b.y / H)) * (1 - depth * 0.22);
+        ctx.strokeStyle = `rgba(214,240,250,${a + 0.07})`;
+        ctx.fillStyle = `rgba(190,228,243,${a * 0.5})`;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.arc(x, b.y, b.r, 0, 7);
+        ctx.fill();
+        ctx.stroke();
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>

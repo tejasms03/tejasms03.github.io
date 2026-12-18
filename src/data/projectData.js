@@ -10,6 +10,9 @@ import xwingAsteroids from "../assets/img-projects/xwing-asteroids.png";
 import xwingMaze from "../assets/img-projects/xwing-maze.png";
 import xwingTube from "../assets/img-projects/xwing-tube.png";
 import xwingCancellation from "../assets/img-projects/xwing-cancellation.png";
+import xwingKick from "../assets/img-projects/xwing-kick.gif";
+import xwingRate from "../assets/img-projects/xwing-rate.gif";
+import xwingThruster from "../assets/img-projects/xwing-thruster.gif";
 import rlFootball from "../assets/img-projects/rl-football.gif";
 import mtahPossession from "../assets/img-projects/mtah-possession.png";
 import motionBridge from "../assets/img-projects/motionbridge.gif";
@@ -225,8 +228,12 @@ export const proyectos = [
     titulo: "X-Wing MPPI",
     subtitulo: "Flying a trench run with sampling control and no aerodynamics",
     acento: "#f0997b",
-    imagen: xwingTrench.src,
+    imagen: xwingKick.src,
     galeria: [
+      { src: xwingKick.src, cap: "A 120 m/s debris hit, same seed twice. Left: no learning, into the wall. Right: the ship learns the gravity its map is missing and gets through" },
+      { src: xwingRate.src, cap: "Gravity changing three times faster. Red is the real pull, grey is the ship's wrong map, blue is map plus what it has learned" },
+      { src: xwingThruster.src, cap: "A side thruster drops to half power mid-flight. The estimate shifts away from gravity to cover the missing thrust" },
+      { src: xwingTrench.src, cap: "The procedural Death Star trench at 100 m/s" },
       { src: xwingShip.src, cap: "10,000 kg rigid body, thrust along the nose" },
       { src: xwingAsteroids.src, cap: "An asteroid field, with no pre-built map" },
       { src: xwingMaze.src, cap: "A 3D labyrinth, found by raycast" },
@@ -235,7 +242,7 @@ export const proyectos = [
     ],
     resumen:
       "A simulated X-wing down a procedural Death Star trench at 100 m/s, flown by guessing a thousand futures every tick and blending them.",
-    tecnologias: ["Python", "MuJoCo", "MPPI", "Control Systems"],
+    tecnologias: ["Python", "MuJoCo", "MPPI", "LQR", "Adaptive Control", "Control Systems"],
     demo: "#",
     codigo: "#",
     categoria: ["software"],
@@ -262,9 +269,17 @@ export const proyectos = [
         ],
       },
       {
+        h: "Flying a gravity field nobody mapped properly",
+        p: [
+          "The follow-on is a team project at NYU with Kamalam Sai Sivakumar, and the adaptive controller is hers. The ship starts with a wrong asteroid map: one of seven rocks missing, the rest off by about 20% in mass and 25 m in position. That leaves an average gravity error of 22 m/s2, enough to put the ship into the corridor wall in about two seconds.",
+          "It learns the leftover pull while flying. Three numbers, re-estimated every 30 ms by least squares on the gap between where the ship predicted it would be and where it actually is, then cancelled by the thrusters along with the map. The tracking controller underneath never sees gravity at all.",
+          "Across 18 seeds the gravity error drops from about 23 to 3.2 m/s2, and 16 of 18 runs survive an 80 m/s debris hit against 11 without learning. The honest part: a better estimate does not always mean more runs get through, because on some tests the failures come from speed and thrust limits rather than from the gravity error.",
+        ],
+      },
+      {
         h: "State",
         p: [
-          "14 commits, 38 automated tests. The repository is private at the moment, so there is no code link here yet.",
+          "49 automated tests, 11 of them on the gravity field alone — Newton check, free-fall against an independent integration, and the cancellation limit. The repository is private at the moment, so there is no code link here yet.",
         ],
       },
     ],
