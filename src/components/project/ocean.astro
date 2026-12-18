@@ -8,31 +8,78 @@ import waveSheet from "../../assets/wave-sheet.png";
 <div id="oc" class="pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
 <canvas id="oc-bubbles" class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></canvas>
 
-<div id="oc-band" class="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" aria-hidden="true">
-  <div id="oc-wave" style={`--sheet:url(${waveSheet.src})`}></div>
+<div id="oc-band" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(30vw,280px)] overflow-hidden" aria-hidden="true">
+  <div class="oc-wave" id="oc-wave-a" style={`--sheet:url(${waveSheet.src})`}></div>
+  <div class="oc-wave" id="oc-wave-b" style={`--sheet:url(${waveSheet.src})`}></div>
+  <div id="oc-surface">
+    <div class="oc-sheen"></div>
+    <div class="oc-body"></div>
+    <div class="oc-glint"></div>
+  </div>
 </div>
 
 <style is:global>
-  #oc-wave {
-    height: min(30vw, 280px);
+  .oc-wave {
+    position: absolute;
+    inset: 0;
     background-image: var(--sheet);
     background-repeat: no-repeat;
     background-size: 700% auto;
     background-position: 0% 40%;
-    animation: oc-swell 1.05s steps(7) infinite;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
-    opacity: 0.9;
+    opacity: 0;
   }
-  @keyframes oc-swell {
-    to {
-      background-position: 100% 40%;
-    }
+
+  /* the surface the wave stands on, rather than the wave floating on the page */
+  #oc-surface {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 64%;
+    pointer-events: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    #oc-wave {
-      animation: none;
-    }
+  #oc-surface .oc-sheen {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(190, 228, 243, 0.42) 22%,
+      rgba(190, 228, 243, 0.5) 58%,
+      transparent
+    );
+    filter: blur(0.4px);
+  }
+  #oc-surface .oc-body {
+    position: absolute;
+    inset: 2px 0 0;
+    background: linear-gradient(
+      180deg,
+      rgba(100, 180, 212, 0.3) 0%,
+      rgba(42, 120, 158, 0.26) 26%,
+      rgba(10, 52, 74, 0.2) 62%,
+      rgba(6, 28, 41, 0) 100%
+    );
+  }
+  #oc-surface .oc-glint {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    left: 0;
+    height: 120px;
+    opacity: 0.5;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(190, 228, 243, 0.14) 0 1px,
+      transparent 1px 9px
+    );
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+    mask-image: linear-gradient(180deg, #000, transparent);
   }
 
   /* the page's own panels have to get out of the way of the water */
@@ -57,6 +104,49 @@ import waveSheet from "../../assets/wave-sheet.png";
     place();
     addEventListener("resize", place);
     addEventListener("load", place);
+  }
+
+  const waveA = document.getElementById("oc-wave-a");
+  const waveB = document.getElementById("oc-wave-b");
+  if (waveA && waveB) {
+    const FRAMES = 7;
+    const HOLD = 170; // ms a frame is held, before the blend into the next
+    const PEAK = 0.9;
+    const at = (i) => (i / (FRAMES - 1)) * 100 + "% 40%";
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      waveA.style.backgroundPosition = at(3);
+      waveA.style.opacity = String(PEAK);
+    } else {
+      // The sheet is not a seamless loop: its last frame back to its first
+      // changes about 44k pixels against 30-38k for every other step, which
+      // reads as a jolt in the stipple. Running forward then backward never
+      // takes that step, and blending each frame into the next keeps the
+      // movement from snapping.
+      let t = 0;
+      let dir = 1;
+      let last = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(64, now - last);
+        last = now;
+        t += (dir * dt) / HOLD;
+        if (t >= FRAMES - 1) {
+          t = FRAMES - 1;
+          dir = -1;
+        } else if (t <= 0) {
+          t = 0;
+          dir = 1;
+        }
+        const i = Math.floor(t);
+        const blend = t - i;
+        waveA.style.backgroundPosition = at(i);
+        waveA.style.opacity = String(PEAK);
+        waveB.style.backgroundPosition = at(Math.min(FRAMES - 1, i + 1));
+        waveB.style.opacity = String(PEAK * blend);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
   }
 
   const bg = document.getElementById("oc");
