@@ -198,8 +198,63 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
       v: 14 + Math.random() * 34,
       w: 0.4 + Math.random() * 1.1,
       p: Math.random() * 6.28,
+      ox: 0,
+      ov: 0,
     });
     const bub = Array.from({ length: N }, seed);
+
+    // The canvas never takes the pointer, so links keep working; the pointer
+    // is read off the window instead.
+    let px = -1e4;
+    let py = -1e4;
+    addEventListener("pointermove", (e) => {
+      px = e.clientX;
+      py = e.clientY;
+    }, { passive: true });
+    addEventListener("pointerleave", () => {
+      px = -1e4;
+      py = -1e4;
+    }, { passive: true });
+
+    const NUDGE_R = 86; // how close the pointer has to be to shift one
+    const NUDGE_MAX = 14; // and how far it can ever be shifted
+    const HIT_R = 46; // forgiving aim: a dodging bubble has to stay catchable
+    const LOITER = 0.12; // and all but parks under the pointer, rather than fleeing
+
+    const pops = [];
+    const burst = (x, y, r) => {
+      const bits = [];
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * 6.28 + Math.random() * 0.8;
+        const s = 42 + Math.random() * 58;
+        bits.push({
+          x,
+          y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s - 22, // they are in water, so they drift up
+          r: 0.7 + Math.random() * 1.3,
+        });
+      }
+      pops.push({ x, y, r, t: 0, bits });
+    };
+
+    addEventListener("pointerdown", (e) => {
+      let best = -1;
+      let bestD = HIT_R;
+      for (let i = 0; i < bub.length; i++) {
+        const b = bub[i];
+        const bx = b.x + Math.sin(b.p) * 9 + b.ox;
+        const d = Math.hypot(e.clientX - bx, e.clientY - b.y);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      }
+      if (best < 0) return;
+      const b = bub[best];
+      burst(b.x + Math.sin(b.p) * 9 + b.ox, b.y, b.r);
+      Object.assign(b, seed(), { y: H + 10 });
+    }, { passive: true });
 
     let last = performance.now();
     const frame = (now) => {
@@ -211,12 +266,36 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
       for (let i = 0; i < bub.length; i++) {
         const b = bub[i];
         if (!still) {
-          b.y -= b.v * dt;
+          // Near the pointer a bubble hesitates instead of sprinting off, so
+          // it can actually be caught. Measured without this, hovering then
+          // clicking hit 0 of 6 attempts: the rise alone carried it out of reach.
+          const near = Math.hypot(b.x + Math.sin(b.p) * 9 + b.ox - px, b.y - py);
+          const slow =
+            near >= NUDGE_R
+              ? 1
+              : near <= HIT_R
+                ? LOITER // close enough to click: it essentially waits there
+                : LOITER + (1 - LOITER) * ((near - HIT_R) / (NUDGE_R - HIT_R));
+          b.y -= b.v * slow * dt;
           b.p += dt * b.w;
         }
         if (b.y < -10) Object.assign(b, seed(), { y: H + 10 });
         if (i >= show) continue;
-        const x = b.x + Math.sin(b.p) * 9;
+        if (!still) {
+          // a lazy sidestep, not an escape: heavily damped, sprung back to
+          // its own line, and capped, so the pointer can always catch it
+          const here = b.x + Math.sin(b.p) * 9 + b.ox;
+          const dx = here - px;
+          const dy = b.y - py;
+          const d = Math.hypot(dx, dy);
+          if (d < NUDGE_R && d > 0.01) {
+            b.ov += (dx / d) * (1 - d / NUDGE_R) * 190 * dt;
+          }
+          b.ov -= b.ox * 6 * dt; // spring home
+          b.ov *= Math.pow(0.09, dt); // and settle quickly
+          b.ox = Math.max(-NUDGE_MAX, Math.min(NUDGE_MAX, b.ox + b.ov * dt));
+        }
+        const x = b.x + Math.sin(b.p) * 9 + b.ox;
         const a = (0.1 + 0.24 * (1 - b.y / H)) * (1 - depth * 0.22);
         ctx.strokeStyle = `rgba(214,240,250,${a + 0.07})`;
         ctx.fillStyle = `rgba(190,228,243,${a * 0.5})`;
@@ -225,6 +304,32 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
         ctx.arc(x, b.y, b.r, 0, 7);
         ctx.fill();
         ctx.stroke();
+      }
+
+      for (let i = pops.length - 1; i >= 0; i--) {
+        const q = pops[i];
+        q.t += dt;
+        const k = q.t / 0.46;
+        if (k >= 1) {
+          pops.splice(i, 1);
+          continue;
+        }
+        const fade = 1 - k;
+        ctx.strokeStyle = `rgba(226,246,253,${fade * 0.75})`;
+        ctx.lineWidth = 2.2 * fade + 0.2;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, q.r + k * 23, 0, 7);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(214,240,250,${fade * 0.8})`;
+        for (const s of q.bits) {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vx *= Math.pow(0.25, dt);
+          s.vy = s.vy * Math.pow(0.4, dt) - 36 * dt;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * fade, 0, 7);
+          ctx.fill();
+        }
       }
       requestAnimationFrame(frame);
     };
