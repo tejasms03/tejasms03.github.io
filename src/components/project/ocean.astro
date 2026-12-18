@@ -1,16 +1,38 @@
 ---
 // Depth background for La Pulga: a cresting wave at the surface, water that
 // darkens as you read down, and bubbles going up the whole way.
-// The wave is a 7-frame sprite sheet, its paper keyed out to transparency.
-import waveSheet from "../../assets/wave-sheet.png";
+// The surface is a nami band: one tile, repeated and drifting. Because it
+// tiles it has no loop to jump at, unlike the sprite sheet it replaces.
+const TILE = 360;
+const TILES = 16;
+const LINE =
+  "M0,80 C40,80 55,34 100,34 C145,34 160,80 200,80 C240,80 258,62 290,62 C325,62 340,80 360,80";
+// each curl starts on a point the crest line itself passes through, so it
+// peels off the wave instead of floating above it
+const CURL_BIG = "M100,34 C113,24 129,31 128,43 C127,53 115,56 109,49 C104,43 109,37 115,39";
+const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 296,64 300,65";
 ---
 
 <div id="oc" class="pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
 <canvas id="oc-bubbles" class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></canvas>
 
-<div id="oc-band" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(30vw,280px)] overflow-hidden" aria-hidden="true">
-  <div class="oc-wave" id="oc-wave-a" style={`--sheet:url(${waveSheet.src})`}></div>
-  <div class="oc-wave" id="oc-wave-b" style={`--sheet:url(${waveSheet.src})`}></div>
+<div id="oc-band" class="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" aria-hidden="true">
+  <div id="oc-nami">
+    <svg width={TILE * TILES} height="120" viewBox={`0 0 ${TILE * TILES} 120`} fill="none">
+      <defs>
+        <g id="oc-tile">
+          <path d={LINE} stroke="#cfeaf7" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+          <path d={LINE} stroke="#9bd0e8" stroke-width="1.5" stroke-linecap="round" opacity="0.55" transform="translate(0,13)" />
+          <path d={LINE} stroke="#6fb2cf" stroke-width="1.2" stroke-linecap="round" opacity="0.38" transform="translate(0,25)" />
+          <path d={CURL_BIG} stroke="#cfeaf7" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+          <path d={CURL_SMALL} stroke="#cfeaf7" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </defs>
+      <g class="oc-drift">
+        {Array.from({ length: TILES }, (_, i) => <use href="#oc-tile" x={i * TILE} />)}
+      </g>
+    </svg>
+  </div>
   <div id="oc-surface">
     <div class="oc-sheen"></div>
     <div class="oc-body"></div>
@@ -19,16 +41,35 @@ import waveSheet from "../../assets/wave-sheet.png";
 </div>
 
 <style is:global>
-  .oc-wave {
+  #oc-band {
+    height: 164px;
+  }
+  #oc-nami {
     position: absolute;
-    inset: 0;
-    background-image: var(--sheet);
-    background-repeat: no-repeat;
-    background-size: 700% auto;
-    background-position: 0% 40%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
-    opacity: 0;
+    top: 26px;
+    right: 0;
+    left: 0;
+    height: 120px;
+    overflow: hidden;
+  }
+  #oc-nami svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  /* one tile's width, so the band repeats onto itself with nothing to jump at */
+  .oc-drift {
+    animation: oc-drift 56s linear infinite;
+  }
+  @keyframes oc-drift {
+    to {
+      transform: translateX(-360px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .oc-drift {
+      animation: none;
+    }
   }
 
   /* the surface the wave stands on, rather than the wave floating on the page */
@@ -37,7 +78,7 @@ import waveSheet from "../../assets/wave-sheet.png";
     right: 0;
     bottom: 0;
     left: 0;
-    height: 64%;
+    height: 116px;
     pointer-events: none;
   }
   #oc-surface .oc-sheen {
@@ -99,54 +140,11 @@ import waveSheet from "../../assets/wave-sheet.png";
     const place = () => {
       const story = document.querySelector("article .max-w-3xl");
       band.style.top = header.offsetHeight + "px";
-      if (story) story.style.paddingTop = Math.round(band.offsetHeight * 0.86) + "px";
+      if (story) story.style.paddingTop = Math.round(band.offsetHeight * 0.72) + "px";
     };
     place();
     addEventListener("resize", place);
     addEventListener("load", place);
-  }
-
-  const waveA = document.getElementById("oc-wave-a");
-  const waveB = document.getElementById("oc-wave-b");
-  if (waveA && waveB) {
-    const FRAMES = 7;
-    const HOLD = 170; // ms a frame is held, before the blend into the next
-    const PEAK = 0.9;
-    const at = (i) => (i / (FRAMES - 1)) * 100 + "% 40%";
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      waveA.style.backgroundPosition = at(3);
-      waveA.style.opacity = String(PEAK);
-    } else {
-      // The sheet is not a seamless loop: its last frame back to its first
-      // changes about 44k pixels against 30-38k for every other step, which
-      // reads as a jolt in the stipple. Running forward then backward never
-      // takes that step, and blending each frame into the next keeps the
-      // movement from snapping.
-      let t = 0;
-      let dir = 1;
-      let last = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(64, now - last);
-        last = now;
-        t += (dir * dt) / HOLD;
-        if (t >= FRAMES - 1) {
-          t = FRAMES - 1;
-          dir = -1;
-        } else if (t <= 0) {
-          t = 0;
-          dir = 1;
-        }
-        const i = Math.floor(t);
-        const blend = t - i;
-        waveA.style.backgroundPosition = at(i);
-        waveA.style.opacity = String(PEAK);
-        waveB.style.backgroundPosition = at(Math.min(FRAMES - 1, i + 1));
-        waveB.style.opacity = String(PEAK * blend);
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
   }
 
   const bg = document.getElementById("oc");
