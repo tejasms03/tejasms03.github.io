@@ -191,9 +191,12 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
     addEventListener("resize", size);
 
     const N = 52;
-    const seed = () => ({
+    // `below` seeds one out of sight to rise in later; the first set is spread
+    // through the water instead, or the page opens on an empty sea and takes
+    // most of a minute to fill.
+    const seed = (below = true) => ({
       x: Math.random() * W,
-      y: H + Math.random() * H,
+      y: below ? H + Math.random() * H : Math.random() * (H + 40) - 20,
       r: 1 + Math.random() * 3.2,
       v: 14 + Math.random() * 34,
       w: 0.4 + Math.random() * 1.1,
@@ -201,7 +204,7 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
       ox: 0,
       ov: 0,
     });
-    const bub = Array.from({ length: N }, seed);
+    const bub = Array.from({ length: N }, () => seed(false));
 
     // The canvas never takes the pointer, so links keep working; the pointer
     // is read off the window instead.
