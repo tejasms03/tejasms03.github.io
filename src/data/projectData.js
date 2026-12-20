@@ -34,7 +34,7 @@ export const proyectos = [
   {
     slug: "sphero-swarm",
     titulo: "Sphero Swarm Lab",
-    subtitulo: "A fleet of rolling robots that a language model can drive",
+    subtitulo: "Five Spheros, simulated and real behind one interface, holding formation to 2.5 cm while a language model issues the orders.",
     acento: "#5dcaa5",
     imagen: spheroShapeMorph.src,
     galeria: [
@@ -118,7 +118,7 @@ export const proyectos = [
   {
     slug: "depth-gated-ukf",
     titulo: "Depth-Gated UKF",
-    subtitulo: "Teaching a fixed camera to use something it alone can know",
+    subtitulo: "A ceiling-mounted camera is shown the empty room once, so depth gating discards 307,200 pixels a frame and tracks on the few hundred that remain.",
     acento: "#85b7eb",
     imagen: ukfMaze.src,
     resumen:
@@ -154,7 +154,7 @@ export const proyectos = [
   {
     slug: "la-pulga",
     titulo: "La Pulga",
-    subtitulo: "A $350 submarine that takes orders in diver sign language",
+    subtitulo: "A $350 PVC submarine with no cable and no radio, taking its commands through the camera in standard diver sign language.",
     acento: "#4cc9e8",
     imagen: lapulga.src,
     galeria: [
@@ -226,7 +226,7 @@ export const proyectos = [
   {
     slug: "xwing-mppi",
     titulo: "X-Wing MPPI",
-    subtitulo: "Flying a trench run with sampling control and no aerodynamics",
+    subtitulo: "Sampling-based control learned properly: a thousand futures guessed and blended every tick, flying a procedural trench at 100 m/s.",
     acento: "#f0997b",
     imagen: xwingKick.src,
     galeria: [
@@ -287,7 +287,7 @@ export const proyectos = [
   {
     slug: "football-rl",
     titulo: "Football RL — the Manager",
-    subtitulo: "Can a coach who changes the plan mid-match beat the best fixed plan?",
+    subtitulo: "A coach policy that re-reads the match every ten seconds and re-instructs eleven players, tested against the best fixed plan.",
     acento: "#97c459",
     imagen: rlFootball.src,
     resumen:
@@ -347,7 +347,7 @@ export const proyectos = [
   {
     slug: "possession-labels",
     titulo: "Possession from Tracking Data",
-    subtitulo: "Who has the ball, every frame, with no video at all",
+    subtitulo: "199,319 frames of a match labelled home, away or dead from player and ball positions alone, with no video and no hand labels.",
     acento: "#4f9ae8",
     imagen: mtahPossession.src,
     resumen:
@@ -383,7 +383,7 @@ export const proyectos = [
   {
     slug: "motionbridge",
     titulo: "MotionBridge",
-    subtitulo: "Making a small movement count as a whole one",
+    subtitulo: "A webcam estimates a stroke survivor's partial arm movement and amplifies it into a complete gesture on screen, needing no controller and no grip.",
     acento: "#ed93b1",
     imagen: motionBridge.src,
     resumen:
@@ -418,7 +418,7 @@ export const proyectos = [
   {
     slug: "guideplay",
     titulo: "GuidePlay",
-    subtitulo: "A white cane that only speaks when you get it wrong",
+    subtitulo: "An instrumented cane that turns orientation and mobility drills — sweep width, tap rhythm, ground contact — into a game played entirely through vibration.",
     acento: "#efb264",
     imagen: guidePlay.src,
     resumen:
@@ -452,7 +452,7 @@ export const proyectos = [
   {
     slug: "legged-locomotion",
     titulo: "Legged Locomotion at TUM",
-    subtitulo: "Teaching a hexapod to walk, then getting it off the laptop",
+    subtitulo: "Six months at TUM's robotics institute: SAC gaits trained in simulation over Bézier-curve primitives, a quadruped designed and printed, policies moved onto real legs.",
     acento: "#7f77dd",
     imagen: quadruped.src,
     resumen:
@@ -488,7 +488,7 @@ export const proyectos = [
   {
     slug: "drone-swarm-voronoi",
     titulo: "Drone Swarm Target Tracking",
-    subtitulo: "Dividing the sky so that nobody wastes a battery",
+    subtitulo: "Voronoi partitioning gives each drone its own region, so the swarm tracks targets longer on less battery. Published in IEEE TVT.",
     acento: "#5dcaa5",
     imagen: droneSwarm.src,
     resumen:
@@ -518,7 +518,7 @@ export const proyectos = [
   {
     slug: "multi-robot-task-allocation",
     titulo: "Multi-Robot Task Allocation",
-    subtitulo: "TurtleBots, an overhead camera, and some honest shortcuts",
+    subtitulo: "One set of ROS 1 nodes per robot, ArUco markers overhead, and TurtleBot2s handing tasks between them across a gridded floor.",
     acento: "#b4b2a9",
     imagen: multiRobot.src,
     resumen:
@@ -556,7 +556,7 @@ export const proyectos = [
   {
     slug: "range-only-localization",
     titulo: "Localization from Noisy Ranges",
-    subtitulo: "Finding everyone when all you have is rough distances",
+    subtitulo: "Nonlinear optimisation recovers where a group of agents are from noisy inter-agent distances alone: no GPS, no camera, no map.",
     acento: "#afa9ec",
     imagen: mapper.src,
     resumen:
@@ -578,7 +578,7 @@ export const proyectos = [
   {
     slug: "gesture-finger",
     titulo: "Gesture-Controlled Finger",
-    subtitulo: "My finger moves, its finger moves",
+    subtitulo: "MediaPipe reads the hand from a webcam, joint angles go to an Arduino, and a tendon-driven finger closes by the same percentage as mine.",
     acento: "#f5c4b3",
     imagen: gestureFinger.src,
     resumen:
@@ -600,7 +600,7 @@ export const proyectos = [
   {
     slug: "mujoco-ur10e",
     titulo: "UR10e in MuJoCo",
-    subtitulo: "Learning manipulator control where mistakes are free",
+    subtitulo: "A UR10e in MuJoCo, used to work through joint-space against task-space control as dynamics rather than as recipes.",
     acento: "#85b7eb",
     imagen: mujocoArm.src,
     resumen:
@@ -620,31 +620,9 @@ export const proyectos = [
     ],
   },
   {
-    slug: "robarm-sim",
-    titulo: "2D Arm Playground",
-    subtitulo: "Inverse kinematics you can poke with a mouse",
-    acento: "#9fe1cb",
-    imagen: robarmSim.src,
-    resumen:
-      "A two-link arm you drive with a virtual joystick, or by clicking points on the floor to draw a path for it to follow.",
-    tecnologias: ["Python", "Pygame", "Inverse Kinematics", "Splines"],
-    demo: "https://github.com/tejasms03/robarm-sim/blob/main/robarm-sim_demo.mov",
-    codigo: "https://github.com/tejasms03/robarm-sim",
-    categoria: ["software", "mechanical"],
-    historia: [
-      {
-        h: "What it is",
-        p: [
-          "A two-link planar arm in Pygame with its reachable workspace drawn, a joystick for driving the joints by hand, and three ways to hand it a path: a straight line between two clicks, a quadratic Bézier arc through three, or a Catmull-Rom spline through as many as you like.",
-          "It is the simplest thing on this page, and it is here because being able to see the workspace and watch the end effector trace a spline through it taught me more about inverse kinematics than reading about it did.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "sound-reactive-lights",
     titulo: "Sound-Reactive Lights",
-    subtitulo: "Microcontrollers, LEDs, and no particular justification",
+    subtitulo: "Audio in, light patterns out across several Arduino boards, with the signal processing and timing work to keep the response locked to the sound rather than chasing it.",
     acento: "#fac775",
     imagen: iotLight.src,
     resumen:

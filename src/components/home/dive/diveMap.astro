@@ -21,6 +21,14 @@ function tierOf(p) {
   return 0;                        // a note and a picture
 }
 const BAND_OF = [0, 1, 2, 3];      // tier -> the depth you can read it to
+// Colour says what kind of problem it is, taken from each record's own categoria.
+// "software" sits on fifteen of sixteen records, so it only wins when nothing else does.
+const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
+function kindOf(p) {
+  const c = p.categoria || [];
+  for (const k of KIND_ORDER) if (c.includes(k)) return KIND_ORDER.indexOf(k);
+  return KIND_ORDER.length - 1;
+}
 
 const items = proyectos.map((p) => {
   const d = tierOf(p);
@@ -31,7 +39,8 @@ const items = proyectos.map((p) => {
     sub: p.subtitulo || "",
     v: f ? f.v : "",
     w: f ? f.w : p.subtitulo || "",
-    d,
+    d: kindOf(p),
+    depth: d,
     band: BAND_OF[d],
     beats: (p.historia || []).length,
   };
@@ -59,11 +68,11 @@ const payload = { items, counts: { total: items.length } };
     <a href="/contact">Contact</a>
 
     <div class="blk">
-      <h3>Line colour &mdash; how far down it goes</h3>
-      <div class="kr"><i data-key="3"></i>full log, every rewrite</div>
-      <div class="kr"><i data-key="2"></i>the story and the numbers</div>
-      <div class="kr"><i data-key="1"></i>numbers only, so far</div>
-      <div class="kr"><i data-key="0"></i>a note and a picture</div>
+      <h3>Line colour &mdash; kind of problem</h3>
+      <div class="kr"><i data-key="0"></i>reinforcement learning</div>
+      <div class="kr"><i data-key="1"></i>embedded and hardware</div>
+      <div class="kr"><i data-key="2"></i>multi-agent</div>
+      <div class="kr"><i data-key="3"></i>software and control</div>
     </div>
 
     <div class="tally"><b>{items.length}</b>machines since 2023</div>
@@ -71,8 +80,8 @@ const payload = { items, counts: { total: items.length } };
 
   <main>
     <div class="hdr">
-      <h1>Sixteen machines. Pick one and choose how deep you go.</h1>
-      <p>Brighter lines have more written behind them. Scroll to dive, drag to turn, click a node to drop into it.</p>
+      <h1>Fifteen machines. Pick one and choose how deep you go.</h1>
+      <p>Colour says what kind of problem it is. Scroll to dive, drag to turn, click a node to drop into it.</p>
     </div>
 
     <div id="stage">
@@ -97,7 +106,7 @@ const payload = { items, counts: { total: items.length } };
   <aside id="dive-side">
     <h2>At the surface</h2>
     <div id="dive-ros"></div>
-    <p class="note">Everything here is measured. Where there is no number yet, the project says so instead of inventing one.</p>
+    <p class="note">Every figure here is measured, and traceable to a sentence in the project's own log.</p>
   </aside>
 
   <script type="application/json" id="dive-data" set:html={JSON.stringify(payload)}></script>
@@ -105,18 +114,14 @@ const payload = { items, counts: { total: items.length } };
 
 <style is:global>
   :root{
-    --surface:#9fb4c6; --upper:#6b89a4; --mid:#2c4a6b; --deep:#101f33; --abyss:#070d17;
-    --ink:#0e1a26; --pale:#e6ecf2;
-    --t3:#ff9b4a; --t2:#e4703c; --t1:#9a6f6a; --t0:#9aaabb;
-    --t3d:#7a3200; --t2d:#6e2c10; --t1d:#4a2f2c; --t0d:#2f4255;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --surface:#6d7f99; --upper:#44557a; --mid:#232f52; --deep:#0d1226; --abyss:#05070f;
-      --ink:#0b1020; --pale:#e9ecf5;
-      --t3:#ffd27a; --t2:#e8a24c; --t1:#8d7f7a; --t0:#8e96ad;
-      --t3d:#5a4210; --t2d:#4e3410; --t1d:#38302c; --t0d:#2b3147;
-    }
+    /* dealt world: near-black vacuum ground, detector rings in muted steel blue,
+       tracks in signal yellow and cyan by kind, red reserved for deposited energy.
+       Owner's reading: the vacuum is the deep ocean. */
+    --surface:#10151b; --upper:#0c1118; --mid:#080d13; --deep:#05080d; --abyss:#020407;
+    --ink:#0a0e13; --pale:#e8eef4;
+    --ring:#4a6a8a; --energy:#e0452f;
+    --k-reinforcement:#ffd21e; --k-embedded:#35d2f0; --k-multiagent:#8fb3d9; --k-software:#6f8fb0;
+    --k-reinforcement-d:#4a3c00; --k-embedded-d:#0b3a45; --k-multiagent-d:#27384a; --k-software-d:#1f2c3a;
   }
   html,body{height:100%;margin:0}
   body{
@@ -186,6 +191,7 @@ const payload = { items, counts: { total: items.length } };
   const BANDVIEW = [[-0.78, 0.60], [-0.86, 0.52], [-0.98, 0.46], [-1.12, 0.40]];
   const CAM_MAX = 850, NEAR = 120, FAR = 300;
 
+  const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
   const cv = document.getElementById("dive-cv");
   const ctx = cv.getContext("2d");
   const hintEl = document.getElementById("dive-hint");
@@ -212,8 +218,8 @@ const payload = { items, counts: { total: items.length } };
 
   function readTokens() {
     const c = css();
-    TC = [0, 1, 2, 3].map((i) => c.getPropertyValue("--t" + i).trim());
-    TD = [0, 1, 2, 3].map((i) => c.getPropertyValue("--t" + i + "d").trim());
+    TC = KIND_ORDER.map((k) => c.getPropertyValue("--k-" + k).trim());
+    TD = KIND_ORDER.map((k) => c.getPropertyValue("--k-" + k + "-d").trim());
     SURF = hex2rgb(c.getPropertyValue("--surface"));
     ABYSS = hex2rgb(c.getPropertyValue("--abyss"));
     document.querySelectorAll("[data-key]").forEach((n) => {
@@ -430,7 +436,8 @@ const payload = { items, counts: { total: items.length } };
       d.innerHTML =
         '<div class="k"></div><div class="v"></div><div class="was"></div>';
       d.querySelector(".k").textContent = p.n;
-      d.querySelector(".v").textContent = p.v || "no number yet";
+      d.querySelector(".v").textContent = p.v || "";
+      d.querySelector(".v").style.display = p.v ? "" : "none";
       d.querySelector(".was").textContent = p.w;
       rosEl.appendChild(d);
     });
