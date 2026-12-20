@@ -32,6 +32,9 @@ does not take the act down with it.
 | r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. |
 | r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
 | r2 whole round | full body outline in red | **Scorpion.** |
+| r2 163.2 s | a magenta scythe or hooked blade hanging alone in the air | **Joker's crowbar again**, shaped as a scythe because Joker is the Grim Reaper of everyone. |
+| r1 77.4 / 82.0 s, r2 109.2 / 141.6 s | a bright white panel or block held at the chest | **The toy box — Joker's fatality**, the jack-in-the-box from the Mortal Kombat games. He winds it up and you are left holding it, because there is nothing you can do. |
+| with the box | a red shape striking the held figure | **The boxing glove**, a separate prop on a PVC pipe. It springs out and punches Raiden. A gag and a prank, and also a finisher, which is the register Mortal Kombat is actually in. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react to it on the beat. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
 
 ## Still to be explained
@@ -42,19 +45,18 @@ does not take the act down with it.
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
 | r1 54.4 s | a white fan shape, with a separate cyan element beside it |
 | r1 65.8 s | an orange-red glow low on the floor |
-| r1 77.4 / 82.0 s | a small bright white block at Raiden's chest |
 | r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
 | r2 38.8 s | a magenta fan sweep |
-| r2 109.2 / 141.6 s | a white glowing panel held at the chest |
 | r2 115.8 s | a blue-white diamond beside a white cone |
 | r2 122.6 / 128.0 s | a magenta bar thrown, then a bright magenta rectangle mid-air with nobody touching it |
-| r2 159.6 / 163.2 / 168.2 s | a magenta cone alone in the air, and a magenta scythe or hooked blade — the most distinct shape in either round |
+| r2 159.6 / 168.2 s | a magenta cone alone in the air |
 
 ## Open readings of mine, possibly wrong
 
 - Whether the stage-wide blue wash at r1 28.6 s is the LED panel itself spilling light, or separate stage lighting, is not yet settled.
-- I cannot tell whether the magenta shapes at r2 128 s and 163 s are carried by handlers or thrown.
+- The box and glove timestamps above are my mapping from the frames, not confirmed: the box reads at r1 77.4 / 82.0 s and again at r2 109.2 / 141.6 s, and I have not pinned the glove to a frame.
+- I cannot tell whether the magenta bar at r2 122.6 / 128.0 s is carried by a handler or thrown.
 
 ## Not for the page without a decision
 
