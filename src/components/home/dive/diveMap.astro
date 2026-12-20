@@ -124,27 +124,27 @@ const payload = { items, counts: { total: items.length } };
     font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
     background:linear-gradient(180deg,rgb(159,180,198) 0.0%,rgb(135,166,189) 5.6%,rgb(115,154,180) 11.1%,rgb(98,142,172) 16.7%,rgb(83,131,165) 22.2%,rgb(71,122,157) 27.8%,rgb(61,113,151) 33.3%,rgb(53,104,144) 38.9%,rgb(45,97,138) 44.4%,rgb(39,90,132) 50.0%,rgb(34,84,126) 55.6%,rgb(30,78,121) 61.1%,rgb(26,72,116) 66.7%,rgb(23,68,111) 72.2%,rgb(21,63,107) 77.8%,rgb(18,59,102) 83.3%,rgb(17,55,98) 88.9%,rgb(15,52,94) 94.4%,rgb(14,48,91) 100.0%);
   }
-  body.deep{--ink:var(--pale)}
+  
   .dive{display:grid;grid-template-columns:196px 1fr 258px;height:100vh}
   .dive .rail{border-right:1px solid rgba(255,255,255,.16);padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
-  .dive .rail>b{font-size:13.5px;letter-spacing:.13em;color:var(--ink);font-weight:700;margin-bottom:18px}
-  .dive .rail a{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 62%,transparent);padding:6px 0;text-decoration:none}
-  .dive .rail a.on,.dive .rail a:hover{color:var(--ink);font-weight:700}
+  .dive .rail>b{font-size:13.5px;letter-spacing:.13em;color:inherit;font-weight:700;margin-bottom:18px}
+  .dive .rail a{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:inherit;padding:6px 0;text-decoration:none}
+  .dive .rail a.on,.dive .rail a:hover{font-weight:700}
   .dive .rail a:focus-visible,.dive .dock a:focus-visible,#dive-cv:focus-visible{outline:2px solid var(--t3);outline-offset:2px}
   .dive .blk{margin-top:22px;border-top:1px solid rgba(255,255,255,.18);padding-top:13px}
-  .dive .blk h3{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 66%,transparent);margin:0 0 9px}
-  .dive .kr{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:11.5px;color:color-mix(in srgb,var(--ink) 92%,transparent)}
+  .dive .blk h3{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:inherit;margin:0 0 9px}
+  .dive .kr{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:11.5px;color:inherit}
   .dive .kr i{width:22px;height:3px;display:block;flex:none}
-  .dive .tally{margin-top:auto;font-size:11.5px;line-height:1.65;color:color-mix(in srgb,var(--ink) 72%,transparent)}
-  .dive .tally b{display:block;font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1}
+  .dive .tally{margin-top:auto;font-size:11.5px;line-height:1.65;color:inherit}
+  .dive .tally b{display:block;font-size:30px;font-weight:700;color:inherit;letter-spacing:-.03em;line-height:1}
   .dive main{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden}
   .dive .hdr{padding:20px 24px 0}
-  .dive .hdr h1{font-size:25px;font-weight:700;letter-spacing:-.025em;color:var(--ink);max-width:660px;line-height:1.14;margin:0}
-  .dive .hdr p{font-size:13.5px;color:color-mix(in srgb,var(--ink) 76%,transparent);margin:7px 0 0;max-width:560px;line-height:1.45}
+  .dive .hdr h1{font-size:25px;font-weight:700;letter-spacing:-.025em;color:inherit;max-width:660px;line-height:1.14;margin:0}
+  .dive .hdr p{font-size:13.5px;color:inherit;margin:7px 0 0;max-width:560px;line-height:1.45}
   .dive #stage{flex:1 1 auto;position:relative;min-height:0}
   #dive-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
   #dive-cv:active{cursor:grabbing}
-  .dive .hint{position:absolute;right:24px;bottom:10px;text-align:right;font-size:11px;letter-spacing:.1em;color:color-mix(in srgb,var(--ink) 58%,transparent)}
+  .dive .hint{position:absolute;right:24px;bottom:10px;text-align:right;font-size:11px;letter-spacing:.1em;color:inherit}
   .dive .dock{flex:none;display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:rgba(255,255,255,.1);
     border:1px solid rgba(255,255,255,.1);margin:0 24px 16px;padding:0;list-style:none}
   .dive .dock li{display:block}
@@ -155,13 +155,13 @@ const payload = { items, counts: { total: items.length } };
   .dive .dock .bar{height:3px;margin-top:5px;display:block}
   .dive aside{border-left:1px solid rgba(255,255,255,.16);padding:20px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden}
   .dive #dive-ros{display:flex;flex-direction:column;gap:11px;overflow:hidden;min-height:0}
-  .dive aside h2{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent);margin:0}
+  .dive aside h2{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:inherit;margin:0}
   .dive .ro{border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
-  .dive .ro .k{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-  .dive .ro .v{font-size:25px;font-weight:700;letter-spacing:-.025em;margin-top:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dive .ro .k{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:inherit}
+  .dive .ro .v{font-size:25px;font-weight:700;letter-spacing:-.025em;margin-top:2px;color:inherit;font-variant-numeric:tabular-nums}
   .dive .ro .was{font-size:11.5px;margin-top:2px;font-weight:600;color:var(--t2)}
   .dive .ro.sel{box-shadow:inset 3px 0 0 var(--t3);padding-left:9px}
-  .dive .note{margin-top:auto;font-size:11px;line-height:1.55;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+  .dive .note{margin-top:auto;font-size:11px;line-height:1.55;color:inherit}
   @media (prefers-reduced-motion: reduce){ #dive-cv{cursor:default} }
   @media (max-width: 900px){
     body{overflow:auto}
@@ -228,6 +228,37 @@ const payload = { items, counts: { total: items.length } };
   const colAtFrac = (f) => col(f + diveFrac() * 0.62);
   const bgAt = (yScreen) => colAtFrac((cv.getBoundingClientRect().top + yScreen) / innerHeight);
 
+  // Text takes its hue from the water it sits on and slides with depth, instead
+  // of being a fixed ink that flips at one threshold. Near the surface it is a
+  // deep version of the water; in the dark it is a pale one. Whichever reads
+  // better against that exact depth wins.
+  function textFor(t, strength) {
+    const bg = col(t);
+    const s = strength === undefined ? 1 : strength;
+    const target = 4.5 + 2.5 * s;                 // 4.5 for faint labels, 7 for primary
+    // Solve for the smallest move away from the water that still reads.
+    const mix = (to, m) => bg.map((c, i) => c + (to[i] - c) * m);
+    const solve = (to) => {
+      let lo = 0, hi = 1;
+      if (cr(mix(to, 1), bg) < target) return null;
+      for (let i = 0; i < 18; i++) {
+        const m = (lo + hi) / 2;
+        cr(mix(to, m), bg) >= target ? (hi = m) : (lo = m);
+      }
+      return hi;
+    };
+    const up = solve([255, 255, 255]), down = solve([0, 0, 0]);
+    let pick;
+    if (up === null && down === null) {
+      // physically impossible at this depth: take whichever reads best
+      pick = cr(mix([0, 0, 0], 1), bg) >= cr(mix([255, 255, 255], 1), bg)
+        ? mix([0, 0, 0], 1) : mix([255, 255, 255], 1);
+    } else if (up === null) pick = mix([0, 0, 0], down);
+    else if (down === null) pick = mix([255, 255, 255], up);
+    else pick = up <= down ? mix([255, 255, 255], up) : mix([0, 0, 0], down);
+    return "rgb(" + pick.map((v) => Math.round(Math.max(0, Math.min(255, v)))).join(",") + ")";
+  }
+
   function paintWater() {
     const f = diveFrac() * 0.62, N = 22, parts = [];
     for (let i = 0; i <= N; i++) {
@@ -236,11 +267,32 @@ const payload = { items, counts: { total: items.length } };
       parts.push("rgb(" + c[0] + "," + c[1] + "," + c[2] + ") " + (s * 100).toFixed(1) + "%");
     }
     document.body.style.background = "linear-gradient(180deg," + parts.join(",") + ")";
-    document.body.classList.toggle("deep", lum(col(0.05 + f)) < 0.30);
+    inkChrome(f);
+  }
+
+  // Every piece of chrome takes its colour from the water at its own height,
+  // recomputed as the camera descends. One ink for the whole page would be
+  // wrong the moment an element sits lower than the one it was measured for.
+  const INK = [
+    [".dive .rail > b", 1], [".dive .rail a", 0.78], [".dive .blk h3", 0.6],
+    [".dive .kr", 0.85], [".dive .tally", 0.72], [".dive .tally b", 1],
+    [".dive .hdr h1", 1], [".dive .hdr p", 0.72],
+    [".dive aside h2", 0.68], [".dive .ro .k", 0.66], [".dive .ro .v", 1],
+    [".dive .note", 0.68], [".dive .hint", 0.6],
+  ];
+  function inkChrome(f) {
+    const vh = innerHeight;
+    for (const [sel, s] of INK) {
+      document.querySelectorAll(sel).forEach((n) => {
+        const r = n.getBoundingClientRect();
+        if (!r.height) return;
+        n.style.color = textFor((r.top + r.height / 2) / vh + f, s);
+      });
+    }
   }
   // pick whichever tone actually reads against the water at this depth
   const tone = (d, y) => { const bg = bgAt(y); return cr(hex2rgb(TC[d]), bg) >= cr(hex2rgb(TD[d]), bg) ? TC[d] : TD[d]; };
-  const paleAt = (y) => { const bg = bgAt(y); return cr([14, 26, 38], bg) > cr([230, 236, 242], bg); };
+  const inkAt = (y, s) => textFor((cv.getBoundingClientRect().top + y) / innerHeight + diveFrac() * 0.62, s);
 
   function proj(x, y, z) {
     const ca = Math.cos(az), sa = Math.sin(az);
@@ -271,18 +323,18 @@ const payload = { items, counts: { total: items.length } };
         k ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
       }
       ctx.closePath();
-      ctx.strokeStyle = paleAt(ly) ? "rgba(14,26,38,.34)" : "rgba(230,236,242,.22)";
+      ctx.strokeStyle = inkAt(ly, 0.35);
       ctx.setLineDash([3, 5]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
       lx = Math.max(lx + 10, 12); ly += 4;
       const hot = i === bandHot, cur = i === atBand;
-      ctx.fillStyle = paleAt(ly)
-        ? "rgba(14,26,38," + (hot || cur ? ".95" : ".72") + ")"
-        : "rgba(230,236,242," + (hot || cur ? ".98" : ".6") + ")";
+      ctx.globalAlpha = hot || cur ? 0.98 : 0.68;
+      ctx.fillStyle = inkAt(ly, hot || cur ? 1 : 0.7);
       ctx.font = (hot || cur ? "600 " : "") + "11.5px Archivo, Arial";
       const label = b.l + "  ·  " + b.c;
       ctx.fillText(label, lx, ly);
       const w = ctx.measureText(label).width;
       if (hot || cur) ctx.fillRect(lx, ly + 5, w, cur ? 1.6 : 1);
+      ctx.globalAlpha = 1;
       b._hit = [lx - 6, ly - 13, w + 12, 20];
     });
 
@@ -311,7 +363,7 @@ const payload = { items, counts: { total: items.length } };
         ctx.beginPath(); ctx.arc(o.x, o.y, (o.p.d >= 3 ? 5.5 : 4) * (on ? 1.5 : 1) * (0.78 + 0.22 * res), 0, 6.3);
         ctx.fillStyle = tone(o.p.d, o.y); ctx.fill();
         ctx.strokeStyle = "#07131a"; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = paleAt(o.y) ? "rgba(14,26,38,.92)" : "rgba(230,236,242,.94)";
+        ctx.fillStyle = inkAt(o.y);
         ctx.font = (on || res > 0.6 ? "600 " : "") + (12.2 + 1.6 * res).toFixed(1) + "px Archivo, Arial";
         ctx.fillText(o.p.n, o.x + 12, o.y + 4);
         if (o.p.v) {
@@ -383,6 +435,7 @@ const payload = { items, counts: { total: items.length } };
       rosEl.appendChild(d);
     });
     [...dockEl.querySelectorAll("a")].forEach((a, i) => a.classList.toggle("sel", i === sel));
+    inkChrome(diveFrac() * 0.62);   // the panel was just rebuilt; re-ink it
     draw();
   }
 
@@ -390,7 +443,7 @@ const payload = { items, counts: { total: items.length } };
     a.addEventListener("mouseenter", () => { sel = +a.dataset.i; paint(); });
     a.addEventListener("focus", () => { sel = +a.dataset.i; paint(); });
   });
-  addEventListener("resize", size);
+  addEventListener("resize", () => { size(); paintWater(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readTokens(); paintWater(); draw(); });
   if (RM.matches) hintEl.textContent = "reduced motion — arrows to turn, 1–4 to dive, Tab for projects";
 
