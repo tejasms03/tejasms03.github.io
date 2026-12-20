@@ -620,25 +620,74 @@ export const proyectos = [
     ],
   },
   {
-    slug: "sound-reactive-lights",
-    titulo: "Sound-Reactive Lights",
-    subtitulo: "Audio in, light patterns out across several Arduino boards, with the signal processing and timing work to keep the response locked to the sound rather than chasing it.",
-    acento: "#fac775",
-    imagen: iotLight.src,
-    resumen:
-      "Lighting effects driven by sound on Arduino boards. Built because it looks good in a dark room, which is a reason.",
-    tecnologias: ["C++", "Arduino", "Embedded"],
-    demo: "https://github.com/tejasms03/light-sound-syncro-act",
-    codigo: "https://github.com/tejasms03/light-sound-syncro-act",
-    categoria: ["embedded"],
-    historia: [
-      {
-        h: "Honestly, it is just fun",
-        p: [
-          "Audio in, light patterns out, several boards each with its own character of effect. There is real signal processing in it, and real timing work to keep the response tight enough that it looks locked to the sound rather than chasing it.",
-          "But I am not going to dress it up. I built it because a room full of lights reacting to music is a good thing to have made.",
-        ],
-      },
+    "slug": "sound-reactive-lights",
+    "titulo": "Mortal Kombat in EL Wire",
+    "subtitulo": "Mime Club's inauguration act for Oasis, done in LEDs instead of shadow or UV: two Mortal Kombat rounds fought in wearable light suits on a blacked-out stage, in front of about 2,000 people.",
+    "acento": "#e0452f",
+    "resumen": "A stage act, not an installation. Mime Club performs a special act at the Oasis inauguration every year and it is always a shadow act or a UV act; we did it in LEDs. Two rounds of Mortal Kombat fought in wearable suits of NeoPixel strip and EL wire, switched through relays, on a stage blacked out so completely that the line of the suit is the whole of what the audience can see. Nothing in it is automated. Every light is fired by a person on a hidden trigger, following the rhythm.",
+    "tecnologias": [
+      "EL wire",
+      "NeoPixel",
+      "Relays",
+      "Arduino",
+      "C++",
+      "Embedded"
     ],
+    "demo": "https://github.com/tejasms03/light-sound-syncro-act",
+    "codigo": "https://github.com/tejasms03/light-sound-syncro-act",
+    "categoria": [
+      "embedded"
+    ],
+    "historia": [
+      {
+        "h": "The act",
+        "p": [
+          "Mime Club at BITS Pilani performs a special act at the Oasis inauguration every year, and it is always either a shadow act or a UV act. We decided to do it in LEDs instead. Mortal Kombat, two rounds, in front of roughly 2,000 people. You can hear the crowd on the recording."
+        ]
+      },
+      {
+        "h": "The suits are the characters",
+        "p": [
+          "NeoPixel strip and EL wire worn on the body, switched through relays, with a separate board per fighter. The stage is blacked out completely, so the outline of the suit is the entire image the audience gets. There is no face and no costume, only the line of a body in the dark, and that line has to carry the character on its own."
+        ]
+      },
+      {
+        "h": "Nothing is automated",
+        "p": [
+          "Triggers are hidden all over the suit and the performer fires them himself, following the rhythm. There is no microphone and no audio input anywhere in the act. The synchronisation people read as the lights tracking the music is a person hitting a button on the beat, rehearsed until it lands."
+        ]
+      },
+      {
+        "h": "The weapons are separate props",
+        "p": [
+          "Each weapon is its own prop with its own button. Handlers dressed head to foot in black move them through the dark and switch them on and off with the same kind of hidden trigger. To the audience a weapon appears in the air where it should be and is gone when it should be gone. On the video the camera's exposure lifts the handlers into view; live, nobody saw them."
+        ]
+      },
+      {
+        "h": "A teleport is two suits",
+        "p": [
+          "In round two I was Scorpion. Rudra wore a suit that looked identical to mine from the audience but was built differently: mine had a trigger for each separate part, his had a single trigger for the whole suit, because his job was only to exist as a silhouette. Rewiring a full suit for that would have been wasted work.",
+          "I turn off, he turns on. That is the whole mechanism. The transition is two triggers fired against each other inside one beat, and it reads as teleportation because the stage is dark enough that there is nothing else to see."
+        ]
+      },
+      {
+        "h": "Rehearsed like dance",
+        "p": [
+          "Every move was practised to the music until the triggers landed on the beat without anyone counting. That is what makes an effect into a transition: not a program, but two people agreeing on exactly when a light goes out and another comes on."
+        ]
+      },
+      {
+        "h": "The soldering went, hours before",
+        "p": [
+          "Most of Joker's suit would not turn on. The joints had given out and there was no time to rebuild it."
+        ]
+      },
+      {
+        "h": "So Joker became a phantom",
+        "p": [
+          "We rewrote the character around what still lit rather than pulling the act. Joker appears only as a red smile in the dark, and he chooses when to show his weapon — he hides himself and holds the weapon out in the open, because he is confident you cannot do anything to him. That is the cockiness the character already has, and it is the reading we gave the audience when they asked us about it afterwards."
+        ]
+      }
+    ]
   },
 ];
