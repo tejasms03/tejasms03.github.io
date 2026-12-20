@@ -122,7 +122,7 @@ const payload = { items, counts: { total: items.length } };
   body{
     overflow:hidden;color:var(--pale);
     font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
-    background:linear-gradient(180deg,var(--surface) 0%,var(--upper) 11%,var(--mid) 34%,var(--deep) 68%,var(--abyss) 100%);
+    background:linear-gradient(180deg,rgb(159,180,198) 0.0%,rgb(135,166,189) 5.6%,rgb(115,154,180) 11.1%,rgb(98,142,172) 16.7%,rgb(83,131,165) 22.2%,rgb(71,122,157) 27.8%,rgb(61,113,151) 33.3%,rgb(53,104,144) 38.9%,rgb(45,97,138) 44.4%,rgb(39,90,132) 50.0%,rgb(34,84,126) 55.6%,rgb(30,78,121) 61.1%,rgb(26,72,116) 66.7%,rgb(23,68,111) 72.2%,rgb(21,63,107) 77.8%,rgb(18,59,102) 83.3%,rgb(17,55,98) 88.9%,rgb(15,52,94) 94.4%,rgb(14,48,91) 100.0%);
   }
   body.deep{--ink:var(--pale)}
   .dive{display:grid;grid-template-columns:196px 1fr 258px;height:100vh}
@@ -196,7 +196,7 @@ const payload = { items, counts: { total: items.length } };
   let W = 0, H = 0, az = -0.78, el = 0.42, zoom = 1;
   let sel = 0, hover = -1, bandHot = -1, atBand = -1;
   let camY = 0, camTarget = 0, anim = 0;
-  let TC = [], TD = [], STOPS = [];
+  let TC = [], TD = [];
 
   const css = () => getComputedStyle(document.documentElement);
   const hex2rgb = (h) => h.trim().replace("#", "").match(/../g).map((x) => parseInt(x, 16));
@@ -204,35 +204,39 @@ const payload = { items, counts: { total: items.length } };
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const diveFrac = () => Math.max(0, Math.min(1, camY / CAM_MAX));
 
+  // Light in water falls off exponentially, and each channel at its own rate:
+  // red is gone first, then green, leaving blue-grey before the dark. One curve,
+  // sampled densely, so there is no step anywhere in the column.
+  const K = [3.10, 1.55, 0.95];   // per-channel extinction over the full column
+  let SURF = [0, 0, 0], ABYSS = [0, 0, 0];
+
   function readTokens() {
     const c = css();
     TC = [0, 1, 2, 3].map((i) => c.getPropertyValue("--t" + i).trim());
     TD = [0, 1, 2, 3].map((i) => c.getPropertyValue("--t" + i + "d").trim());
-    STOPS = [["--surface", 0], ["--upper", .11], ["--mid", .34], ["--deep", .68], ["--abyss", 1]]
-      .map(([n, p]) => [p, hex2rgb(c.getPropertyValue(n))]);
+    SURF = hex2rgb(c.getPropertyValue("--surface"));
+    ABYSS = hex2rgb(c.getPropertyValue("--abyss"));
     document.querySelectorAll("[data-key]").forEach((n) => {
       n.style.background = TC[+n.dataset.key];
     });
   }
-  function colAtFrac(f0) {
-    const f = Math.max(0, Math.min(1, f0 + diveFrac() * 0.62));
-    for (let i = 1; i < STOPS.length; i++) {
-      if (f <= STOPS[i][0]) {
-        const a = STOPS[i - 1], b = STOPS[i], g = (f - a[0]) / (b[0] - a[0]);
-        return [0, 1, 2].map((j) => a[1][j] + (b[1][j] - a[1][j]) * g);
-      }
-    }
-    return STOPS[STOPS.length - 1][1];
+  // t = 0 at the surface, 1 at the floor of the column
+  function col(t) {
+    const u = Math.max(0, Math.min(1, t));
+    return [0, 1, 2].map((i) => ABYSS[i] + (SURF[i] - ABYSS[i]) * Math.exp(-K[i] * u));
   }
-  function bgAt(yScreen) {
-    return colAtFrac((cv.getBoundingClientRect().top + yScreen) / innerHeight);
-  }
+  const colAtFrac = (f) => col(f + diveFrac() * 0.62);
+  const bgAt = (yScreen) => colAtFrac((cv.getBoundingClientRect().top + yScreen) / innerHeight);
+
   function paintWater() {
-    const c = css(), f = diveFrac() * 0.62;
-    const st = [["--surface", 0], ["--upper", .11], ["--mid", .34], ["--deep", .68], ["--abyss", 1]];
-    document.body.style.background = "linear-gradient(180deg," +
-      st.map((s) => c.getPropertyValue(s[0]).trim() + " " + ((s[1] - f) * 100).toFixed(1) + "%").join(",") + ")";
-    if (STOPS.length) document.body.classList.toggle("deep", lum(colAtFrac(0.05)) < 0.30);
+    const f = diveFrac() * 0.62, N = 22, parts = [];
+    for (let i = 0; i <= N; i++) {
+      const s = i / N;
+      const c = col(s + f).map((v) => Math.round(v));
+      parts.push("rgb(" + c[0] + "," + c[1] + "," + c[2] + ") " + (s * 100).toFixed(1) + "%");
+    }
+    document.body.style.background = "linear-gradient(180deg," + parts.join(",") + ")";
+    document.body.classList.toggle("deep", lum(col(0.05 + f)) < 0.30);
   }
   // pick whichever tone actually reads against the water at this depth
   const tone = (d, y) => { const bg = bgAt(y); return cr(hex2rgb(TC[d]), bg) >= cr(hex2rgb(TD[d]), bg) ? TC[d] : TD[d]; };
