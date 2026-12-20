@@ -22,7 +22,7 @@ function tierOf(p) {
 }
 const BAND_OF = [0, 1, 2, 3];      // tier -> the depth you can read it to
 // Colour says what kind of problem it is, taken from each record's own categoria.
-// "software" sits on fifteen of sixteen records, so it only wins when nothing else does.
+// "software" sits on every record but one, so it only wins when nothing else does.
 const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
 function kindOf(p) {
   const c = p.categoria || [];
@@ -86,7 +86,7 @@ const payload = { items, counts: { total: items.length } };
 
     <div id="stage">
       <canvas id="dive-cv" tabindex="0" role="application"
-        aria-label="Dive map of sixteen projects. Arrow keys turn and tilt, keys 1 to 4 dive to a depth, Tab steps through projects, Enter opens one. Every project stays on screen at every depth, and the list below has all of them."></canvas>
+        aria-label="Dive map of fifteen projects. Arrow keys turn and tilt, keys 1 to 4 dive to a depth, Tab steps through projects, Enter opens one. Every project stays on screen at every depth, and the list below has all of them."></canvas>
       <div class="hint" id="dive-hint">scroll to dive &middot; drag to turn &middot; click a depth to drop to it &middot; 1&ndash;4 for depth</div>
     </div>
 
