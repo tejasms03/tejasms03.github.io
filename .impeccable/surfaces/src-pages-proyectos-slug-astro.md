@@ -24,8 +24,16 @@ A depth rail pinned at the side shows which band the reader is in and lets them 
 
 ## Rules
 
-- A project with only a note and a picture shows 5 m filled and the other three bands openly empty, labelled with what is missing. Empty is stated, never faked.
-- Measured figures only: 99.8% / 41.2% (La Pulga), 95.7% / 36.1% (RL marking), +0.81 ± 0.19 over 16 matches (RL football), 12.6 cm / 18.9 rpm (Sphero). No other figure appears until it is measured.
+- A project never displays what it lacks. No "no number yet", no greyed depth markers, no
+  completeness ranking. Where there is no metric, the page states what came out of the work.
+  Owner's decision 2026-12-20: printing absence discredits output that genuinely exists, and the
+  work is finished and in the past — the gap cannot be closed.
+- Failure means a failure inside the story of the work. A thin record is not a failure and is
+  never presented as one.
+- Measured figures only, each traceable to a sentence in `src/data/projectData.js`: 99.8% of 450
+  frames (La Pulga), +0.81 ± 0.19 goal difference over 16 matches (football-rl), 2.5 cm formation
+  hold and 12.60 cm / 18.95 rpm (Sphero), 11 cm goal reached at ~25 Hz (depth-gated-ukf), 92%
+  gravity-model error cut (xwing-mppi). No figure appears on the site that is not in the records.
 - TUM internship results stay out; they are the lab's. He did not attend IRC 2024 — the team fielded the rover. Competition match assets are not shareable; the possession work uses synthetic frames and says so.
 - No ornamental telemetry. Every mark carries a readable value or is deleted.
 - Body measure 65–75ch. The reading column is never sacrificed to the world.

@@ -7,38 +7,70 @@ related_targets: []
 
 # Home surface
 
-**Scope:** `src/pages/index.astro` — the front page and its depth map. Project pages inherit the world.
+**Scope:** `src/pages/index.astro`. Project pages inherit the world.
 **Mode:** Experience.
-**Audience:** hiring engineers first, roboticists second. No general reader.
-**Job:** let a visitor see sixteen real machines at once and choose their own depth of reading.
-**Proof:** measured figures only — 99.8% / 41.2% (La Pulga), 95.7% / 36.1% (RL marking), +0.81 ± 0.19 over 16 matches (RL football), 12.6 cm / 18.9 rpm (Sphero). Projects without a measured figure state their status instead.
-**Constraints:** PRODUCT.md governs. Pinned ocean. Low-glare grounds, never pure white, never uniformly black. No AI-default neon-on-near-black. No ornamental telemetry — every mark readable or deleted. Failure talk mandatory. Tone: young and competent, never senior-austere, never childish.
+**Audience:** hiring engineers first, roboticists second. Not general readers.
+**Job:** hold one machine at a time and let the visitor choose how deep to go.
 
 ## Direction contract
 
-**THESIS:** One frozen dive you can turn in your hands, where sixteen machines hang at the depth of reading they can actually support. It refuses the category's grid of equal project cards, which flatters thin work by making everything look the same size.
+**THESIS:** One frozen event you can turn in your hands. Fifteen machines hang at the depth of
+knowledge each one actually took, in the near-black of deep water. It refuses the category's grid
+of equal project cards, which flatters thin work by making everything the same size.
 
-**OWN-WORLD:** Water column as ground — muted green-grey at the surface falling to near-black, the colour draining with depth the way it does underwater. Detector rings become depth bands carrying metres and a plain-language label. Traces are the only drawn line; their colour is the one encoding, running from torchlight amber (full log, every rewrite) through warm orange to a cold grey (a note and a picture). Warm light is the single saturated accent and appears only where something is lit deliberately. One grotesque throughout, caps for labels, tabular figures. Recognisable with every word removed: a fan of amber traces hanging in draining water.
+**OWN-WORLD:** Near-black vacuum ground, read as the deep ocean — the dark is the depth of
+knowledge the work reached. Detector rings become depth bands in muted steel blue. Tracks run in
+signal yellow and cyan by the kind of problem. Red is reserved for deposited energy and appears
+nowhere else. Spare technical grotesk labels pinned to tracks and wedges, figures in tabular
+digits. The concentric ring section is the compositional law.
 
-**STORY:** The visitor understands within seconds that there are sixteen machines, that they are not equal, and that brightness tells them where the substance is. They believe it because every node carries a measured figure or openly says it has none. They drag the map, pick a trace, and drop into that project at the depth they chose.
+**STORY:** The visitor holds one project at a time and moves outward through its layers, because
+fifteen at once overwhelms. Colour says what kind of problem it is; line weight says how firm the
+evidence is. Neither says a project is lesser. They believe it because every figure is measured
+and traceable to a sentence in the records.
 
-**FIRST VIEWPORT:** Left rail 196px: name, five nav items, the colour key, what is on the bench now, the count. Centre: the dive map filling the field, origin at mid-left, four labelled depth bands, sixteen traces fanning right to labelled nodes, measured figures under the four that have them. Right rail 258px: seven readouts running to the bottom edge. A sixteen-cell index strip closes the page. Primary action is the node itself — the whole map is the navigation.
+**FIRST VIEWPORT:** One event held at centre, beamline at the middle, rings outward. The other
+fourteen reachable without competing for attention. Figures in tabular digits pinned to their
+tracks.
 
-**FORM:** Collider event display (`scientific-notation-particle-detector-event-display`), dealt in re-roll round 3 at the bolder register, materials translated into the owner's pinned ocean and that translation recorded here. Challenger position 4 of 6. seed:05ba0db939b342cd
+**FORM:** Collider event display, `scientific-notation-particle-detector-event-display`, bolder
+register, challenger 4 of 6. seed:05ba0db939b342cd
 
-**FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+**FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the
+verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Focal interaction
+## Dealt system grammar, verbatim
 
-The map is one 3D scene the visitor can turn. This is the world's own named web leverage: *"WebGL renders thousands of curved tracks in one 3D scene, with drag rotation, zoom into detector layers, and picked tracks reporting momentum."* It is the single authored moment on the surface; no other section gets its own effect.
+- Palette/material: near-black vacuum ground, detector rings in muted steel blue, tracks in signal
+  yellow and cyan by particle type, red calorimeter bars for deposited energy
+- Type/composition: spare technical grotesk labels pinned to tracks and wedges, momentum figures in
+  tabular digits; the concentric ring section is the compositional law
+- Topology/navigation: space is concentric, beamline at center; you move outward through detector
+  layers and along individual tracks, one event held at a time
+- Controls/state: select a track to isolate it and dim the rest; competing reconstruction
+  hypotheses overlay as ghost tracks, confidence written as line weight
+- Responsive/motion: the ring section stays whole on phones while wedges and figures move to
+  drawers; rotation is inertial 3D
+- Web leverage: WebGL renders thousands of curved tracks in one 3D scene, with drag rotation, zoom
+  into detector layers, and picked tracks reporting momentum
 
-Bindings, from the rules and the brief:
-- Content legible with no motion at all. Under `prefers-reduced-motion` the map renders as the static fan and drag is disabled.
-- Every node reachable and selectable by keyboard, with a visible focus ring.
-- Nothing drawn that is not measured; picking a trace reports its real figure.
-- Expensive drawing bounded: the scene idles when not interacted with.
+## The owner's calls, marked so they cannot drift into mine
 
-## Open decisions
+1. Near-black vacuum is the deep ocean. The pinned ocean direction survives as depth and dark, not
+   as blue water. "I'm not designing for this pretty sake. If I can have metaphors in my designs,
+   I'd like it."
+2. Depth means the depth of knowledge derived from the work, not how much is written about it.
+3. One project held at a time. Fifteen at once overwhelms.
+4. Nothing on the site displays what a project lacks. No "no number yet", no greyed-out markers,
+   no completeness ranking. A project without a metric states what came out of it instead.
+5. Failure means a failure inside the story of the work — a hypothesis that died, a controller
+   that tore apart. It never means a thin record.
+6. 2D Arm Playground is removed from the site.
+7. Copy is never written by hand. It comes from the skill's `clarify` command, sourced to the
+   records. No jokes at the work's expense, no self-deprecation.
 
-- Whether depth-band radius should encode anything beyond reading depth.
-- Whether the index strip stays on project pages or is home-only.
+## Constraints
+
+PRODUCT.md governs. Measured figures only, each traceable to a sentence in `src/data/projectData.js`.
+TUM results confidential. He did not attend IRC 2024. Competition match assets not shareable.
+No ornamental telemetry: every mark carries a readable value or is deleted.
