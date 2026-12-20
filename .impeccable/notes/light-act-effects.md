@@ -14,6 +14,14 @@ A Mime Club member who also worked with **ADP** — the club that builds the str
 displays for the fest theme — shaped the props in papier-mache. Mime Club then fitted the LEDs,
 the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both came from that.
 
+## The electronics
+
+Every prop carrying addressable LEDs, and every suit, had **its own ESP32 or Arduino Uno** —
+mixed, by whatever could be scrounged within the budget. Each prop is an independent node with
+its own board and its own trigger, not a device wired back to a central controller. That is what
+lets a handler carry one through the dark and fire it alone, and it is why a failure in one suit
+does not take the act down with it.
+
 ## Explained
 
 | When | What is on stage | What it is |
@@ -21,6 +29,7 @@ the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both cam
 | r1 8.8 / 12.0 / 16.0 / 22.4 s | a short white bar, lit end to end, moving through the dark with no body attached | **Joker's crowbar.** Papier-mache, lit. He shows the weapon openly while hiding himself. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
+| r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. |
 | r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
 | r2 whole round | full body outline in red | **Scorpion.** |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
@@ -29,7 +38,6 @@ the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both cam
 
 | When | What is on stage |
 |---|---|
-| r1 28.6 / 36.2 s | a blue lightning bolt across Raiden's chest and arm, with the whole stage flooding blue at the same moment — the only time the stage itself is lit |
 | r1 45.8 s | a white curved blade, boomerang-shaped |
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
 | r1 54.4 s | a white fan shape, with a separate cyan element beside it |
@@ -45,7 +53,7 @@ the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both cam
 
 ## Open readings of mine, possibly wrong
 
-- I assume the stage-wide blue flood at r1 28.6 s belongs to the lightning rather than being house lighting.
+- Whether the stage-wide blue wash at r1 28.6 s is the LED panel itself spilling light, or separate stage lighting, is not yet settled.
 - I cannot tell whether the magenta shapes at r2 128 s and 163 s are carried by handlers or thrown.
 
 ## Not for the page without a decision
