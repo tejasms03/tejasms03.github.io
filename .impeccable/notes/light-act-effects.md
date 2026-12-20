@@ -1,0 +1,54 @@
+# Mortal Kombat light act — effect catalogue
+
+Source: the two videos in `tejasms03/light-sound-syncro-act`, round 1 is `light.mp4` (95 s),
+round 2 is `lighter.mp4` (177 s). Timestamps are from those files. Effects detected by lit area
+and colour per frame at 5 fps (scene detection finds nothing: the frames are almost all black).
+84 lighting changes in round 1, 204 in round 2.
+
+Three fighters: **Joker**, **Raiden**, **Scorpion**. Round 1 is Raiden against Joker. Round 2 is
+Scorpion, played by Tejas, with Rudra in the double suit.
+
+## How the props were made
+
+A Mime Club member who also worked with **ADP** — the club that builds the structures and
+displays for the fest theme — shaped the props in papier-mache. Mime Club then fitted the LEDs,
+the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both came from that.
+
+## Explained
+
+| When | What is on stage | What it is |
+|---|---|---|
+| r1 8.8 / 12.0 / 16.0 / 22.4 s | a short white bar, lit end to end, moving through the dark with no body attached | **Joker's crowbar.** Papier-mache, lit. He shows the weapon openly while hiding himself. |
+| r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
+| r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
+| r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
+| r2 whole round | full body outline in red | **Scorpion.** |
+| r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
+
+## Still to be explained
+
+| When | What is on stage |
+|---|---|
+| r1 28.6 / 36.2 s | a blue lightning bolt across Raiden's chest and arm, with the whole stage flooding blue at the same moment — the only time the stage itself is lit |
+| r1 45.8 s | a white curved blade, boomerang-shaped |
+| r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
+| r1 54.4 s | a white fan shape, with a separate cyan element beside it |
+| r1 65.8 s | an orange-red glow low on the floor |
+| r1 77.4 / 82.0 s | a small bright white block at Raiden's chest |
+| r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
+| r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
+| r2 38.8 s | a magenta fan sweep |
+| r2 109.2 / 141.6 s | a white glowing panel held at the chest |
+| r2 115.8 s | a blue-white diamond beside a white cone |
+| r2 122.6 / 128.0 s | a magenta bar thrown, then a bright magenta rectangle mid-air with nobody touching it |
+| r2 159.6 / 163.2 / 168.2 s | a magenta cone alone in the air, and a magenta scythe or hooked blade — the most distinct shape in either round |
+
+## Open readings of mine, possibly wrong
+
+- I assume the stage-wide blue flood at r1 28.6 s belongs to the lightning rather than being house lighting.
+- I cannot tell whether the magenta shapes at r2 128 s and 163 s are carried by handlers or thrown.
+
+## Not for the page without a decision
+
+- The repo sketches are a later reconstruction from the video against a Tinkercad file, not what ran on stage.
+- On the video the camera's exposure lifts the black-clad handlers into view. Live, nobody saw them.
