@@ -151,9 +151,12 @@ const payload = { events, rings: RINGS };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   // world point -> screen. One tilted plane, rotated about its centre.
+  const RMAX = RINGS[RINGS.length - 1];
+  const rad = (n) => Math.sqrt(Math.max(0, n) / RMAX) * RMAX;   // words -> radius
   function proj(r, a){
-    const x = r * Math.cos(a + az), y = r * Math.sin(a + az);
-    const s = Math.min(W, H * 1.9) / (2 * RINGS[3] * 1.22);
+    const rr = rad(r);
+    const x = rr * Math.cos(a + az), y = rr * Math.sin(a + az);
+    const s = Math.min(W, H * 1.9) / (2 * RINGS[3] * 1.1);
     return [W * 0.5 + x * s, H * 0.54 + y * s * Math.sin(el)];
   }
 
@@ -171,7 +174,7 @@ const payload = { events, rings: RINGS };
     const e = EV[held];
     const n = e.beats.length;
     return e.beats.map((b, i) => {
-      const a = n === 1 ? -Math.PI / 2 : (-Math.PI * 1.08) + (Math.PI * 2.16 * i) / (n - 1);
+      const a = -Math.PI / 2 + (Math.PI * 2 * i) / n;
       // every section reaches past the first ring, and neighbours alternate
       // in and out, so no two labels land on the same spot
       const scaled = Math.min(RINGS[3], b.n);
@@ -241,16 +244,19 @@ const payload = { events, rings: RINGS };
       ctx.fillStyle = col; ctx.fill();
       ctx.globalAlpha = on ? 1 : 0.22;
       ctx.fillStyle = PALE; ctx.font = "12px Archivo,Helvetica Neue,Arial,sans-serif";
-      ctx.textAlign = ex < W * 0.5 ? "right" : "left";
+      const wid = ctx.measureText(b.h).width;
+      const side = (ex + wid + 16 > W) ? -1 : (ex - wid - 16 < 0 ? 1 : (ex < W * 0.5 ? -1 : 1));
+      ctx.textAlign = side < 0 ? "right" : "left";
+      b._side = side;
       const ly = b._ly;
       if (Math.abs(ly - ey) > 3){
         ctx.strokeStyle = col; ctx.globalAlpha = on ? 0.4 : 0.1; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + (ex < W * 0.5 ? -7 : 7), ly - 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + b._side * 7, ly - 4); ctx.stroke();
         ctx.globalAlpha = on ? 1 : 0.22;
       }
-      ctx.fillText(b.h, ex + (ex < W * 0.5 ? -11 : 11), ly);
+      ctx.fillText(b.h, ex + b._side * 11, ly);
       ctx.fillStyle = DIM; ctx.font = "10px ui-monospace,Menlo,monospace";
-      ctx.fillText(b.n + " words", ex + (ex < W * 0.5 ? -11 : 11), ly + 13);
+      ctx.fillText(b.n + " words", ex + b._side * 11, ly + 13);
       ctx.globalAlpha = 1;
       b._end = [ex, ey];
     });
