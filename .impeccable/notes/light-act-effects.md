@@ -59,6 +59,15 @@ does not take the act down with it.
 4. **The ambush** (r2 122.6 / 128.0 s). Joker pulls a machine gun out of thin air and fires.
 5. **The signature.** Joker scratches his own smile onto Scorpion's addressable mask.
 
+## The visual reference
+
+Joker is **Mr. Game and Watch, but Joker** — a flat figure drawn in lit segments on black,
+the way the old LCD handhelds drew a character out of fixed bars rather than a picture. The
+whole act shares that language: every fighter is line segments against a dark panel.
+
+*(To confirm with Tejas: whether this was the design intent from the start, or the reading that
+emerged once the soldering failed and Joker was reduced to a smile and a weapon.)*
+
 ## How an effect becomes a transition
 
 This is the thing worth taking away from the act. The vocabulary is tiny — a smile, a weapon, a
