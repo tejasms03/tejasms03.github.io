@@ -679,7 +679,7 @@ export const proyectos = [
       {
         "h": "The soldering went, hours before",
         "p": [
-          "Most of Joker's suit would not turn on. The joints had given out and there was no time to rebuild it."
+          "The joints gave out on certain sections of Joker's suit, and there was no time to rebuild them."
         ]
       },
       {

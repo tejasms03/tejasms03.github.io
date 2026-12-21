@@ -72,12 +72,13 @@ does not take the act down with it.
 
 ## The visual reference
 
-Joker is **Mr. Game and Watch, but Joker** — a flat figure drawn in lit segments on black,
-the way the old LCD handhelds drew a character out of fixed bars rather than a picture. The
-whole act shares that language: every fighter is line segments against a dark panel.
+Joker is **Mr. Game and Watch, but Joker** — a flat figure drawn in lit segments on black, the
+way the old LCD handhelds drew a character out of fixed bars rather than a picture.
 
-*(To confirm with Tejas: whether this was the design intent from the start, or the reading that
-emerged once the soldering failed and Joker was reduced to a smile and a weapon.)*
+**This was not the plan.** It is how he was reimagined after the soldering failed on certain
+sections of his suit. What still lit was the smile, the rib cage and the scythe, and the
+character was rebuilt from exactly that: a face that forms from its centre, a weapon with no
+hand on it, and a skeleton that only appears when he is hit.
 
 ## How an effect becomes a transition
 
