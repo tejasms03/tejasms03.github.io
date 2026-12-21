@@ -85,7 +85,7 @@ export default function NotificationBell() {
         <FaBell className="text-2xl text-white cursor-pointer" />
 
         {unreadCount > 0 && (
-          <span className="absolute top-0 right-0 inline-flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+          <span className="absolute top-0 right-0 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--energy)] text-xs text-[var(--abyss)]">
             {unreadCount}
           </span>
         )}
@@ -93,9 +93,9 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-96 max-w-md rounded-lg bg-[#121215] ring-1 ring-white/10 shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-96 max-w-md rounded-lg bg-[var(--surface)] ring-1 ring-white/10 shadow-lg">
           <div className="p-3">
-            <h4 className="mb-2 text-sm font-bold text-[#b6b6c0]">
+            <h4 className="mb-2 text-sm font-bold text-[var(--pale)]">
               Notifications
             </h4>
 
@@ -105,7 +105,7 @@ export default function NotificationBell() {
                   <li
                     key={n.id}
                     className={`py-2 text-sm whitespace-normal break-words ${
-                      n.read ? "text-gray-400" : "text-white"
+                      n.read ? "text-[var(--dim)]" : "text-[var(--pale)]"
                     }`}
                   >
                     {n.text}
@@ -113,7 +113,7 @@ export default function NotificationBell() {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-gray-400">No notifications.</p>
+              <p className="text-sm text-[var(--dim)]">No notifications.</p>
             )}
           </div>
         </div>

@@ -34,12 +34,14 @@ const isLink = (href) => Boolean(href) && href !== "#";
 // so arriving from a node is continuous. It is not a per-record decoration.
 const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
 const KIND_HEX = ["#ffd21e", "#35d2f0", "#8fb3d9", "#6f8fb0"];
+const KIND_NAME = ["reinforcement learning", "embedded and hardware", "multi-agent", "software and control"];
 const kindIdx = (() => {
   const c = proyecto.categoria || [];
   for (const k of KIND_ORDER) if (c.includes(k)) return KIND_ORDER.indexOf(k);
   return KIND_ORDER.length - 1;
 })();
 const acentoWorld = KIND_HEX[kindIdx];
+const kindName = KIND_NAME[kindIdx];
 
 const anchorOf = (h) =>
   "s-" + String(h || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -88,16 +90,13 @@ const GAMES = {
             <span aria-hidden="true">&larr;</span> All projects
           </a>
 
-          <h1 class="mt-4 text-3xl leading-tight font-bold text-white md:text-5xl">
+          <h1 class="mt-4 text-3xl leading-tight font-bold text-[var(--pale)] md:text-5xl">
             {titulo}
           </h1>
 
           {
             subtitulo && (
-              <p
-                class="mt-2 text-lg leading-snug md:text-xl"
-                style={`color:${acentoWorld}`}
-              >
+              <p class="mt-2 text-lg leading-snug text-[var(--pale)] md:text-xl">
                 {subtitulo}
               </p>
             )
@@ -107,7 +106,16 @@ const GAMES = {
             {resumen}
           </p>
 
-          <div class="mt-6 flex flex-wrap gap-1.5">
+          <div class="mt-6 flex items-center gap-2 text-[11px] tracking-[0.14em] text-[var(--dim)] uppercase">
+            <span
+              class="inline-block h-2 w-2 shrink-0 rounded-full"
+              style={`background:${acentoWorld}`}
+              aria-hidden="true"
+            />
+            {kindName}
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
             {
               tecnologias.map((tech) => (
                 <span class="rounded-md bg-white/[0.06] px-2.5 py-1 text-[12px] font-medium text-[var(--pale)]">
@@ -120,13 +128,17 @@ const GAMES = {
           {
             acciones.length > 0 && (
               <div class="mt-7 flex flex-wrap gap-3">
-                {acciones.map((accion) => (
+                {acciones.map((accion, i) => (
                   <a
                     href={accion.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="rounded-full px-5 py-2 text-[13px] font-semibold text-[var(--abyss)] transition-opacity hover:opacity-85"
-                    style={`background:${acentoWorld}`}
+                    class={
+                      i === 0
+                        ? "rounded-full px-5 py-2 text-[13px] font-semibold text-[var(--abyss)] transition-opacity hover:opacity-85"
+                        : "rounded-full border border-[var(--ring)] px-5 py-2 text-[13px] font-semibold text-[var(--pale)] transition-colors hover:border-[var(--pale)]"
+                    }
+                    style={i === 0 ? `background:${acentoWorld}` : undefined}
                   >
                     {accion.label}
                   </a>
@@ -142,11 +154,11 @@ const GAMES = {
       </div>
     </header>
 
-    <div class="mx-auto max-w-3xl px-6 py-14">
+    <div class="mx-auto max-w-[36rem] px-6 py-14">
       {
         historia.map((seccion) => (
           <section class="mb-11 scroll-mt-24" id={anchorOf(seccion.h)}>
-            <h2 class="mb-3 flex items-center gap-3 text-xl font-semibold text-white">
+            <h2 class="mb-3 flex items-center gap-3 text-xl font-semibold text-[var(--pale)]">
               <span
                 class="inline-block h-4 w-[3px] shrink-0 rounded-full"
                 style={`background:${acentoWorld}`}

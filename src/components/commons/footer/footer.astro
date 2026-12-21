@@ -3,14 +3,14 @@ import SocialIcons from "../socialIcons/socialIcons.jsx";
 import { links } from "../../../data/nav.js";
 ---
 
-<footer class="bg-[#0c0c0e] text-white">
+<footer class="bg-[var(--upper)] text-[var(--pale)]">
   <div
     class="container mx-auto flex flex-col items-center justify-between px-6 py-12 lg:flex-row lg:px-20"
   >
     <!-- Logo -->
     <a href="/" class="flex items-center">
       <h3
-        class="text-[#e8e8ef] text-4xl font-bold"
+        class="text-[var(--pale)] text-4xl font-bold"
       >
         TMS
       </h3>
@@ -19,12 +19,12 @@ import { links } from "../../../data/nav.js";
     <!-- Navigation Links -->
     <nav class="mb-4 lg:mb-0">
       <ul
-        class="flex flex-col items-center space-y-2 text-gray-400 lg:flex-row lg:items-start lg:space-y-0 lg:space-x-6"
+        class="flex flex-col items-center space-y-2 text-[var(--dim)] lg:flex-row lg:items-start lg:space-y-0 lg:space-x-6"
       >
         {
           links.map((l) => (
             <li>
-              <a href={l.href} class="font-semibold hover:text-white">
+              <a href={l.href} class="font-semibold hover:text-[var(--pale)]">
                 {l.name}
               </a>
             </li>
@@ -41,7 +41,7 @@ import { links } from "../../../data/nav.js";
 
   <!-- Copyright -->
   <div
-    class="w-full border-t border-gray-600 py-10 text-center text-sm text-gray-500"
+    class="w-full border-t border-[var(--ring)]/50 py-10 text-center text-sm text-[var(--dim)]"
   >
     © {new Date().getFullYear()} Tejas Sriganesh
   </div>
