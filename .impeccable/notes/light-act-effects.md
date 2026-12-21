@@ -36,6 +36,7 @@ does not take the act down with it.
 | r2 whole round | full body outline in red | **Scorpion.** |
 | r1 77.4 / 82.0 s, r2 109.2 / 141.6 s | a bright white panel or block held at the chest | **The toy box — Joker's fatality**, the jack-in-the-box from the Mortal Kombat games. He winds it up and you are left holding it, because there is nothing you can do. |
 | with the box | a red shape striking the held figure | **The boxing glove**, a separate prop on a PVC pipe. It springs out and punches Raiden. A gag and a prank, and also a finisher, which is the register Mortal Kombat is actually in. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react to it on the beat. |
+| the finale | a smile appearing on Scorpion's face | **Scorpion's mask is addressable too**, so Joker can scratch his own smile onto it. The signature mark transfers from the killer to the victim as the finisher. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
 
 ## Still to be explained
@@ -45,6 +46,7 @@ does not take the act down with it.
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
 | r1 54.4 s | a white fan shape, with a separate cyan element beside it |
 | r1 65.8 s | an orange-red glow low on the floor |
+| r2 3.8 s | Scorpion's head reading yellow-green — possibly a mask state rather than a prop, now that the mask is known to be addressable |
 | r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
 | r2 38.8 s | a magenta fan sweep |
