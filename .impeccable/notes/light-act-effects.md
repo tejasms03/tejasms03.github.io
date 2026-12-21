@@ -38,6 +38,7 @@ does not take the act down with it.
 | r2 25.8 s | a red glove shape on a vertical pole, a lit box just below it | **The box and the boxing glove — a mid-round move, not the fatality.** The jack-in-the-box from the Mortal Kombat games: you are left holding it because there is nothing you can do, then the glove springs out on its PVC pipe and hits under the chin. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react on the beat. A gag and a prank, which is a register Mortal Kombat is genuinely in. |
 | r1 ~77.4-82.0 s, the round 1 fatality | the box blows; Raiden drops to his knees, his head goes dark, and a lit head with the hat travels away from the body | **A head swap.** Raiden's own head light turns off and a replica head mounted behind him turns on, this time with a spine built from the same LEDs and EL wire. Raiden's own head light turns off as he falls to his knees, and the replica head carries off in a different direction entirely. The body comes apart in a single cut, with no animation: one light out, another in. The brutality is carried entirely by the medium. |
 | r2 122.6 / 128.0 s | a bright magenta and white object out on its own, nobody visibly holding it | **A machine gun, pulled from thin air by Joker**, because why not. He fires into Scorpion, and that starts Scorpion's fatality. Joker is in round 2 as well, present only through his props. |
+| r2 3.8 / 53.0 s | a pale bar with a magenta end and a small green point above it, across the stage from Scorpion | **Joker again: the scythe, and the smile with a green tint added.** His face could not be shown, so the green of Joker's hair was put into the smile instead. The character is rebuilt out of whatever still lights. |
 | the finale | a smile appearing on Scorpion's face | **Scorpion's mask is addressable too**, so Joker can scratch his own smile onto it. The signature mark transfers from the killer to the victim as the finisher. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
 
@@ -46,10 +47,7 @@ does not take the act down with it.
 | When | What is on stage |
 |---|---|
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
-| r2 3.8 s | Scorpion's head reading yellow-green — possibly a mask state rather than a prop, now that the mask is known to be addressable |
-| r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
-| r2 115.8 s | a blue-white diamond beside a white cone |
 
 ## The round 2 fatality, in order
 
