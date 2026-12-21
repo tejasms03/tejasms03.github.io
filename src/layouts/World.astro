@@ -1,0 +1,98 @@
+---
+// The shell every page but the map wears. Same ground, same hairlines, same
+// spare labels as the map, so moving off the home page is not a change of
+// world. No glass, no blur, no icon furniture: the map has none of it either.
+import "../styles/global.css";
+
+const {
+  title = "Tejas Sriganesh",
+  description = "A project diary. Thirteen robots and control systems, each at the depth the work actually reached.",
+  current = "",
+  footer = true,
+} = Astro.props;
+
+const nav = [
+  { href: "/", label: "Map" },
+  { href: "/proyectos/", label: "Projects" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="min-h-screen bg-[var(--abyss)] text-[var(--pale)] antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-[var(--ring)]/35 bg-[var(--abyss)]/92 backdrop-blur-[2px]"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-baseline justify-between gap-6 px-6 py-4"
+      >
+        <a
+          href="/"
+          class="text-[11px] tracking-[0.2em] text-[var(--dim)] uppercase transition-colors hover:text-[var(--pale)]"
+        >
+          Tejas Sriganesh
+        </a>
+        <nav class="flex items-baseline gap-5">
+          {
+            nav.map((l) => (
+              <a
+                href={l.href}
+                aria-current={current === l.label ? "page" : undefined}
+                class:list={[
+                  "text-[11px] tracking-[0.16em] uppercase transition-colors",
+                  current === l.label
+                    ? "text-[var(--pale)]"
+                    : "text-[var(--dim)] hover:text-[var(--pale)]",
+                ]}
+              >
+                {l.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    {footer && (
+    <footer class="mt-24 border-t border-[var(--ring)]/35">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-[12px] text-[var(--dim)]"
+      >
+        <p>Every figure here is measured, and traceable to a sentence in the project's own log.</p>
+        <div class="flex gap-5">
+          <a
+            href="https://github.com/tejasms03"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-[var(--pale)]">GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/tejas-sriganesh-41299222b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-[var(--pale)]">LinkedIn</a
+          >
+          <a href="/contact/" class="transition-colors hover:text-[var(--pale)]"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </footer>
+    )}
+  </body>
+</html>

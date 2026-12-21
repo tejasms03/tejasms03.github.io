@@ -1,7 +1,13 @@
 ---
-import Dive from "../layouts/Dive.astro";
+import World from "../layouts/World.astro";
 import EventMap from "../components/home/dive/eventMap.astro";
 ---
-<Dive>
+
+<World
+  title="Tejas Sriganesh — thirteen machines"
+  description="A project diary. Thirteen robots and control systems, each at the depth the work actually reached."
+  current="Map"
+  footer={false}
+>
   <EventMap />
-</Dive>
+</World>

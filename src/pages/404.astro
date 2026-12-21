@@ -1,25 +1,32 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import World from "../layouts/World.astro";
 import MarginGame from "../components/project/margin-game.astro";
 ---
 
-<Layout title="404" description="Page not found" noindex={true}>
-  <section class="flex min-h-screen flex-col items-center justify-center bg-[#0c0c0e] px-6 py-24 text-center">
-    <p class="text-[11px] font-semibold tracking-[0.18em] text-[#6a6a74] uppercase">Error 404</p>
-    <h1 class="mt-3 text-5xl font-bold text-white md:text-6xl">This page isn't here</h1>
-    <p class="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-[#a6a6b0]">
+<World title="Not here — Tejas Sriganesh" description="Page not found">
+  <section
+    class="mx-auto flex min-h-[70vh] max-w-[34rem] flex-col items-start justify-center px-6 py-20"
+  >
+    <p class="text-[11px] tracking-[0.18em] text-[var(--faint)] uppercase">
+      Error 404
+    </p>
+    <h1 class="mt-3 text-4xl font-bold text-[var(--pale)] md:text-5xl">
+      This page isn't here
+    </h1>
+    <p class="mt-4 text-[15px] leading-relaxed text-[var(--dim)]">
       Neither of us knows quite where we are. It knows how far it is from each
       of the three anchors and nothing else — no bearing, no map. Drag an
-      anchor, or click anywhere to move it, and watch it work out where it must be.
+      anchor, or click anywhere to move it, and watch it work out where it must
+      be.
     </p>
 
-    <MarginGame game="ranges" acento="#6fd3c7" fixed={false} />
+    <MarginGame game="ranges" acento="#35d2f0" fixed={false} />
 
     <a
       href="/"
-      class="mt-10 rounded-full bg-[#e8e8ef] px-7 py-2.5 text-[14px] font-semibold text-[#0c0c0e] transition-opacity hover:opacity-85"
+      class="mt-10 rounded-full bg-[var(--pale)] px-6 py-2 text-[13px] font-semibold text-[var(--abyss)] transition-opacity hover:opacity-85"
     >
-      Back to the start
+      Back to the map
     </a>
   </section>
-</Layout>
+</World>

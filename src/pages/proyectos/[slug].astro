@@ -1,5 +1,5 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import World from "../../layouts/World.astro";
 import { proyectos } from "../../data/projectData.js";
 
 export function getStaticPaths() {
@@ -66,12 +66,12 @@ const GAMES = {
 
 ---
 
-<Layout title={titulo} description={resumen}>
+<World title={`${titulo} — Tejas Sriganesh`} description={resumen} current="Projects">
   {SHOOTOUT.includes(proyecto.slug) && <Shootout acento={acentoWorld} />}
   {SHADOW.includes(proyecto.slug) && <Shadow acento={acentoWorld} />}
   {GAMES[proyecto.slug] && <MarginGame game={GAMES[proyecto.slug]} acento={acentoWorld} />}
 
-  <article class="relative mt-[72px]">
+  <article class="relative">
     {proyecto.slug === "la-pulga" && <Ocean />}
     <header class="relative overflow-hidden border-b border-white/5 bg-[var(--mid)]">
       <div
@@ -207,4 +207,4 @@ const GAMES = {
     </div>
   </article>
 
-</Layout>
+</World>

@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import World from "../layouts/World.astro";
 import MiFoto from "../assets/img/MiFoto.png";
 import CopyMail from "../components/links/copyMail.jsx";
 
@@ -7,73 +7,75 @@ const links = [
   {
     href: "https://www.linkedin.com/in/tejas-sriganesh-41299222b/",
     label: "LinkedIn",
+    note: "where the work history lives",
   },
-  { href: "https://github.com/tejasms03", label: "GitHub" },
-  { href: "mailto:TM4715@nyu.edu", label: "Email" },
+  {
+    href: "https://github.com/tejasms03",
+    label: "GitHub",
+    note: "the code for most of what is in the log",
+  },
+  {
+    href: "mailto:TM4715@nyu.edu",
+    label: "TM4715@nyu.edu",
+    note: "the fastest way to reach me",
+  },
 ];
 ---
 
-<Layout>
-  <section
-    class="flex min-h-screen flex-col items-center justify-center bg-[#0c0c0e] px-6"
-  >
-    <div class="mb-2 mt-11">
-      <div class="mb-2 mt-11">
-        <div class="relative flex items-center justify-center">
-          <!-- Foto con borde -->
-          <img
-            src={MiFoto.src}
-            alt="Tejas Sriganesh"
-            class="h-32 w-32 rounded-full ring-1 ring-white/15"
-          />
-
-          <!-- Texto circular alrededor de la foto -->
-          <svg
-            viewBox="0 0 200 200"
-            class="animate-spin-slow absolute h-48 w-48"
-          >
-            <path
-              id="circlePathText"
-              d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"
-              fill="none"></path>
-            <text fill="#e8e8ef" font-size="18" font-weight="bold">
-              <textPath href="#circlePathText" startOffset="0%">
-                ✦ Hey! ✦ I am open to new opportunities!
-              </textPath>
-            </text>
-          </svg>
-        </div>
+<World
+  title="Contact — Tejas Sriganesh"
+  description="How to reach Tejas Sriganesh."
+  current="Contact"
+>
+  <section class="mx-auto max-w-[36rem] px-6 pt-16 pb-8">
+    <div class="flex items-center gap-5">
+      <img
+        src={MiFoto.src}
+        alt="Tejas Sriganesh"
+        class="h-20 w-20 shrink-0 rounded-full border border-[var(--ring)]/60 object-cover"
+      />
+      <div>
+        <h1 class="text-3xl font-bold text-[var(--pale)]">Get in touch</h1>
+        <p class="mt-1.5 text-[14.5px] leading-relaxed text-[var(--dim)]">
+          Happy to talk about any of the thirteen, or about something you are
+          building.
+        </p>
       </div>
     </div>
 
-    <CopyMail client:visible />
+    <div class="mt-9">
+      <CopyMail client:visible />
+    </div>
 
-    <!-- Lista de Links -->
-    <div class="w-full max-w-sm space-y-2.5">
+    <ul class="mt-9 border-t border-[var(--ring)]/35">
       {
-        links.map((link) => (
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block w-full rounded-lg border border-white/10 bg-white/[0.05] px-6 py-2.5 text-center text-[14px] font-medium text-[#c2c2cc] transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
-          >
-            {link.label}
-          </a>
+        links.map((l) => (
+          <li class="border-b border-[var(--ring)]/35">
+            <a
+              href={l.href}
+              target={l.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              class="flex items-baseline justify-between gap-6 py-4 transition-colors hover:text-[var(--pale)]"
+            >
+              <span class="text-[15px] font-medium text-[var(--pale)]">
+                {l.label}
+              </span>
+              <span class="text-right text-[12px] text-[var(--dim)]">
+                {l.note}
+              </span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
+
+    <a
+      href="/cv.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-9 inline-block rounded-full border border-[var(--ring)] px-5 py-2 text-[13px] font-semibold text-[var(--pale)] transition-colors hover:border-[var(--pale)]"
+    >
+      Curriculum vitae
+    </a>
   </section>
-</Layout>
-
-<style>
-  .animate-spin-slow {
-    animation: spin 25s linear infinite;
-  }
-
-  @keyframes spin {
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-</style>
+</World>

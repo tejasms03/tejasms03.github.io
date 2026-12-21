@@ -1,181 +1,194 @@
 ---
-import "../styles/projects.css";
-import Layout from "../layouts/Layout.astro";
-import Hero from "../components/commons/hero/hero.astro";
-import ProjectCard from "../components/project/proyectCard.astro";
+import World from "../layouts/World.astro";
 import { proyectos } from "../data/projectData.js";
 import Spies from "../components/commons/spies/spies.astro";
 import { SPIES_ENABLED } from "../config/easterEggs.js";
 
+// Colour and label come from the record's own categoria, exactly as the map
+// reads it, so a project carries the same mark on both pages.
+const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
+const KIND_HEX = ["#ffd21e", "#35d2f0", "#8fb3d9", "#6f8fb0"];
+const KIND_NAME = [
+  "reinforcement learning",
+  "embedded and hardware",
+  "multi-agent",
+  "software and control",
+];
+const kindIdx = (p) => {
+  const c = p.categoria || [];
+  for (const k of KIND_ORDER) if (c.includes(k)) return KIND_ORDER.indexOf(k);
+  return KIND_ORDER.length - 1;
+};
+
 const filtros = [
   { id: "all", label: "All" },
-  { id: "software", label: "Software" },
-  { id: "mechanical", label: "Mechanical Design" },
-  { id: "reinforcement", label: "Reinforcement Learning" },
+  { id: "reinforcement", label: "Reinforcement learning" },
   { id: "embedded", label: "Embedded" },
-  { id: "multiagent", label: "Multi-Agent" },
+  { id: "multiagent", label: "Multi-agent" },
+  { id: "mechanical", label: "Mechanical design" },
+  { id: "software", label: "Software" },
 ];
+
+const filas = proyectos.map((p, i) => ({
+  ...p,
+  i,
+  k: kindIdx(p),
+  sections: (p.historia || []).length,
+}));
 ---
 
-<Layout title="Projects" description="Projects">
-  <Hero titulo="Projects" />
+<World
+  title="Projects — Tejas Sriganesh"
+  description="Thirteen robots and control systems, each with the log of how it was built."
+  current="Projects"
+>
+  <section class="mx-auto max-w-6xl px-6 pt-14">
+    <h1 class="text-3xl font-bold text-[var(--pale)] md:text-4xl">The log</h1>
+    <p class="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-[var(--dim)]">
+      Thirteen machines. Each one opens into the order things actually happened
+      in. The map on the front page holds the same thirteen if you would rather
+      fly through them.
+    </p>
 
-  <!-- Botones -->
-  <div class="mt-6 mb-8 flex flex-wrap justify-center gap-2 px-2">
-    {
-      filtros.map((f) => (
-        <button
-          class="filter-btn cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] font-medium text-[#c8c8d2] transition-all duration-150 hover:border-white/20 hover:text-white"
-          data-filter={f.id}
-        >
-          {f.label}
-        </button>
-      ))
-    }
-  </div>
-
-  <!-- Cards -->
-  <div
-    id="projects-container"
-    class="4xl:px-96 flex flex-wrap justify-center gap-5 px-3 pt-2 xl:px-32 2xl:px-60"
-  >
-    {
-      proyectos.map((proyecto, index) => (
-        <ProjectCard
-          index={index}
-          slug={proyecto.slug}
-          titulo={proyecto.titulo}
-          subtitulo={proyecto.subtitulo}
-          resumen={proyecto.resumen}
-          imagen={proyecto.imagen}
-          acento={proyecto.acento}
-          tecnologias={proyecto.tecnologias}
-          categoria={proyecto.categoria}
-        />
-      ))
-    }
-  </div>
-
-  <!-- Ver más -->
-  <div class="flex justify-center mt-8">
-    <button
-      id="load-more"
-      class="cursor-pointer rounded-full border border-white/15 bg-white/[0.04] px-6 py-2 text-[13px] font-semibold text-[#c8c8d2] transition-all hover:border-white/30 hover:text-white"
+    <div
+      class="mt-8 flex flex-wrap gap-x-5 gap-y-2"
+      role="group"
+      aria-label="Filter projects"
     >
-      view more
-    </button>
-  </div>
+      {
+        filtros.map((f) => (
+          <button
+            type="button"
+            class="filter-btn cursor-pointer text-[11px] tracking-[0.14em] text-[var(--dim)] uppercase transition-colors hover:text-[var(--pale)]"
+            data-filter={f.id}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto mt-10 max-w-6xl px-6">
+    <ol id="log-rows" class="border-t border-[var(--ring)]/35">
+      {
+        filas.map((p) => (
+          <li
+            data-index={p.i}
+            data-categoria={(p.categoria || []).join(",")}
+            class="row border-b border-[var(--ring)]/35"
+          >
+            <a
+              href={`/proyectos/${p.slug}/`}
+              class="group grid grid-cols-[2.2rem_1fr] items-start gap-x-4 py-6 sm:grid-cols-[2.2rem_9rem_1fr] sm:gap-x-6"
+            >
+              <span class="pt-1 text-[12px] text-[var(--faint)] tabular-nums">
+                {String(p.i + 1).padStart(2, "0")}
+              </span>
+
+              <span class="col-start-2 hidden overflow-hidden rounded-sm border border-[var(--ring)]/40 sm:block">
+                <img
+                  src={p.imagen?.src ?? p.imagen}
+                  alt=""
+                  loading="lazy"
+                  class="h-[5.5rem] w-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
+                />
+              </span>
+
+              <div class="col-start-2 sm:col-start-3">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2 class="text-[17px] font-semibold text-[var(--pale)]">
+                    {p.titulo}
+                  </h2>
+                  <span class="text-[11px] text-[var(--faint)] tabular-nums">
+                    {p.sections} in the log
+                  </span>
+                </div>
+
+                <div class="mt-1.5 flex items-center gap-2">
+                  <span
+                    class="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={`background:${KIND_HEX[p.k]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="text-[11.5px] tracking-[0.14em] text-[var(--dim)] uppercase">
+                    {KIND_NAME[p.k]}
+                  </span>
+                </div>
+
+                <p class="mt-2 max-w-[34rem] text-[14.5px] leading-relaxed text-[var(--dim)]">
+                  {p.subtitulo}
+                </p>
+
+                <p class="mt-2 text-[11.5px] text-[var(--faint)]">
+                  {(p.tecnologias || []).slice(0, 6).join(" · ")}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p id="log-empty" class="hidden py-10 text-[14px] text-[var(--dim)]">
+      Nothing in the log under that filter.
+    </p>
+  </section>
 
   {SPIES_ENABLED && <Spies />}
+</World>
 
-</Layout>
+<style is:global>
+  .filter-btn.active {
+    color: var(--pale);
+  }
+  .row.is-hidden {
+    display: none;
+  }
+</style>
 
 <script is:inline>
-(function () {
-  const VISIBLE = "project-visible";
-  const HIDDEN = "project-hidden";
-  const INITIAL_VISIBLE = 24;
-  const HIDE_DELAY = 300;
+  (function () {
+    let active = new Set(["all"]);
 
-  let itemsToShow = INITIAL_VISIBLE;
-  let activeFilters = new Set(["all"]);
+    function init() {
+      const rows = [...document.querySelectorAll("#log-rows .row")];
+      const buttons = [...document.querySelectorAll(".filter-btn")];
+      const empty = document.getElementById("log-empty");
+      if (!rows.length || !buttons.length) return;
 
-  let cards = [];
-  let buttons = [];
-  let loadMoreBtn;
-
-  function initElements() {
-    cards = [...document.querySelectorAll("[data-index]")];
-    buttons = [...document.querySelectorAll(".filter-btn")];
-    loadMoreBtn = document.getElementById("load-more");
-  }
-
-  function show(card) {
-    card.style.display = "flex";
-    requestAnimationFrame(() => {
-      card.classList.remove(HIDDEN);
-      card.classList.add(VISIBLE);
-    });
-  }
-
-  function hide(card) {
-    card.classList.remove(VISIBLE);
-    card.classList.add(HIDDEN);
-    setTimeout(() => {
-      if (card.classList.contains(HIDDEN)) {
-        card.style.display = "none";
+      function apply() {
+        let shown = 0;
+        rows.forEach((row) => {
+          const cats = (row.dataset.categoria || "").toLowerCase().split(",");
+          const on = active.has("all") || cats.some((c) => active.has(c));
+          row.classList.toggle("is-hidden", !on);
+          if (on) shown++;
+        });
+        buttons.forEach((b) =>
+          b.classList.toggle("active", active.has(b.dataset.filter)),
+        );
+        if (empty) empty.classList.toggle("hidden", shown > 0);
       }
-    }, HIDE_DELAY);
-  }
 
-  function updateButtons() {
-    buttons.forEach((btn) => {
-      btn.classList.toggle(
-        "active",
-        activeFilters.has(btn.dataset.filter)
-      );
-    });
-  }
-
-  function applyFilter() {
-    const filtered = cards.filter((card) => {
-      const cats = (card.dataset.categoria || "")
-        .toLowerCase()
-        .split(",");
-
-      if (activeFilters.has("all")) return true;
-      return cats.some((c) => activeFilters.has(c));
-    });
-
-    cards.forEach(hide);
-    filtered.slice(0, itemsToShow).forEach(show);
-
-    loadMoreBtn.style.display =
-      filtered.length > itemsToShow ? "block" : "none";
-  }
-
-  function attachFilters() {
-    buttons.forEach((btn) => {
-      btn.onclick = () => {
-        const f = btn.dataset.filter;
-        itemsToShow = INITIAL_VISIBLE;
-
-        if (f === "all") {
-          activeFilters.clear();
-          activeFilters.add("all");
-        } else {
-          activeFilters.delete("all");
-          activeFilters.has(f)
-            ? activeFilters.delete(f)
-            : activeFilters.add(f);
-
-          if (activeFilters.size === 0) {
-            activeFilters.add("all");
+      buttons.forEach((btn) => {
+        btn.onclick = () => {
+          const f = btn.dataset.filter;
+          if (f === "all") {
+            active = new Set(["all"]);
+          } else {
+            active.delete("all");
+            active.has(f) ? active.delete(f) : active.add(f);
+            if (active.size === 0) active.add("all");
           }
-        }
+          apply();
+        };
+      });
 
-        updateButtons();
-        applyFilter();
-      };
-    });
-  }
+      apply();
+    }
 
-  function attachLoadMore() {
-    loadMoreBtn.onclick = () => {
-      itemsToShow += INITIAL_VISIBLE;
-      applyFilter();
-    };
-  }
-
-  function init() {
-    initElements();
-    attachFilters();
-    attachLoadMore();
-    updateButtons();
-    applyFilter();
-  }
-
-  document.addEventListener("astro:page-load", init);
-  window.addEventListener("load", init);
-})();
+    document.addEventListener("astro:page-load", init);
+    window.addEventListener("load", init);
+  })();
 </script>
