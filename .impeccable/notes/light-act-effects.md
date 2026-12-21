@@ -29,10 +29,11 @@ does not take the act down with it.
 | r1 8.8 / 12.0 / 16.0 / 22.4 / 45.8 s, r2 163.2 s | a lit bar, sometimes reading as a curved blade or a scythe, moving through the dark with no body attached | **Joker's weapon — one prop throughout.** A crowbar shaped as a scythe, because Joker is the Grim Reaper of everyone. Papier-mache from the ADP member, lit by the club. |
 | Joker's entrance | the scythe alone, then the smile opening from its centre outward, then his voice | **A reveal in three steps, each on its own button.** The smile is addressable LEDs and lights from the middle out, so it does not switch on, it forms. Then the voice fires: *"Hey, hey, I'm here."* First you are given the weapon, then the face, then the sound. |
 | r1 49.6 / 54.4 / 60.2 s, r2 38.8 / 159.6 / 168.2 s | cones, fans and sweeps in white and magenta that look like different shapes | **All the same scythe, motion-blurred.** The blade smears across the exposure as it swings, so one prop reads as half a dozen effects on video. |
+| r1, when the bolt lands on Joker | white EL wire flashing a skeleton across his body | **The zap.** White EL wire on Joker's suit fires when the lightning hits him, flashing a skeletal X-ray — the cartoon version of being electrocuted, where you see the bones through the body. It is the only moment in the whole act where Joker has a body at all. |
 | r1 45.8 s | the scythe, with a small red glow directly above it | **The smile and the weapon, and nothing in between.** The rest of Joker's suit never turned on, so he exists only as those two marks. You are shown where the weapon is; you are never shown where he is. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
-| r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. |
+| r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. The bolt pulses on and off through roughly 28 to 37 s rather than being held. |
 | r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
 | r2 whole round | full body outline in red | **Scorpion.** |
 | r2 25.8 s | a red glove shape on a vertical pole, a lit box just below it | **The box and the boxing glove — a mid-round move, not the fatality.** The jack-in-the-box from the Mortal Kombat games: you are left holding it because there is nothing you can do, then the glove springs out on its PVC pipe and hits under the chin. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react on the beat. A gag and a prank, which is a register Mortal Kombat is genuinely in. |
@@ -92,6 +93,14 @@ spilling onto the floor rather than any stage lighting.
 The act takes **no audio in** — no microphone, nothing listening. But it does **fire sound out**:
 Joker's voice line is on a button like any other effect, triggered by hand on the beat. Lights
 and sound are the same kind of cue here.
+
+## What the video cannot show
+
+The skeleton flash is in the footage window but I cannot resolve it from the video. The source
+is 720p, Joker is small and far from the camera, and the flash is shorter than the steps I
+swept at. White structure does appear beside the smile between 35.5 and 37.5 s, which is
+consistent, but the frames are not evidence of it either way. It is in this file on Tejas's
+account, which is the right basis for it.
 
 ## Open readings of mine, possibly wrong
 
