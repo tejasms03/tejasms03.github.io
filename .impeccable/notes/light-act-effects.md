@@ -14,6 +14,16 @@ A Mime Club member who also worked with **ADP** — the club that builds the str
 displays for the fest theme — shaped the props in papier-mache. Mime Club then fitted the LEDs,
 the wiring and the triggers. Joker's crowbar and Scorpion's flame sword both came from that.
 
+## Why two kinds of light
+
+The act uses EL wire and addressable LEDs for different jobs, not interchangeably.
+
+- **EL wire where a shape has to be drawn.** It bends, so it models form: the body outlines of
+  each fighter, and the rib cage on Joker. Bones are curved, and EL wire takes a curve.
+- **Addressable LEDs where the light has to change.** Anything that has to open, travel, pulse
+  or be written: the smile forming from its centre, the lightning bolt and its chevron
+  aftershocks, Scorpion's mask taking Joker's smile.
+
 ## The electronics
 
 Every prop carrying addressable LEDs, and every suit, had **its own ESP32 or Arduino Uno** —
@@ -29,7 +39,7 @@ does not take the act down with it.
 | r1 8.8 / 12.0 / 16.0 / 22.4 / 45.8 s, r2 163.2 s | a lit bar, sometimes reading as a curved blade or a scythe, moving through the dark with no body attached | **Joker's weapon — one prop throughout.** A crowbar shaped as a scythe, because Joker is the Grim Reaper of everyone. Papier-mache from the ADP member, lit by the club. |
 | Joker's entrance | the scythe alone, then the smile opening from its centre outward, then his voice | **A reveal in three steps, each on its own button.** The smile is addressable LEDs and lights from the middle out, so it does not switch on, it forms. Then the voice fires: *"Hey, hey, I'm here."* First you are given the weapon, then the face, then the sound. |
 | r1 49.6 / 54.4 / 60.2 s, r2 38.8 / 159.6 / 168.2 s | cones, fans and sweeps in white and magenta that look like different shapes | **All the same scythe, motion-blurred.** The blade smears across the exposure as it swings, so one prop reads as half a dozen effects on video. |
-| r1, when the bolt lands on Joker | white EL wire flashing a skeleton across his body | **The zap.** White EL wire on Joker's suit fires when the lightning hits him, flashing a skeletal X-ray — the cartoon version of being electrocuted, where you see the bones through the body. It is the only moment in the whole act where Joker has a body at all. |
+| r1, when the bolt lands on Joker | white EL wire flashing a skeleton across his body | **The zap.** **A rib cage modelled in white EL wire** on Joker's suit, fired when the lightning hits him: a skeletal X-ray — the cartoon version of being electrocuted, where you see the bones through the body. It is the only moment in the whole act where Joker has a body at all. |
 | r1 45.8 s | the scythe, with a small red glow directly above it | **The smile and the weapon, and nothing in between.** The rest of Joker's suit never turned on, so he exists only as those two marks. You are shown where the weapon is; you are never shown where he is. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
