@@ -30,6 +30,17 @@ const {
 const isLink = (href) => Boolean(href) && href !== "#";
 
 // Sections are linkable, so a section picked on the map opens at that section.
+// The accent is the kind of problem, the same colour the node had on the map,
+// so arriving from a node is continuous. It is not a per-record decoration.
+const KIND_ORDER = ["reinforcement", "embedded", "multiagent", "software"];
+const KIND_HEX = ["#ffd21e", "#35d2f0", "#8fb3d9", "#6f8fb0"];
+const kindIdx = (() => {
+  const c = proyecto.categoria || [];
+  for (const k of KIND_ORDER) if (c.includes(k)) return KIND_ORDER.indexOf(k);
+  return KIND_ORDER.length - 1;
+})();
+const acentoWorld = KIND_HEX[kindIdx];
+
 const anchorOf = (h) =>
   "s-" + String(h || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -55,16 +66,16 @@ const GAMES = {
 ---
 
 <Layout title={titulo} description={resumen}>
-  {SHOOTOUT.includes(proyecto.slug) && <Shootout acento={proyecto.acento} />}
-  {SHADOW.includes(proyecto.slug) && <Shadow acento={proyecto.acento} />}
-  {GAMES[proyecto.slug] && <MarginGame game={GAMES[proyecto.slug]} acento={proyecto.acento} />}
+  {SHOOTOUT.includes(proyecto.slug) && <Shootout acento={acentoWorld} />}
+  {SHADOW.includes(proyecto.slug) && <Shadow acento={acentoWorld} />}
+  {GAMES[proyecto.slug] && <MarginGame game={GAMES[proyecto.slug]} acento={acentoWorld} />}
 
   <article class="relative mt-[72px]">
     {proyecto.slug === "la-pulga" && <Ocean />}
-    <header class="relative overflow-hidden border-b border-white/5 bg-[#101013]">
+    <header class="relative overflow-hidden border-b border-white/5 bg-[var(--mid)]">
       <div
         class="absolute inset-x-0 top-0 h-[3px]"
-        style={`background:${acento}`}
+        style={`background:${acentoWorld}`}
       >
       </div>
 
@@ -72,7 +83,7 @@ const GAMES = {
         <div>
           <a
             href="/proyectos/"
-            class="inline-flex items-center gap-1.5 text-[13px] text-[#8a8a94] transition-colors hover:text-white"
+            class="inline-flex items-center gap-1.5 text-[13px] text-[var(--dim)] transition-colors hover:text-white"
           >
             <span aria-hidden="true">&larr;</span> All projects
           </a>
@@ -85,21 +96,21 @@ const GAMES = {
             subtitulo && (
               <p
                 class="mt-2 text-lg leading-snug md:text-xl"
-                style={`color:${acento}`}
+                style={`color:${acentoWorld}`}
               >
                 {subtitulo}
               </p>
             )
           }
 
-          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-[#a6a6b0]">
+          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--dim)]">
             {resumen}
           </p>
 
           <div class="mt-6 flex flex-wrap gap-1.5">
             {
               tecnologias.map((tech) => (
-                <span class="rounded-md bg-white/[0.06] px-2.5 py-1 text-[12px] font-medium text-[#b6b6c0]">
+                <span class="rounded-md bg-white/[0.06] px-2.5 py-1 text-[12px] font-medium text-[var(--pale)]">
                   {tech}
                 </span>
               ))
@@ -114,8 +125,8 @@ const GAMES = {
                     href={accion.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="rounded-full px-5 py-2 text-[13px] font-semibold text-[#0c0c0e] transition-opacity hover:opacity-85"
-                    style={`background:${acento}`}
+                    class="rounded-full px-5 py-2 text-[13px] font-semibold text-[var(--abyss)] transition-opacity hover:opacity-85"
+                    style={`background:${acentoWorld}`}
                   >
                     {accion.label}
                   </a>
@@ -138,12 +149,12 @@ const GAMES = {
             <h2 class="mb-3 flex items-center gap-3 text-xl font-semibold text-white">
               <span
                 class="inline-block h-4 w-[3px] shrink-0 rounded-full"
-                style={`background:${acento}`}
+                style={`background:${acentoWorld}`}
               />
               {seccion.h}
             </h2>
             {seccion.p.map((parrafo) => (
-              <p class="mb-4 text-[15.5px] leading-[1.75] text-[#b0b0ba]">
+              <p class="mb-4 text-[15.5px] leading-[1.75] text-[var(--pale)]">
                 {parrafo}
               </p>
             ))}
@@ -164,7 +175,7 @@ const GAMES = {
                     class="w-full object-cover"
                   />
                 </div>
-                <figcaption class="mt-2 text-[12.5px] text-[#7e7e88]">
+                <figcaption class="mt-2 text-[12.5px] text-[var(--faint)]">
                   {shot.cap}
                 </figcaption>
               </figure>
@@ -177,7 +188,7 @@ const GAMES = {
         <a
           href="/proyectos/"
           class="inline-flex items-center gap-1.5 text-[14px] font-semibold transition-transform hover:-translate-x-0.5"
-          style={`color:${acento}`}
+          style={`color:${acentoWorld}`}
         >
           <span aria-hidden="true">&larr;</span> Back to all projects
         </a>

@@ -1,3 +1,11 @@
+/* The dealt world, shared by every page: near-black vacuum ground read as deep
+   ocean, detector rings in muted steel blue, signal yellow and cyan by kind,
+   red reserved for a measured result. */
+:root{
+  --surface:#10151b; --upper:#0c1118; --mid:#080d13; --deep:#05080d; --abyss:#020407;
+  --ring:#38506a; --energy:#e0452f; --pale:#e8eef4; --dim:#8599ad; --faint:#6b7f93;
+  --k0:#ffd21e; --k1:#35d2f0; --k2:#8fb3d9; --k3:#6f8fb0;
+}
 @import "tailwindcss";
 
 .primary {
