@@ -28,6 +28,7 @@ does not take the act down with it.
 |---|---|---|
 | r1 8.8 / 12.0 / 16.0 / 22.4 / 45.8 s, r2 163.2 s | a lit bar, sometimes reading as a curved blade or a scythe, moving through the dark with no body attached | **Joker's weapon — one prop throughout.** A crowbar shaped as a scythe, because Joker is the Grim Reaper of everyone. Papier-mache from the ADP member, lit by the club. |
 | Joker's entrance | the scythe alone, then the smile opening from its centre outward, then his voice | **A reveal in three steps, each on its own button.** The smile is addressable LEDs and lights from the middle out, so it does not switch on, it forms. Then the voice fires: *"Hey, hey, I'm here."* First you are given the weapon, then the face, then the sound. |
+| r1 49.6 / 54.4 / 60.2 s, r2 38.8 / 159.6 / 168.2 s | cones, fans and sweeps in white and magenta that look like different shapes | **All the same scythe, motion-blurred.** The blade smears across the exposure as it swings, so one prop reads as half a dozen effects on video. |
 | r1 45.8 s | the scythe, with a small red glow directly above it | **The smile and the weapon, and nothing in between.** The rest of Joker's suit never turned on, so he exists only as those two marks. You are shown where the weapon is; you are never shown where he is. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
@@ -44,15 +45,12 @@ does not take the act down with it.
 | When | What is on stage |
 |---|---|
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
-| r1 54.4 s | a white fan shape, with a separate cyan element beside it |
 | r1 65.8 s | an orange-red glow low on the floor |
 | r2 3.8 s | Scorpion's head reading yellow-green — possibly a mask state rather than a prop, now that the mask is known to be addressable |
 | r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
-| r2 38.8 s | a magenta fan sweep |
 | r2 115.8 s | a blue-white diamond beside a white cone |
 | r2 122.6 / 128.0 s | a magenta bar thrown, then a bright magenta rectangle mid-air with nobody touching it |
-| r2 159.6 / 168.2 s | a magenta cone alone in the air |
 
 ## Sound
 
