@@ -1,29 +1,32 @@
 import React, { useState } from "react";
-import { FaRegCopy } from "react-icons/fa";
 
-export default function EmailCopy() {
+export default function EmailCopy({ email = "TM4715@nyu.edu" }) {
   const [copied, setCopied] = useState(false);
-  const email = "TM4715@nyu.edu";
 
-  const copyToClipboard = async () => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch (err) {
-      console.error("Error copying to clipboard: ", err);
+      console.error("clipboard write failed:", err);
     }
   };
 
   return (
-    <div className="m-6 flex items-center gap-3 ">
-      <h1 className="text-lg font-medium">{email}</h1>
-      <button
-        onClick={copyToClipboard}
-        className="flex items-center gap-2 cursor-pointer font-bold rounded-md border-none  px-2 py-1 text-sm bg-[#e8e8ef] text-[#0c0c0e] transition-opacity hover:opacity-85"
+    <div className="flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${email}`}
+        className="text-[17px] font-medium text-[var(--pale)] underline decoration-[var(--ring)] underline-offset-4 transition-colors hover:decoration-[var(--pale)]"
       >
-        <FaRegCopy className="text-gray-300" />
-        {copied ? "Copied!" : "Copy"}
+        {email}
+      </a>
+      <button
+        onClick={copy}
+        aria-label={`Copy ${email} to the clipboard`}
+        className="cursor-pointer rounded-full border border-[var(--ring)] px-3 py-1 text-[12.5px] font-semibold text-[var(--dim)] transition-colors hover:border-[var(--pale)] hover:text-[var(--pale)]"
+      >
+        {copied ? "Copied" : "Copy"}
       </button>
     </div>
   );
