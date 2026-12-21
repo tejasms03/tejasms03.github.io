@@ -27,6 +27,7 @@ does not take the act down with it.
 | When | What is on stage | What it is |
 |---|---|---|
 | r1 8.8 / 12.0 / 16.0 / 22.4 / 45.8 s, r2 163.2 s | a lit bar, sometimes reading as a curved blade or a scythe, moving through the dark with no body attached | **Joker's weapon — one prop throughout.** A crowbar shaped as a scythe, because Joker is the Grim Reaper of everyone. Papier-mache from the ADP member, lit by the club. |
+| Joker's entrance | the scythe alone, then the smile opening from its centre outward, then his voice | **A reveal in three steps, each on its own button.** The smile is addressable LEDs and lights from the middle out, so it does not switch on, it forms. Then the voice fires: *"Hey, hey, I'm here."* First you are given the weapon, then the face, then the sound. |
 | r1 45.8 s | the scythe, with a small red glow directly above it | **The smile and the weapon, and nothing in between.** The rest of Joker's suit never turned on, so he exists only as those two marks. You are shown where the weapon is; you are never shown where he is. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
@@ -50,6 +51,12 @@ does not take the act down with it.
 | r2 115.8 s | a blue-white diamond beside a white cone |
 | r2 122.6 / 128.0 s | a magenta bar thrown, then a bright magenta rectangle mid-air with nobody touching it |
 | r2 159.6 / 168.2 s | a magenta cone alone in the air |
+
+## Sound
+
+The act takes **no audio in** — no microphone, nothing listening. But it does **fire sound out**:
+Joker's voice line is on a button like any other effect, triggered by hand on the beat. Lights
+and sound are the same kind of cue here.
 
 ## Open readings of mine, possibly wrong
 
