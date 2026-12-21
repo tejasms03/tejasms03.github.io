@@ -28,7 +28,8 @@ const events = proyectos.map((p) => {
   const beats = (p.historia || []).map((b) => ({
     h: b.h || "",
     n: (b.p || []).reduce((a, t) => a + words(t), 0),
-    t: ((b.p || [])[0] || "").slice(0, 260),
+    t: ((b.p || [])[0] || ""),
+    a: "s-" + String(b.h || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
   }));
   return {
     slug: p.slug,
@@ -80,6 +81,9 @@ const payload = { events, rings: RINGS };
     --k0:#ffd21e; --k1:#35d2f0; --k2:#8fb3d9; --k3:#6f8fb0;
   }
   html,body{background:var(--abyss);}
+  .rail .more{display:inline-block; margin:10px 0 18px; color:var(--k0); text-decoration:none;
+    border-bottom:1px solid currentColor; padding-bottom:1px; font-size:12px;}
+  .rail .more:hover{opacity:.75;}
   .rail h2{margin:0 0 2px; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim);}
   .rail .big{font-size:30px; font-weight:600; margin:2px 0 2px;}
   .rail .cap{color:var(--dim); margin:0 0 16px;}
@@ -108,8 +112,8 @@ const payload = { events, rings: RINGS };
   .sub{margin:0; max-width:62ch; font-size:14px; line-height:1.5; color:var(--dim);}
   .stage{display:flex; gap:26px; padding:0 40px; align-items:stretch; flex:none;}
   #ev-cv{flex:1 1 auto; min-width:0; width:auto; height:58vh; min-height:330px; display:block; outline:none; touch-action:pan-y;}
-  #ev-cv:focus-visible{outline:2px solid var(--k1); outline-offset:3px;}
-  .rail{flex:0 0 290px; width:290px; padding-top:8px; font-size:13px; line-height:1.5;}
+  .rail{flex:0 0 290px; width:290px; padding-top:8px; font-size:13px; line-height:1.5;
+    max-height:58vh; overflow-y:auto; scrollbar-width:thin;}
             .dock{display:grid; grid-template-columns:repeat(auto-fill,minmax(172px,1fr)); gap:6px; padding:18px 40px 8px;}
           .foot{margin:6px 40px 26px; font-size:11px; color:var(--dim); max-width:60ch;}
   @media (max-width:860px){
@@ -298,7 +302,12 @@ const payload = { events, rings: RINGS };
     if (b){
       add("", "Section", "h2");
       add("bt", b.h);
-      add("cap", b.t + (b.t.length >= 260 ? "\u2026" : ""));
+      add("cap", b.t);
+      const a = document.createElement("a");
+      a.className = "more";
+      a.href = "/proyectos/" + e.slug + "/#" + b.a;
+      a.textContent = "Read the whole entry \u2192";
+      railEl.appendChild(a);
     } else {
       add("", "Sections", "h2");
       add("cap", e.beats.length + " in the log. Click one to read it.");

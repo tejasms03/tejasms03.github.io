@@ -29,6 +29,10 @@ const {
 // than a link to "#".
 const isLink = (href) => Boolean(href) && href !== "#";
 
+// Sections are linkable, so a section picked on the map opens at that section.
+const anchorOf = (h) =>
+  "s-" + String(h || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 const acciones = [
   isLink(demo) ? { label: "Watch the demo", href: demo } : null,
   isLink(codigo) ? { label: "Code on GitHub", href: codigo } : null,
@@ -130,7 +134,7 @@ const GAMES = {
     <div class="mx-auto max-w-3xl px-6 py-14">
       {
         historia.map((seccion) => (
-          <section class="mb-11">
+          <section class="mb-11 scroll-mt-24" id={anchorOf(seccion.h)}>
             <h2 class="mb-3 flex items-center gap-3 text-xl font-semibold text-white">
               <span
                 class="inline-block h-4 w-[3px] shrink-0 rounded-full"
