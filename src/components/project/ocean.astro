@@ -41,6 +41,12 @@ const CURL_SMALL = "M290,62 C299,55 310,60 309,68 C308,75 300,77 296,72 C293,68 
 </div>
 
 <style is:global>
+  /* The gradient is repainted by JS as you scroll, but it has to exist without
+     it: the body is transparent under `body:has(#oc)`, so with no script this
+     page would be white text on white. */
+  #oc {
+    background: linear-gradient(180deg, rgb(13, 72, 100), rgb(7, 40, 60));
+  }
   #oc-band {
     height: 164px;
   }

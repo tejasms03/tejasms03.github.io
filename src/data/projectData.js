@@ -554,28 +554,6 @@ export const proyectos = [
     ],
   },
   {
-    slug: "range-only-localization",
-    titulo: "Localization from Noisy Ranges",
-    subtitulo: "Nonlinear optimisation recovers where a group of agents are from noisy inter-agent distances alone: no GPS, no camera, no map.",
-    acento: "#afa9ec",
-    imagen: mapper.src,
-    resumen:
-      "Several agents work out where they all are using only noisy distance measurements between them — the kind an ultra-wideband radio gives you.",
-    tecnologias: ["Python", "Multi-Agent Systems", "Nonlinear Optimization"],
-    demo: "https://github.com/tejasms03/mapper/blob/main/mapper_demo.mov",
-    codigo: "https://github.com/tejasms03/mapper",
-    categoria: ["multiagent", "software"],
-    historia: [
-      {
-        h: "The problem",
-        p: [
-          "Give a group of agents nothing but noisy measurements of how far apart they are — no GPS, no camera, no map — and ask them where they are. The geometry is in there, buried in the inconsistencies between measurements.",
-          "I set it up as a nonlinear optimisation: find the arrangement of positions that best explains all the distances at once. What interested me is how gracefully it degrades. The estimate does not fail suddenly as the noise rises; it goes soft, and you can watch it go soft.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "gesture-finger",
     titulo: "Gesture-Controlled Finger",
     subtitulo: "MediaPipe reads the hand from a webcam, joint angles go to an Arduino, and a tendon-driven finger closes by the same percentage as mine.",
@@ -593,28 +571,6 @@ export const proyectos = [
         p: [
           "There is a particular kind of satisfaction in the moment a camera first makes a motor move. This project mostly exists for that moment.",
           "Hand landmarks come from MediaPipe in Python, get turned into joint angles, and go to an Arduino that drives the finger's motors. The loop is short enough that it feels like the hardware is attached to you.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "mujoco-ur10e",
-    titulo: "UR10e in MuJoCo",
-    subtitulo: "A UR10e in MuJoCo, used to work through joint-space against task-space control as dynamics rather than as recipes.",
-    acento: "#85b7eb",
-    imagen: mujocoArm.src,
-    resumen:
-      "A UR10e simulated in MuJoCo, used to work through joint-space and task-space control properly rather than by analogy.",
-    tecnologias: ["Python", "MuJoCo", "Control Systems"],
-    demo: "https://github.com/tejasms03/mujoco_arm/tree/main/outputs",
-    codigo: "https://github.com/tejasms03/mujoco_arm",
-    categoria: ["software"],
-    historia: [
-      {
-        h: "What it was for",
-        p: [
-          "I wanted to understand manipulator control as dynamics rather than as a set of recipes — joint space against task space, and what trajectory tracking actually costs when the arm has mass and the physics engine is not lying to you.",
-          "A simulated UR10e is the right place to be wrong repeatedly. The experiments are small and the point is the understanding rather than any one result.",
         ],
       },
     ],
