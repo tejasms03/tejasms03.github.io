@@ -44,11 +44,10 @@ const events = proyectos.map((p) => {
   };
 });
 
-// Ring radii are a written-words scale, so a track's length against a ring
-// is a readable quantity rather than an ornament. Measured over all 50
-// sections in the records: 10 to 348 words, median 85, so the rings are set
-// to span what is actually there instead of an invented range.
-const RINGS = [50, 100, 200, 350];
+// Rings are structure, not a scale. Each project is drawn to its own extent:
+// its longest section reaches the outer ring, so nothing is ever drawn out to
+// a depth that project does not reach.
+const RINGS = [0.25, 0.5, 0.75, 1.0];
 const payload = { events, rings: RINGS };
 ---
 
@@ -151,8 +150,9 @@ const payload = { events, rings: RINGS };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   // world point -> screen. One tilted plane, rotated about its centre.
-  const RMAX = RINGS[RINGS.length - 1];
-  const rad = (n) => Math.sqrt(Math.max(0, n) / RMAX) * RMAX;   // words -> radius
+  const RMAX = 1.0;
+  let SPAN = 1;                                   // the held project's longest section
+  const rad = (n) => Math.sqrt(Math.max(0, n) / SPAN) * RMAX;
   function proj(r, a){
     const rr = rad(r);
     const x = rr * Math.cos(a + az), y = rr * Math.sin(a + az);
@@ -173,12 +173,12 @@ const payload = { events, rings: RINGS };
   function layout(){
     const e = EV[held];
     const n = e.beats.length;
+    SPAN = Math.max(1, ...e.beats.map((b) => b.n));
     return e.beats.map((b, i) => {
       const a = -Math.PI / 2 + (Math.PI * 2 * i) / n;
       // every section reaches past the first ring, and neighbours alternate
       // in and out, so no two labels land on the same spot
-      const scaled = Math.min(RINGS[3], b.n);
-      const rMax = Math.max(RINGS[0] * 0.8, scaled);
+      const rMax = Math.max(SPAN * 0.1, b.n);
       return { ...b, a, rMax, bend: (i % 2 ? 0.17 : -0.17) };
     });
   }
@@ -199,7 +199,8 @@ const payload = { events, rings: RINGS };
     // the concentric ring section is the compositional law. Each ring is a
     // written-words mark, so a track's reach against it is a real quantity.
     ctx.lineWidth = 1;
-    RINGS.forEach((R, i) => {
+    RINGS.forEach((frac, i) => {
+      const R = frac * SPAN;
       ctx.beginPath();
       for (let k = 0; k <= 90; k++){
         const [x, y] = proj(R, (k / 90) * Math.PI * 2);
@@ -212,14 +213,6 @@ const payload = { events, rings: RINGS };
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
-      let lx = 1e9, ly = 0;
-      for (let k = 0; k <= 90; k++){
-        const [x, y] = proj(R, (k / 90) * Math.PI * 2);
-        if (x < lx){ lx = x; ly = y; }
-      }
-      ctx.fillStyle = DIM; ctx.font = "10px ui-monospace,Menlo,monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(R + " words", lx + 5, ly - 5);
     });
 
     // work out the label rows first, so two headings never print on each other
@@ -255,8 +248,6 @@ const payload = { events, rings: RINGS };
         ctx.globalAlpha = on ? 1 : 0.22;
       }
       ctx.fillText(b.h, ex + b._side * 11, ly);
-      ctx.fillStyle = DIM; ctx.font = "10px ui-monospace,Menlo,monospace";
-      ctx.fillText(b.n + " words", ex + b._side * 11, ly + 13);
       ctx.globalAlpha = 1;
       b._end = [ex, ey];
     });
@@ -286,7 +277,7 @@ const payload = { events, rings: RINGS };
                      .sort((a, b) => a._end[1] - b._end[1]);
       let last = -1e9;
       rows.forEach((b) => {
-        b._ly = Math.max(b._end[1] + 4, last + 30);
+        b._ly = Math.max(b._end[1] + 4, last + 22);
         last = b._ly;
       });
       const over = last - (H - 14);
@@ -307,11 +298,10 @@ const payload = { events, rings: RINGS };
     if (b){
       add("", "Section", "h2");
       add("bt", b.h);
-      add("bw", b.n + " words written");
       add("cap", b.t + (b.t.length >= 260 ? "\u2026" : ""));
     } else {
       add("", "Sections", "h2");
-      add("cap", e.beats.length + " in the log, " + e.total + " words in all. Click a track to read one.");
+      add("cap", e.beats.length + " in the log. Click one to read it.");
     }
     if (e.tech.length){ add("", "Built with", "h2"); add("cap", e.tech.join(", ")); }
   }
