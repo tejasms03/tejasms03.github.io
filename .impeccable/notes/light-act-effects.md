@@ -26,13 +26,13 @@ does not take the act down with it.
 
 | When | What is on stage | What it is |
 |---|---|---|
-| r1 8.8 / 12.0 / 16.0 / 22.4 s | a short white bar, lit end to end, moving through the dark with no body attached | **Joker's crowbar.** Papier-mache, lit. He shows the weapon openly while hiding himself. |
+| r1 8.8 / 12.0 / 16.0 / 22.4 / 45.8 s, r2 163.2 s | a lit bar, sometimes reading as a curved blade or a scythe, moving through the dark with no body attached | **Joker's weapon — one prop throughout.** A crowbar shaped as a scythe, because Joker is the Grim Reaper of everyone. Papier-mache from the ADP member, lit by the club. |
+| r1 45.8 s | the scythe, with a small red glow directly above it | **The smile and the weapon, and nothing in between.** The rest of Joker's suit never turned on, so he exists only as those two marks. You are shown where the weapon is; you are never shown where he is. |
 | r1 69.2 / 72.4 s | a red smile alone in the dark, red haze at floor level | **Joker.** The soldering went hours before and most of his suit would not light, so the character was rewritten around the part that did. |
 | r2 45.8 / 53.0 / 59.8 / 86.4 / 95.0 / 98.4 s | an amber blade, held, raised vertically, swung low | **Scorpion's flame sword.** Same papier-mache and LED build. |
 | r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. |
 | r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
 | r2 whole round | full body outline in red | **Scorpion.** |
-| r2 163.2 s | a magenta scythe or hooked blade hanging alone in the air | **Joker's crowbar again**, shaped as a scythe because Joker is the Grim Reaper of everyone. |
 | r1 77.4 / 82.0 s, r2 109.2 / 141.6 s | a bright white panel or block held at the chest | **The toy box — Joker's fatality**, the jack-in-the-box from the Mortal Kombat games. He winds it up and you are left holding it, because there is nothing you can do. |
 | with the box | a red shape striking the held figure | **The boxing glove**, a separate prop on a PVC pipe. It springs out and punches Raiden. A gag and a prank, and also a finisher, which is the register Mortal Kombat is actually in. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react to it on the beat. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
@@ -41,7 +41,6 @@ does not take the act down with it.
 
 | When | What is on stage |
 |---|---|
-| r1 45.8 s | a white curved blade, boomerang-shaped |
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
 | r1 54.4 s | a white fan shape, with a separate cyan element beside it |
 | r1 65.8 s | an orange-red glow low on the floor |
