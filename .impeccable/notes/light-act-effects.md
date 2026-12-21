@@ -37,6 +37,7 @@ does not take the act down with it.
 | r2 whole round | full body outline in red | **Scorpion.** |
 | r1 77.4 / 82.0 s, r2 109.2 / 141.6 s | a bright white panel or block held at the chest | **The toy box — Joker's fatality**, the jack-in-the-box from the Mortal Kombat games. He winds it up and you are left holding it, because there is nothing you can do. |
 | with the box | a red shape striking the held figure | **The boxing glove**, a separate prop on a PVC pipe. It springs out and punches Raiden. A gag and a prank, and also a finisher, which is the register Mortal Kombat is actually in. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react to it on the beat. |
+| r2 122.6 / 128.0 s | a bright magenta and white object out on its own, nobody visibly holding it | **A machine gun, pulled from thin air by Joker**, because why not. He fires into Scorpion, and that starts Scorpion's fatality. Joker is in round 2 as well, present only through his props. |
 | the finale | a smile appearing on Scorpion's face | **Scorpion's mask is addressable too**, so Joker can scratch his own smile onto it. The signature mark transfers from the killer to the victim as the finisher. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
 
@@ -50,7 +51,18 @@ does not take the act down with it.
 | r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
 | r2 115.8 s | a blue-white diamond beside a white cone |
-| r2 122.6 / 128.0 s | a magenta bar thrown, then a bright magenta rectangle mid-air with nobody touching it |
+
+## The round 2 fatality, in order
+
+1. Joker pulls a machine gun from thin air and fires into Scorpion.
+2. The toy box: Scorpion is left holding it, because there is nothing he can do.
+3. The boxing glove springs out of the box on its PVC pipe and punches him. The handler is right
+   behind the box under the performer's chin, so it fires from inside the frame and the performer
+   can react on the beat.
+4. Joker scratches his own smile onto Scorpion's addressable mask.
+
+*Order taken from the sequence Tejas described; the exact timestamps for steps 2 to 4 are not
+pinned yet.*
 
 ## Sound
 
@@ -62,7 +74,6 @@ and sound are the same kind of cue here.
 
 - Whether the stage-wide blue wash at r1 28.6 s is the LED panel itself spilling light, or separate stage lighting, is not yet settled.
 - The box and glove timestamps above are my mapping from the frames, not confirmed: the box reads at r1 77.4 / 82.0 s and again at r2 109.2 / 141.6 s, and I have not pinned the glove to a frame.
-- I cannot tell whether the magenta bar at r2 122.6 / 128.0 s is carried by a handler or thrown.
 
 ## Not for the page without a decision
 
