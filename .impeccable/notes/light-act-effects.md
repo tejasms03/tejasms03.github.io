@@ -54,15 +54,29 @@ does not take the act down with it.
 
 ## The round 2 fatality, in order
 
-1. Joker pulls a machine gun from thin air and fires into Scorpion.
-2. The toy box: Scorpion is left holding it, because there is nothing he can do.
-3. The boxing glove springs out of the box on its PVC pipe and punches him. The handler is right
-   behind the box under the performer's chin, so it fires from inside the frame and the performer
-   can react on the beat.
-4. Joker scratches his own smile onto Scorpion's addressable mask.
+1. **The fake win.** The audio fires the word "fatality" as though Scorpion has won it — but in a
+   squeaky voice, not the game's. Scorpion believes he has taken the round.
+2. **The bait** (r2 115.8 s). The lit box appears in front of him and he goes over to inspect it.
+3. **The tap.** The scythe appears and taps him on the shoulder — and only the scythe. The smile
+   is withheld. He turns.
+4. **The ambush** (r2 122.6 / 128.0 s). Joker pulls a machine gun out of thin air and fires.
+5. **The box and the glove.** Scorpion is left holding the box because there is nothing he can do,
+   and the glove springs out on its PVC pipe and punches him. The handler sits right behind the
+   box, under the performer's chin, so it fires from inside the frame and the performer can react
+   on the beat.
+6. **The signature.** Joker scratches his own smile onto Scorpion's addressable mask.
 
-*Order taken from the sequence Tejas described; the exact timestamps for steps 2 to 4 are not
-pinned yet.*
+## How an effect becomes a transition
+
+This is the thing worth taking away from the act. The vocabulary is tiny — a smile, a weapon, a
+voice line — and the meaning comes from the **order they are fired in and what is held back**.
+
+- **Entrance:** scythe, then the smile opening from its centre, then the voice. Weapon, face, sound.
+- **The tap:** scythe alone, smile deliberately withheld. The same weapon now reads as a hand on
+  the shoulder, because the face that would explain it is missing.
+
+Nothing animates and nothing is programmed. Two people agree on exactly when one light goes out
+and another comes on, and rehearse it to the music until it lands without counting.
 
 ## Sound
 
