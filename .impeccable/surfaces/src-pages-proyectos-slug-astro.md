@@ -5,35 +5,30 @@ primary_target: "src/pages/proyectos/[slug].astro"
 related_targets: []
 ---
 
-# Project page
+## Direction contract
 
-**Scope:** `src/pages/proyectos/[slug].astro` — one page per project, sixteen of them.
-**Mode:** Read. The visitor is here to understand one machine. Structure for comprehension first.
-**Inherits:** the home page's world — water column ground, depth colour scale, type, tabular figures. It does **not** inherit the 3D map; a rotating canvas around long prose fights the reading.
+**THESIS:** A project page opens with the dive profile of its own story — the beats of
+the log as nodes descending into the dark, in the order they were lived. It refuses the
+sparkline: the record holds no per-section quantity, so no node is sized, stretched or
+ranked by a number. Sequence is the only true ordering in the data and the only thing the
+geometry is permitted to say.
 
-## Structure — the four depths are the sections
+**OWN-WORLD:** The world palette unchanged — near-black ground (--mid/--deep/--abyss),
+steel-blue structure (--ring), the kind of problem as the single accent (--k0..--k3) worn
+only on small marks, never on type. The dive lane is a vertical water column darkening
+with descent; the descent path is a hairline that drifts laterally like a real dive.
 
-Every project page is the same four bands, in order, and the page descends through them exactly as the map does. A reader stops at whatever depth answers their question and leaves without penalty.
+**STORY:** The reader arrives from a node on the home map, meets the same colour and the
+same grammar one level down, sees the whole shape of the log at a glance, and either
+picks the beat they came for or keeps scrolling into the prose.
 
-1. **5 m · what it is** — one paragraph and one image or clip. What the machine does, who it was for, when. Readable in fifteen seconds.
-2. **15 m · the number** — the measured result and how it was measured. Tabular figures. If there is no number yet, this section says so plainly and says what state the work is in. It is never padded and never skipped.
-3. **30 m · what broke** — mandatory. What failed, what the failure cost, what was changed because of it. No softening, no framing a failure as a learning, no burying it. This section outranks any visual consideration on the page.
-4. **45 m · the whole log** — the diary. Rewrites, dead ends, the order things actually happened in. Long-form, for the reader who wants all of it.
+**FIRST VIEWPORT:** Header block unchanged (back link, h1, subtitle, summary, kind dot,
+tech, actions, image). The profile sits between the header and the prose, centred, as the
+doorway from "what this is" into "the log". No sticky rail: movement beside running text
+is the thing the owner has twice rejected.
 
-A depth rail pinned at the side shows which band the reader is in and lets them jump. The rail is the same four labels and the same colours as the map, so arriving from a node feels continuous.
+**FORM:** Extension of an established surface, inherited whole. No concept roll.
+seed: none (pinned) — "getting to the projects and events inside a project is represented
+by the 2D map, is what I thought, because that keeps the theme consistent".
 
-## Rules
-
-- A project never displays what it lacks. No "no number yet", no greyed depth markers, no
-  completeness ranking. Where there is no metric, the page states what came out of the work.
-  Owner's decision 2026-12-20: printing absence discredits output that genuinely exists, and the
-  work is finished and in the past — the gap cannot be closed.
-- Failure means a failure inside the story of the work. A thin record is not a failure and is
-  never presented as one.
-- Measured figures only, each traceable to a sentence in `src/data/projectData.js`: 99.8% of 450
-  frames (La Pulga), +0.81 ± 0.19 goal difference over 16 matches (football-rl), 2.5 cm formation
-  hold and 12.60 cm / 18.95 rpm (Sphero), 11 cm goal reached at ~25 Hz (depth-gated-ukf), 92%
-  gravity-model error cut (xwing-mppi). No figure appears on the site that is not in the records.
-- TUM internship results stay out; they are the lab's. He did not attend IRC 2024 — the team fielded the rover. Competition match assets are not shareable; the possession work uses synthetic frames and says so.
-- No ornamental telemetry. Every mark carries a readable value or is deleted.
-- Body measure 65–75ch. The reading column is never sacrificed to the world.
+**FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

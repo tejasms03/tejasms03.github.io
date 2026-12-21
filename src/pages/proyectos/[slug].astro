@@ -54,6 +54,7 @@ import Shootout from "../../components/project/shootout.astro";
 import Shadow from "../../components/project/shadow.astro";
 import MarginGame from "../../components/project/margin-game.astro";
 import Ocean from "../../components/project/ocean.astro";
+import SectionMap from "../../components/project/sectionMap.astro";
 const SHOOTOUT = ["football-rl"];
 const SHADOW = ["depth-gated-ukf"];
 const GAMES = {
@@ -153,6 +154,10 @@ const GAMES = {
       </div>
     </header>
 
+    <div class="mx-auto max-w-[44rem] px-6 pt-12">
+      <SectionMap historia={historia} acento={acentoWorld} />
+    </div>
+
     <div class="mx-auto max-w-[36rem] px-6 py-14">
       {
         historia.map((seccion) => (
@@ -165,7 +170,7 @@ const GAMES = {
               {seccion.h}
             </h2>
             {seccion.p.map((parrafo) => (
-              <p class="mb-4 text-[15.5px] leading-[1.75] text-[var(--pale)]">
+              <p class="mb-4 text-[15.5px] leading-[1.75] text-[var(--pale)] [text-wrap:pretty]">
                 {parrafo}
               </p>
             ))}

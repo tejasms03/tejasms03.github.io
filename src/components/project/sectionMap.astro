@@ -1,0 +1,151 @@
+---
+// The dive profile of one project's log.
+//
+// The record holds exactly two fields per section: the heading and the
+// paragraphs. There is no per-section quantity in the data, so the geometry
+// encodes the one thing that is true — the order the beats were lived in.
+// Nothing here is sized, stretched or ranked by a number. A node is a node.
+//
+// Lateral drift is deterministic from the index and carries no meaning; it is
+// there because a diver does not descend down a plumb line. Each row draws its
+// own half of the descent and meets its neighbour at the midpoint of the two
+// lateral offsets, so the path stays joined however a heading wraps.
+const { historia = [], acento = "#8fb3d9" } = Astro.props;
+
+const anchorOf = (h) =>
+  "s-" + String(h || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const driftOf = (i) => 0.5 + 0.36 * Math.sin(i * 1.15);   // 0.14..0.86 across the lane
+
+const nodes = historia.map((s, i) => {
+  const d = driftOf(i);
+  const prev = i === 0 ? d : driftOf(i - 1);
+  const next = i === historia.length - 1 ? d : driftOf(i + 1);
+  return {
+    h: s.h || "",
+    a: anchorOf(s.h),
+    i,
+    d,
+    inFrom: (prev + d) / 2,     // where the path enters at the top edge
+    outTo: (d + next) / 2,      // where it leaves at the bottom edge
+    first: i === 0,
+    last: i === historia.length - 1,
+  };
+});
+---
+
+{nodes.length > 0 && (
+  <nav class="dp" aria-label="The beats of this log" style={`--acento:${acento}`}>
+    <ol class="dp-list">
+      {nodes.map((n) => (
+        <li style={`--d:${n.d}; --in:${n.inFrom}; --out:${n.outTo}`}>
+          <a href={`#${n.a}`} data-anchor={n.a}>
+            <span class="dp-lane" aria-hidden="true">
+              <svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <path
+                  d={`M ${n.inFrom * 100} ${n.first ? 50 : 0} C ${n.inFrom * 100} 25, ${n.d * 100} 25, ${n.d * 100} 50`}
+                  fill="none" stroke="var(--ring)" stroke-width="1" vector-effect="non-scaling-stroke" />
+                <path
+                  d={`M ${n.d * 100} 50 C ${n.d * 100} 75, ${n.outTo * 100} 75, ${n.outTo * 100} ${n.last ? 50 : 100}`}
+                  fill="none" stroke="var(--ring)" stroke-width="1" vector-effect="non-scaling-stroke" />
+              </svg>
+              <span class="dp-node" />
+            </span>
+            <span class="dp-num">{String(n.i + 1).padStart(2, "0")}</span>
+            <span class="dp-h">{n.h}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style is:global>
+  .dp {
+    --lane: 104px;
+    position: relative;
+    border-top: 1px solid color-mix(in srgb, var(--ring) 32%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ring) 32%, transparent);
+    padding: 14px 0;
+    isolation: isolate;
+  }
+  /* the water column: darkens with the descent, dissolving to the right */
+  .dp::before {
+    content: ""; position: absolute; inset: 0; width: var(--lane); z-index: -1;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--deep) 45%, var(--abyss) 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+  }
+  .dp-list { margin: 0; padding: 0; list-style: none; }
+  .dp-list li { display: block; }
+  .dp-list a {
+    display: grid;
+    grid-template-columns: var(--lane) auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+    min-height: 46px;
+    padding: 5px 20px 5px 0;
+    text-decoration: none;
+  }
+  .dp-lane { position: relative; align-self: stretch; display: block; }
+  .dp-lane svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .dp-node {
+    position: absolute; top: 50%; left: calc(var(--d) * 100%);
+    width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+    background: var(--abyss); border: 2px solid var(--acento);
+    transition: background .18s ease, box-shadow .18s ease;
+  }
+  .dp-num {
+    font-size: 11.5px; letter-spacing: .12em; color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .dp-h { font-size: 14.5px; line-height: 1.35; color: var(--dim); transition: color .18s ease; }
+
+  .dp-list a:hover .dp-h,
+  .dp-list a:focus-visible .dp-h,
+  .dp-list a[aria-current="true"] .dp-h { color: var(--pale); }
+  .dp-list a:hover .dp-node,
+  .dp-list a:focus-visible .dp-node,
+  .dp-list a[aria-current="true"] .dp-node {
+    background: var(--acento);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 22%, transparent);
+  }
+  .dp-list a:focus-visible { outline: none; }
+  .dp-list a:focus-visible .dp-h { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { .dp-node, .dp-h { transition: none; } }
+  @media (max-width: 640px) {
+    .dp { --lane: 64px; }
+    .dp-list a { column-gap: 10px; padding-right: 12px; }
+    .dp-h { font-size: 13.5px; }
+  }
+</style>
+
+<script>
+  // The profile doubles as a position readout: the beat you are reading is the
+  // one marked. Observation only — it never scrolls or moves anything itself.
+  const nav = document.querySelector(".dp");
+  if (nav) {
+    const links = [...nav.querySelectorAll("a[data-anchor]")];
+    const targets = links
+      .map((a) => ({ a, el: document.getElementById(a.dataset.anchor) }))
+      .filter((t) => t.el);
+    if (targets.length) {
+      const seen = new Set();
+      const mark = () => {
+        let current = targets[0];
+        for (const t of targets) if (seen.has(t.el)) { current = t; break; }
+        links.forEach((a) => a.setAttribute("aria-current", String(a === current.a)));
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+          mark();
+        },
+        { rootMargin: "-96px 0px -55% 0px" }
+      );
+      targets.forEach((t) => io.observe(t.el));
+      mark();
+    }
+  }
+</script>
