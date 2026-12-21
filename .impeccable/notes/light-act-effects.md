@@ -35,8 +35,8 @@ does not take the act down with it.
 | r1 28.6 / 36.2 s | a blue lightning bolt, with the stage flooding blue at the same moment | **A cloth panel of addressable LEDs**, not anything on the suit. A central zigzag runs from the upper bound to the lower bound, up down up down, sharp. Above and below it sit a greater-than and a less-than chevron, also addressable, which fire the aftershocks around the main strike. A handler presses a button on the panel to land it exactly. |
 | r1 whole round | full body outline in blue EL wire: hat, torso, arms, legs, boots | **Raiden.** |
 | r2 whole round | full body outline in red | **Scorpion.** |
-| r1 77.4 / 82.0 s, r2 109.2 / 141.6 s | a bright white panel or block held at the chest | **The toy box — Joker's fatality**, the jack-in-the-box from the Mortal Kombat games. He winds it up and you are left holding it, because there is nothing you can do. |
-| with the box | a red shape striking the held figure | **The boxing glove**, a separate prop on a PVC pipe. It springs out and punches Raiden. A gag and a prank, and also a finisher, which is the register Mortal Kombat is actually in. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react to it on the beat. |
+| r2 25.8 s | a red glove shape on a vertical pole, a lit box just below it | **The box and the boxing glove — a mid-round move, not the fatality.** The jack-in-the-box from the Mortal Kombat games: you are left holding it because there is nothing you can do, then the glove springs out on its PVC pipe and hits under the chin. The handler sits right behind the box, under the performer's chin, so the punch fires from inside the frame and the performer can react on the beat. A gag and a prank, which is a register Mortal Kombat is genuinely in. |
+| r1, the round 1 fatality | the box blows, and Raiden's head appears with the hat and a visible spine | **A head swap.** Raiden's own head light turns off and a replica head mounted behind him turns on, this time with a spine built from the same LEDs and EL wire. The body comes apart in a single cut, with no animation: one light out, another in. The brutality is carried entirely by the medium. |
 | r2 122.6 / 128.0 s | a bright magenta and white object out on its own, nobody visibly holding it | **A machine gun, pulled from thin air by Joker**, because why not. He fires into Scorpion, and that starts Scorpion's fatality. Joker is in round 2 as well, present only through his props. |
 | the finale | a smile appearing on Scorpion's face | **Scorpion's mask is addressable too**, so Joker can scratch his own smile onto it. The signature mark transfers from the killer to the victim as the finisher. |
 | r2, the teleport | one suit goes dark as an identical-looking one lights | **Two suits.** Tejas's is wired per part; Rudra's has one trigger for the whole suit, because he only has to exist as a silhouette. Rehearsed to the music so the two triggers land inside one beat. |
@@ -60,11 +60,7 @@ does not take the act down with it.
 3. **The tap.** The scythe appears and taps him on the shoulder — and only the scythe. The smile
    is withheld. He turns.
 4. **The ambush** (r2 122.6 / 128.0 s). Joker pulls a machine gun out of thin air and fires.
-5. **The box and the glove.** Scorpion is left holding the box because there is nothing he can do,
-   and the glove springs out on its PVC pipe and punches him. The handler sits right behind the
-   box, under the performer's chin, so it fires from inside the frame and the performer can react
-   on the beat.
-6. **The signature.** Joker scratches his own smile onto Scorpion's addressable mask.
+5. **The signature.** Joker scratches his own smile onto Scorpion's addressable mask.
 
 ## How an effect becomes a transition
 
@@ -86,8 +82,10 @@ and sound are the same kind of cue here.
 
 ## Open readings of mine, possibly wrong
 
+- Tejas's own caveat: the act was three to four years ago and he does not remember every exact
+  detail. Anything in this file that is not visible in the video is his recollection.
+- Where the round 1 head swap falls in time is not pinned to a frame yet.
 - Whether the stage-wide blue wash at r1 28.6 s is the LED panel itself spilling light, or separate stage lighting, is not yet settled.
-- The box and glove timestamps above are my mapping from the frames, not confirmed: the box reads at r1 77.4 / 82.0 s and again at r2 109.2 / 141.6 s, and I have not pinned the glove to a frame.
 
 ## Not for the page without a decision
 
