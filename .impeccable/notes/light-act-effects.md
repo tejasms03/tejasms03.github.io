@@ -46,7 +46,6 @@ does not take the act down with it.
 | When | What is on stage |
 |---|---|
 | r1 49.6 / 60.2 s | a white cone with a magenta tip, swung overhead as a slash |
-| r1 65.8 s | an orange-red glow low on the floor |
 | r2 3.8 s | Scorpion's head reading yellow-green — possibly a mask state rather than a prop, now that the mask is known to be addressable |
 | r2 3.8 / 53.0 s | a cyan-white bar crossing the stage |
 | r2 25.8 s | a vertical red mark standing above Scorpion, like a struck exclamation, red haze below |
@@ -74,6 +73,13 @@ voice line — and the meaning comes from the **order they are fired in and what
 Nothing animates and nothing is programmed. Two people agree on exactly when one light goes out
 and another comes on, and rehearse it to the music until it lands without counting.
 
+## Not effects
+
+The stage is **wooden**. The soft orange-red mass low in frame at r1 65.8 s, and the other
+shapeless glows near the floor, are reflections off the boards, not lights of their own. The
+same almost certainly explains the blue wash across the stage at r1 28.6 s: the lightning panel
+spilling onto the floor rather than any stage lighting.
+
 ## Sound
 
 The act takes **no audio in** — no microphone, nothing listening. But it does **fire sound out**:
@@ -86,7 +92,6 @@ Everything Tejas has given about this act is fact. He phrases it loosely because
 recalling it while speaking; that is not uncertainty. What follows is uncertainty of mine only.
 
 
-- Whether the stage-wide blue wash at r1 28.6 s is the LED panel itself spilling light, or separate stage lighting, is not yet settled.
 
 ## Not for the page without a decision
 
