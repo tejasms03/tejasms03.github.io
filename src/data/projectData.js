@@ -620,74 +620,110 @@ export const proyectos = [
     ],
   },
   {
-    "slug": "sound-reactive-lights",
-    "titulo": "Mortal Kombat in EL Wire",
-    "subtitulo": "Mime Club's inauguration act for Oasis, done in LEDs instead of shadow or UV: two Mortal Kombat rounds fought in wearable light suits on a blacked-out stage, in front of about 2,000 people.",
-    "acento": "#e0452f",
-    "resumen": "A stage act, not an installation. Mime Club performs a special act at the Oasis inauguration every year and it is always a shadow act or a UV act; we did it in LEDs. Two rounds of Mortal Kombat fought in wearable suits of NeoPixel strip and EL wire, switched through relays, on a stage blacked out so completely that the line of the suit is the whole of what the audience can see. Nothing in it is automated. Every light is fired by a person on a hidden trigger, following the rhythm.",
-    "tecnologias": [
-      "EL wire",
-      "NeoPixel",
-      "Relays",
-      "Arduino",
-      "C++",
-      "Embedded"
-    ],
-    "demo": "https://github.com/tejasms03/light-sound-syncro-act",
-    "codigo": "https://github.com/tejasms03/light-sound-syncro-act",
-    "categoria": [
-      "embedded"
-    ],
-    "historia": [
-      {
-        "h": "The act",
-        "p": [
-          "Mime Club at BITS Pilani performs a special act at the Oasis inauguration every year, and it is always either a shadow act or a UV act. We decided to do it in LEDs instead. Mortal Kombat, two rounds, in front of roughly 2,000 people. You can hear the crowd on the recording."
-        ]
-      },
-      {
-        "h": "The suits are the characters",
-        "p": [
-          "NeoPixel strip and EL wire worn on the body, switched through relays, with a separate board per fighter. The stage is blacked out completely, so the outline of the suit is the entire image the audience gets. There is no face and no costume, only the line of a body in the dark, and that line has to carry the character on its own."
-        ]
-      },
-      {
-        "h": "Nothing is automated",
-        "p": [
-          "Triggers are hidden all over the suit and the performer fires them himself, following the rhythm. There is no microphone and no audio input anywhere in the act. The synchronisation people read as the lights tracking the music is a person hitting a button on the beat, rehearsed until it lands."
-        ]
-      },
-      {
-        "h": "The weapons are separate props",
-        "p": [
-          "Each weapon is its own prop with its own button. Handlers dressed head to foot in black move them through the dark and switch them on and off with the same kind of hidden trigger. To the audience a weapon appears in the air where it should be and is gone when it should be gone. On the video the camera's exposure lifts the handlers into view; live, nobody saw them."
-        ]
-      },
-      {
-        "h": "A teleport is two suits",
-        "p": [
-          "In round two I was Scorpion. Rudra wore a suit that looked identical to mine from the audience but was built differently: mine had a trigger for each separate part, his had a single trigger for the whole suit, because his job was only to exist as a silhouette. Rewiring a full suit for that would have been wasted work.",
-          "I turn off, he turns on. That is the whole mechanism. The transition is two triggers fired against each other inside one beat, and it reads as teleportation because the stage is dark enough that there is nothing else to see."
-        ]
-      },
-      {
-        "h": "Rehearsed like dance",
-        "p": [
-          "Every move was practised to the music until the triggers landed on the beat without anyone counting. That is what makes an effect into a transition: not a program, but two people agreeing on exactly when a light goes out and another comes on."
-        ]
-      },
-      {
-        "h": "The soldering went, hours before",
-        "p": [
-          "The joints gave out on certain sections of Joker's suit, and there was no time to rebuild them."
-        ]
-      },
-      {
-        "h": "So Joker became a phantom",
-        "p": [
-          "We rewrote the character around what still lit rather than pulling the act. Joker appears only as a red smile in the dark, and he chooses when to show his weapon — he hides himself and holds the weapon out in the open, because he is confident you cannot do anything to him. That is the cockiness the character already has, and it is the reading we gave the audience when they asked us about it afterwards."
-        ]
-      }
-    ]
-  },
+  "slug": "sound-reactive-lights",
+  "titulo": "Mortal Kombat in EL Wire",
+  "subtitulo": "Mime Club's inauguration act for Oasis, done in LEDs instead of shadow or UV: two Mortal Kombat rounds fought in wearable light suits on a blacked-out stage, in front of about 2,000 people.",
+  "acento": "#e0452f",
+  "resumen": "A stage act, not an installation. Mime Club performs a special act at the Oasis inauguration every year and it is always a shadow act or a UV act; we did it in LEDs. Two rounds of Mortal Kombat fought in wearable suits of EL wire and addressable LED, on a stage blacked out so completely that the line of a suit is the whole of what the audience can see. Nothing in it is automated: every light and every sound is fired by a person on a hidden trigger, rehearsed to the music like choreography. The soldering failed hours before the show, and the character we rebuilt around what still lit is the best thing in the act.",
+  "tecnologias": [
+    "EL wire",
+    "Addressable LEDs",
+    "ESP32",
+    "Arduino",
+    "Relays",
+    "C++"
+  ],
+  "demo": "https://github.com/tejasms03/light-sound-syncro-act",
+  "codigo": "https://github.com/tejasms03/light-sound-syncro-act",
+  "imagen": iotLight.src,
+  "categoria": [
+    "embedded"
+  ],
+  "historia": [
+    {
+      "h": "The act",
+      "p": [
+        "Mime Club at BITS Pilani performs a special act at the Oasis inauguration every year, and it is always either a shadow act or a UV act. We decided to do it in LEDs instead. Mortal Kombat, two rounds, three fighters — Raiden, Joker and Scorpion — in front of roughly 2,000 people. You can hear the crowd on the recording."
+      ]
+    },
+    {
+      "h": "The stage is the dark",
+      "p": [
+        "Everything is blacked out. Nothing exists but the lit parts, so the outline of a suit is the entire image the audience gets of a character. There is no face and no costume, only a line in the dark, and that line has to carry the fighter on its own. The floor is wooden, so the brighter effects throw a reflection, and that is the only light the stage itself ever gives back."
+      ]
+    },
+    {
+      "h": "Two kinds of light, for two different jobs",
+      "p": [
+        "EL wire where a shape has to be drawn: it bends, so it models form — the body outlines, and later a rib cage, because bones are curved and EL wire takes a curve. Addressable LEDs where the light has to change: anything that opens, travels, pulses, or gets written onto something else."
+      ]
+    },
+    {
+      "h": "A board per prop",
+      "p": [
+        "Every suit and every addressable prop carried its own ESP32 or Arduino Uno, mixed by whatever the budget could cover. Each one is an independent node with its own trigger rather than a device wired back to a controller. That is what lets a handler carry a prop through the dark and fire it alone, and it is why losing one suit does not take the act down."
+      ]
+    },
+    {
+      "h": "Nothing is automated",
+      "p": [
+        "Triggers are hidden all over the suits and the performer fires them himself, following the rhythm. There is no microphone and nothing listening. Sound goes the other way — Joker's voice line sits on a button like any other cue. What reads as the lights tracking the music is a person hitting a switch on the beat, rehearsed until it lands without anyone counting."
+      ]
+    },
+    {
+      "h": "The props",
+      "p": [
+        "A club member who also worked with ADP, which builds the structures and displays for the fest theme, shaped the props in papier-mache; we fitted the LEDs, the wiring and the triggers. Joker's crowbar, cut to the shape of a scythe. Scorpion's flame sword. A jack-in-the-box. A boxing glove on a length of PVC pipe. And the lightning: a cloth panel with a zigzag running between an upper and a lower chevron, the chevrons firing the aftershocks around the main strike."
+      ]
+    },
+    {
+      "h": "Handlers in black",
+      "p": [
+        "People dressed head to foot in black move the props through the dark and switch them on and off. To the audience a weapon appears in the air where it should be and is gone when it should be gone. On the video the camera's exposure lifts the handlers into view; live, nobody saw them."
+      ]
+    },
+    {
+      "h": "The soldering went, hours before",
+      "p": [
+        "The joints gave out on certain sections of Joker's suit, and there was no time to rebuild them."
+      ]
+    },
+    {
+      "h": "Rebuilding Joker out of what was left",
+      "p": [
+        "We did not only keep what still lit. Parts that worked but looked odd without the rest of the context around them were stripped out as well, until only the pieces that read on their own were left: the smile, the rib cage, and the scythe. He became Mr. Game and Watch, but Joker — a flat figure drawn in lit segments, the way the old handhelds drew a character out of fixed bars instead of a picture. Green went into the smile to stand in for his hair. That was not the plan. It is what the failure left us, and it is better than the plan was."
+      ]
+    },
+    {
+      "h": "What an effect is, and what a transition is",
+      "p": [
+        "The vocabulary is tiny: a smile, a weapon, a voice. The meaning comes from the order they fire in and from what is held back. His entrance is the scythe, then the smile opening from its centre, then the voice — weapon, face, sound. Later the scythe appears alone with the smile deliberately withheld, and the same object now reads as a tap on the shoulder, because the face that would explain it is missing. Nothing animates and nothing is programmed. Two people agree on exactly when one light goes out and another comes on."
+      ]
+    },
+    {
+      "h": "The teleport",
+      "p": [
+        "In round two I was Scorpion. Rudra wore a suit that looked identical from the audience but was built differently: mine had a trigger for each separate part, his had one trigger for the whole suit, because his only job was to exist as a silhouette. Rewiring a full suit for that would have been wasted work. I turn off, he turns on. That is the entire mechanism, and it reads as teleportation because there is nothing else on stage to see."
+      ]
+    },
+    {
+      "h": "Round one ends with a head",
+      "p": [
+        "Raiden takes the box, and when it blows he drops to his knees and his head light goes out — while a replica head, hat and all, lights behind him with a spine built from the same wire, and travels off in another direction. The body comes apart in a single cut. One light out, another in, and the medium does the brutality."
+      ]
+    },
+    {
+      "h": "Round two ends with a signature",
+      "p": [
+        "The audio fires the word fatality as though Scorpion has won it, in a squeaky voice rather than the game's, and he believes he has taken the round. The lit box appears and he goes to inspect it. The scythe taps his shoulder — only the scythe. He turns, and Joker pulls a machine gun out of thin air and fires. Then the box, and the glove springing out of it on its pipe to catch him under the chin, with the handler right behind it so the punch comes from inside the frame and the performer can react on the beat. Last, Joker scratches his own smile onto Scorpion's mask, which is addressable for exactly that."
+      ]
+    },
+    {
+      "h": "The one time Joker has a body",
+      "p": [
+        "When the bolt lands on him, white EL wire fires a rib cage across his chest — the cartoon X-ray of electrocution, where you see the bones through the man. It is the only moment in the whole act where he is more than a mouth and a weapon, and it happens only because he is being hit."
+      ]
+    }
+  ]
+},
 ];

@@ -77,8 +77,10 @@ way the old LCD handhelds drew a character out of fixed bars rather than a pictu
 
 **This was not the plan.** It is how he was reimagined after the soldering failed on certain
 sections of his suit. What still lit was the smile, the rib cage and the scythe, and the
-character was rebuilt from exactly that: a face that forms from its centre, a weapon with no
-hand on it, and a skeleton that only appears when he is hit.
+character was rebuilt from exactly that. And not only from what survived: parts that still
+worked but **looked odd without the rest of the context around them were stripped out too**,
+until what was left was the bare minimum that still read as Joker. A face that forms from its
+centre, a weapon with no hand on it, and a skeleton that only appears when he is hit.
 
 ## How an effect becomes a transition
 
