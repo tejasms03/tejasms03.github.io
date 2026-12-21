@@ -91,3 +91,20 @@ and sound are the same kind of cue here.
 
 - The repo sketches are a later reconstruction from the video against a Tinkercad file, not what ran on stage.
 - On the video the camera's exposure lifts the black-clad handlers into view. Live, nobody saw them.
+
+## Where this stopped, 2026-12-20
+
+Sixteen effects explained, four still open. The frames for all of them are already extracted at
+`scratchpad/mkvid/open/` with round and timestamp in the filename, and `scratchpad/circle.py`
+draws numbered red circles on the lit regions of any frame.
+
+Still to ask Tejas:
+- r1 65.8 s — an orange-red glow low on the floor.
+- r2 3.8 / 53.0 s — a cyan-white bar crossing the stage.
+- r1 77.4 / 82.0 s — a white block low, with a separate blue shape high above it. This may be the
+  round 1 head swap, since the blue element is detached from the body, but that is a guess and
+  has not been put to him.
+- Whether the stage-wide blue wash at r1 28.6 s is the lightning panel spilling or stage lighting.
+
+Once those are closed, the record at `src/data/projectData.js` gets rewritten from this file
+through the skill's `clarify` command. Do not write that copy by hand.
